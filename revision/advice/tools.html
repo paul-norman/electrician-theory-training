@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Kit for Your First Years</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .filters { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .filters fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .filters legend { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 0; margin-bottom: 6px; width: 100%; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; cursor: pointer; background: var(--surface-2); color: var(--fg); font: inherit; font-size: 0.88rem; }
+  .chip[aria-pressed="true"], .chip:has(input:checked) { background: var(--info-bg); border-color: var(--info); color: var(--info); }
+  .chip input { margin: 0; accent-color: var(--info); }
+  .totals { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.92rem; }
+  .totals b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .totals .muted { width: 100%; font-size: 0.85rem; }
+  .group h2 { margin-bottom: 4px; }
+  .group + .group { margin-top: 32px; }
+  table.tools { width: 100%; }
+  table.tools th:nth-child(2), table.tools td.pri { width: 1%; white-space: nowrap; }
+  table.tools td { vertical-align: top; }
+  .tname { font-weight: 600; }
+  .ibtn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--info); color: var(--info); background: transparent; font: 600 0.8rem/1 var(--font-body); font-style: italic; cursor: pointer; vertical-align: 1px; margin-left: 6px; padding: 0; flex: none; }
+  .ibtn[aria-expanded="true"] { background: var(--info); color: var(--surface); }
+  .ibtn:focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
+  .ibtn.why { border-color: var(--note); color: var(--note); width: auto; padding: 0 8px; border-radius: 999px; font-style: normal; font-size: 0.75rem; }
+  .ibtn.why[aria-expanded="true"] { background: var(--note); color: var(--surface); }
+  .prow { font-size: 0.75rem; display: inline-block; border-radius: 999px; padding: 2px 9px; font-weight: 600; white-space: nowrap; }
+  .p1 { background: var(--bad-bg); color: var(--bad); }
+  .p2 { background: var(--note-bg); color: var(--note); }
+  .p3 { background: var(--info-bg); color: var(--info); }
+  .p4, .p5 { background: var(--surface-2); color: var(--muted); }
+  .opt a { font-weight: 500; }
+  .opt .price { display: block; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+  .opt .none { color: var(--muted); font-style: italic; }
+  .tag { display: inline-block; font-size: 0.75rem; border-radius: 6px; padding: 1px 7px; margin: 0 4px 4px 0; background: var(--surface-2); border: 1px solid var(--rule); white-space: nowrap; }
+  .general { color: var(--muted); font-size: 0.85rem; }
+  .hint { display: block; flex-basis: 100%; font-size: 0.82rem; color: var(--note); font-weight: 400; margin-top: 3px; }
+  .sug { display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--take); background: var(--take-bg); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  tr.more td { background: var(--surface-2); font-size: 0.92rem; }
+  tr.note td { background: var(--info-bg); font-size: 0.92rem; }
+  tr.note strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--info); margin-bottom: 4px; }
+  tr.note p { margin: 0 0 6px; }
+  tr.note p:last-child { margin-bottom: 0; }
+  tr.more.look td { background: var(--note-bg); }
+  tr.more td strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+  .empty { color: var(--muted); font-style: italic; }
+  @media (max-width: 720px) {
+    table.tools, table.tools tbody, table.tools tr, table.tools td { display: block; width: auto; }
+    table.tools { min-width: 0; }
+    table.tools thead { display: none; }
+    table.tools tr.item { padding: 10px var(--gutter-r) 4px var(--gutter-l); border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+    table.tools tbody tr.item:first-child { border-top: 0; }
+    table.tools tr.item td { border: 0; padding: 0; }
+    table.tools tr.item td.tool { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    table.tools td.pri { grid-column: 1 / -1; order: 2; }
+    table.tools tr.item td.opt, table.tools tr.item td.tags { order: 3; }
+    table.tools tr.item td.tags { grid-column: 1 / -1; padding-bottom: 6px; }
+    table.tools tr.item td.opt::before, table.tools tr.item td.tags::before { content: attr(data-label); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    table.tools tr.item td.tags:empty { display: none; }
+    table.tools tr.note td { padding: 12px var(--gutter-r) 12px var(--gutter-l); }
+    table.tools tr.more td { border-bottom: 0; border-top: 1px solid var(--rule); padding: 10px var(--gutter-r) 10px var(--gutter-l); }
+    .tool-main { display: flex; flex-wrap: wrap; align-items: center; }
+  }
+</style>
+</head>
+<body data-root="../">
+<nav class="topbar" id="topbar"></nav>
+<main class="page">
+  <header class="lesson-head">
+    <h1>Tool kit for your first years</h1>
+    <p class="lead">The tools electricians actually use in their first year or two, gathered from working electricians' recommendations. For each one there's an industry-favourite choice and a competent, cheaper alternative.</p>
+  </header>
+
+  <section class="prose">
+    <p>Press <span class="ibtn" aria-hidden="true">i</span> next to a tool to see what it's for and when you'd use it. Where a <span class="ibtn why" aria-hidden="true">Why pay more?</span> button appears, it explains what to look for and what the premium option gets you.</p>
+    <p>Prices will fluctuate often, but these should give a starting point. For test instruments a recognised UK seller is safer than an unknown marketplace one, so be careful if buying from Amazon or eBay.</p>
+  </section>
+
+  <section class="filters" aria-label="Filter the list">
+    <fieldset id="fPri"><legend>Show</legend></fieldset>
+    <fieldset id="fTags"><legend>Kinds of work you do (general tools always show)</legend></fieldset>
+    <div class="totals" id="totals" aria-live="polite"></div>
+  </section>
+
+  <div id="groups"></div>
+
+  <p class="caption">A starting point, not a shopping list: buy as the work needs it, and check what your employer or college provides first. Never prove dead with anything other than a voltage indicator and proving unit.</p>
+</main>
+<script src="../assets/course.js"></script>
+<script src="tools-data.js"></script>
+<script>
+(function () {
+  var groupsEl = document.getElementById("groups"), totalsEl = document.getElementById("totals");
+  var state = { maxPri: 5, tags: {} };
+  Object.keys(TOOL_TAGS).forEach(function (k) { state.tags[k] = true; });
+  // Remember the filters between visits (ignored if storage is unavailable).
+  var KEY = "toolkit-filters";
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved) {
+      if (TOOL_PRIORITIES[saved.maxPri]) state.maxPri = saved.maxPri;
+      Object.keys(state.tags).forEach(function (k) { if (saved.tags && typeof saved.tags[k] === "boolean") state.tags[k] = saved.tags[k]; });
+    }
+  } catch (e) { /* ignore */ }
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+  // Prices change, so show them as approximate: nearest pound from £30, nearest 50p below that.
+  var money = function (p) {
+    var r = p >= 30 ? Math.round(p) : Math.round(p * 2) / 2;
+    return '<span title="Approximate price">\u2248</span>\u00a3' + (r % 1 ? r.toFixed(2) : r);
+  };
+
+  // Filters
+  var fPri = document.getElementById("fPri");
+  [[5, "Everything"], [1, "Day one only"], [2, "Up to first few weeks"], [3, "Up to first year"], [4, "All but nice-to-haves"]].forEach(function (o) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = o[1];
+    b.setAttribute("aria-pressed", String(o[0] === state.maxPri));
+    b.addEventListener("click", function () {
+      state.maxPri = o[0]; save();
+      fPri.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      render();
+    });
+    fPri.appendChild(b);
+  });
+  var fTags = document.getElementById("fTags");
+  Object.keys(TOOL_TAGS).forEach(function (k) {
+    var l = document.createElement("label"); l.className = "chip";
+    l.innerHTML = '<input type="checkbox"' + (state.tags[k] ? " checked" : "") + "> " + esc(TOOL_TAGS[k]);
+    l.querySelector("input").addEventListener("change", function (e) { state.tags[k] = e.target.checked; save(); render(); });
+    fTags.appendChild(l);
+  });
+
+  var shown = function (t) {
+    if (t.pri > state.maxPri) return false;
+    if (!t.tags.length) return true;
+    return t.tags.some(function (k) { return state.tags[k]; });
+  };
+  var opt = function (o) {
+    if (!o) return '<span class="none">None listed</span>';
+    var name = o.u ? '<a href="' + esc(o.u) + '" target="_blank" rel="noopener nofollow">' + esc(o.n) + "</a>" : '<span class="none">' + esc(o.n) + "</span>";
+    var price = o.p != null ? money(o.p) : (o.u ? "price to check" : "");
+    return name + (price ? '<span class="price">' + price + "</span>" : "");
+  };
+
+  var uid = 0;
+  function render() {
+    var html = "", best = 0, budget = 0, unpriced = 0, count = 0;
+    TOOL_GROUPS.forEach(function (g) {
+      // Advice notes (note: true) are full-width rows that always show; the group only appears if it has tools to show.
+      var notes = g.tools.filter(function (t) { return t.note; });
+      var list = g.tools.filter(function (t) { return !t.note && shown(t); }).sort(function (a, b) { return a.pri - b.pri; });
+      if (!list.length) return;
+      html += '<section class="group prose"><h2>' + esc(g.title) + '</h2><div class="table-wrap"><table class="tools"><thead><tr><th>Tool</th><th>Priority</th><th>Industry favourite</th><th>Affordable alternative</th><th>Suitable for</th></tr></thead><tbody>';
+      notes.forEach(function (t) {
+        html += '<tr class="note"><td colspan="5"><strong>' + esc(t.name) + "</strong><p>" + esc(t.desc) + "</p>" + (t.look ? "<p>" + esc(t.look) + "</p>" : "") + "</td></tr>";
+      });
+      list.forEach(function (t) {
+        count++;
+        var b = t.best && t.best.p != null ? t.best.p : null, a = t.alt && t.alt.p != null ? t.alt.p : b;
+        if (b != null) best += b; if (a != null) budget += a;
+        if (b == null && a == null) unpriced++;
+        var id = "t" + (uid++);
+        html += '<tr class="item"><td class="tool"><span class="tool-main"><span class="tname">' + esc(t.name) + "</span>" + (t.sug ? '<span class="sug">Suggested</span>' : "") + (t.hint ? '<span class="hint">' + esc(t.hint) + "</span>" : "") + "</span>" +
+          '<button type="button" class="ibtn" aria-expanded="false" aria-controls="' + id + 'd" aria-label="What is it for: ' + esc(t.name) + '">i</button></td>' +
+          '<td class="pri"><span class="prow p' + t.pri + '">' + t.pri + " · " + esc(TOOL_PRIORITIES[t.pri]) + "</span></td>" +
+          '<td class="opt" data-label="Industry favourite">' + opt(t.best) +
+          (t.look ? ' <button type="button" class="ibtn why" aria-expanded="false" aria-controls="' + id + 'w">Why pay more?</button>' : "") + "</td>" +
+          '<td class="opt" data-label="Affordable alternative">' + opt(t.alt) + "</td>" +
+          '<td class="tags" data-label="Suitable for">' + (t.tags.length ? t.tags.map(function (k) { return '<span class="tag">' + esc(TOOL_TAGS[k]) + "</span>"; }).join("") : '<span class="general">General work</span>') + "</td></tr>" +
+          '<tr class="more" id="' + id + 'd" hidden><td colspan="5"><strong>What it\'s for</strong>' + esc(t.desc) + "</td></tr>" +
+          (t.look ? '<tr class="more look" id="' + id + 'w" hidden><td colspan="5"><strong>What to look for</strong>' + esc(t.look) + "</td></tr>" : "");
+      });
+      html += "</tbody></table></div></section>";
+    });
+    groupsEl.innerHTML = html || '<p class="empty">Nothing matches those filters.</p>';
+    totalsEl.innerHTML = "<span>" + count + " tools shown</span><span>Industry favourites: <b>" + money(best) + "</b></span><span>Affordable route: <b>" + money(budget) + "</b></span>" +
+      '<span class="muted">Totals cover priced items only' + (unpriced ? " (" + unpriced + " not yet priced)" : "") + '. Where there\'s no alternative, the affordable route uses the favourite\'s price.</span>';
+  }
+  groupsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".ibtn"); if (!b) return;
+    var row = document.getElementById(b.getAttribute("aria-controls")); if (!row) return;
+    var open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open));
+    row.toggleAttribute("hidden", !open);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

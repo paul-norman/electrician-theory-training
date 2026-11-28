@@ -168,7 +168,7 @@
       // The other pages: a collapsible group on phones, an always-open column on wider screens.
       html += '</div><details class="nav-pages"><summary>Quick links</summary><div class="nav-pages-list">' +
         link(root + "index.html", "Home") + link(root + "overview/", "Start here: becoming an electrician") +
-        link(root + "exams/", "Exams and mock exams") + link(root + "review/", "Flashcards") + link(root + "further-learning/", "Further learning") +
+        link(root + "exams/", "Exams and mock exams") + link(root + "review/", "Flashcards") + link(root + "further-learning/", "Further learning") + link(root + "advice/tools.html", "Tool kit") +
         "</div></details></div></nav>";
       top.innerHTML = html;
       var btn = top.querySelector(".menu-btn"), panel = top.querySelector(".navpanel");
