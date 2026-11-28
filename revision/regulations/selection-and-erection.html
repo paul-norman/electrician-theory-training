@@ -68,27 +68,41 @@
     <h3>Accessibility (513)</h3>
     <p>Equipment must be placed so you can operate, inspect, test, maintain and repair it, and get at its connections. A fused spur hidden behind pipes in an airing cupboard fails this. (Access for disabled users is a Building Regulations matter, Approved Document M, not this regulation.)</p>
     <h3>Identification (514)</h3>
-    <p><strong>Table 51</strong> gives the colour and the letters for each conductor:</p>
+    <p><strong>Table 51</strong> gives the colour and the letters for each conductor. Amendment 4 rearranged it, and the <abbr title="direct current">DC</abbr> colours are new:</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Conductor</th><th>Letters</th><th>Colour</th></tr></thead>
         <tbody>
-          <tr><td>Line, single-phase</td><td class="mono">L</td><td>Brown</td></tr>
-          <tr><td>Lines, three-phase</td><td class="mono">L1, L2, L3</td><td>Brown, black, grey</td></tr>
-          <tr><td>Neutral</td><td class="mono">N</td><td>Blue</td></tr>
+          <tr><th colspan="3" scope="rowgroup">Protective and functional</th></tr>
           <tr><td>Protective conductor</td><td class="mono"><abbr title="protective earth">PE</abbr></td><td>Green and yellow</td></tr>
-          <tr><td>Functional earthing or bonding conductor</td><td class="mono">FE, FB</td><td>Pink</td></tr>
+          <tr><td>Protective bonding conductor</td><td class="mono">PB</td><td>Green and yellow</td></tr>
+          <tr><td>Combined protective and functional earthing</td><td class="mono">CPFE</td><td>Green and yellow</td></tr>
+          <tr><td>Combined protective and functional bonding</td><td class="mono">CPFB</td><td>Green and yellow</td></tr>
+          <tr><td>Functional earthing conductor</td><td class="mono">FE</td><td>Pink</td></tr>
+          <tr><td>Functional bonding conductor</td><td class="mono">FB</td><td>Pink (never marked FE, never green and yellow)</td></tr>
+          <tr><th colspan="3" scope="rowgroup"><abbr title="alternating current">AC</abbr> power circuits (lighting included)</th></tr>
+          <tr><td>Line, single-phase</td><td class="mono">L</td><td>Brown</td></tr>
+          <tr><td>Neutral, single- or three-phase</td><td class="mono">N</td><td>Blue</td></tr>
+          <tr><td>Lines, three-phase</td><td class="mono">L1, L2, L3</td><td>Brown, black, grey</td></tr>
+          <tr><th colspan="3" scope="rowgroup"><abbr title="direct current">DC</abbr> power circuits</th></tr>
+          <tr><td>Positive</td><td class="mono">L+</td><td>Red</td></tr>
+          <tr><td>Negative</td><td class="mono">L&minus;</td><td>White</td></tr>
+          <tr><td>Earthed conductor of a two-wire circuit, or midpoint of a three-wire circuit</td><td class="mono">M</td><td>Blue</td></tr>
+          <tr><th colspan="3" scope="rowgroup">Control circuits, <abbr title="extra-low voltage: not more than 50 V AC or 120 V ripple-free DC">ELV</abbr> and other uses</th></tr>
+          <tr><td>Line</td><td class="mono">L</td><td>Black, brown, red, orange, yellow, green, violet, grey, white, pink or turquoise</td></tr>
+          <tr><td>Neutral or midpoint (an earthed <abbr title="protective extra-low voltage">PELV</abbr> conductor is blue too)</td><td class="mono">N or M</td><td>Blue</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Green and yellow is used <strong>only</strong> for protective conductors. In the combination, each colour must cover at least 30% and at most 70% of the surface (514.4.2). Amendment 4 extended Table 51 with combined protective and functional conductors and added symbols, so check the table in your copy.</p>
+    <p>The <abbr title="direct current">DC</abbr> colours matter for solar panels and batteries. In a two-wire earthed <abbr title="direct current">DC</abbr> circuit, whichever pole is earthed becomes <strong>M</strong> and is blue: the negative if the negative is earthed, the positive if the positive is. Only the midpoint of a three-wire circuit may be earthed. Older installations and some equipment use brown for positive and grey for negative, from the previous version of the table, so don't assume.</p>
+    <p>Green and yellow is used <strong>only</strong> for protective conductors. In the combination, each colour must cover at least 30% and at most 70% of the surface (514.4.2). Amendment 4's Table 51 also gives each protective and functional conductor a graphical symbol.</p>
     <p>You can also identify conductors with letters or numbers (514.5), for example ferrules marked L1, L2, L3 on three single cores that are all brown. Sleeving does the same job: a blue core used as a switch line gets brown sleeving. Underline a 6 or 9 so it can't be read upside down. Where old colours meet new, mark both and fit a caution notice (see <a href="../cables/installing-cables.html">Installing cables</a>): old three-phase was red, yellow, blue with a black neutral, so blue and black have changed jobs.</p>
     <h3>Diagrams and notices (514.9 to 514.16)</h3>
     <ul>
       <li><strong>Diagrams and charts</strong> showing each circuit, what it supplies and its protective device. In a home, the certificate and schedules from Appendix 6 can do this job. In bigger installations, a framed schedule next to the board is common practice.</li>
       <li><strong>Voltage warning</strong> (514.10): needed where a nominal voltage <em>exceeding 230 V to earth</em> exists and wouldn't be expected. On a normal three-phase board, each line is still 230 V to earth, so this rule doesn't require a "400 V" label, though you may fit one. Read exam questions on this carefully.</li>
       <li><strong>Periodic inspection and testing notice</strong> giving the date of the next inspection.</li>
-      <li><strong><abbr title="residual current device">RCD</abbr> test notice</strong> asking users to press the test button every six months. The tutor said it's no longer required in homes; check the current wording in your copy.</li>
+      <li><strong><abbr title="residual current device">RCD</abbr> test notice</strong> fixed in a prominent position at or near <em>each</em> <abbr title="residual current device">RCD</abbr>, telling the user to press the test button every six months and to get expert advice if it doesn't trip (514.12.2). <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> gives the exact wording. It applies to homes too, despite what one tutor said.</li>
       <li><strong>Alternative or multiple supplies</strong>, such as solar <abbr title="photovoltaic">PV</abbr> or a generator: a warning at the origin, the meter and the board, so nobody thinks the installation is dead when they've switched off only one source.</li>
     </ul>
     <h3>Mutual detrimental influence (515)</h3>
@@ -101,17 +115,21 @@
     <p>Appendix 4 has two tables to start with. <strong>Table 4A2</strong> lists the installation reference methods (A, B, C, 100 and so on, with pictures), used for cable sizing and recorded on certificates (see <a href="../design/cable-sizing.html">Cable sizing</a>). <strong>Table 4A1</strong> says which methods each cable type may use. In short:</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Method</th><th>Non-sheathed (single insulated)</th><th>Sheathed (twin and earth, <abbr title="steel wire armoured">SWA</abbr>, mineral insulated)</th></tr></thead>
+        <thead><tr><th>Conductor or cable</th><th>Without fixings</th><th>Clipped direct</th><th>Conduit</th><th>Trunking</th><th>Ducting</th><th>Tray, ladder, brackets</th><th>On insulators</th><th>Support wire</th></tr></thead>
         <tbody>
-          <tr><td>Clipped direct</td><td class="no">No</td><td class="yes">Yes</td></tr>
-          <tr><td>Conduit</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-          <tr><td>Trunking</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-          <tr><td>Ducting</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-          <tr><td>Cable tray or ladder</td><td class="no">No</td><td class="yes">Yes</td></tr>
+          <tr><td>Bare conductors</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          <tr><td>Non-sheathed cable</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes&sup2;</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          <tr><td>Sheathed, multicore</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="muted">n/a</td><td class="yes">Yes</td></tr>
+          <tr><td>Sheathed, single-core</td><td class="muted">n/a</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="muted">n/a</td><td class="yes">Yes</td></tr>
         </tbody>
       </table>
     </div>
-    <p>A non-sheathed cable has insulation (basic protection) but no sheath to protect it mechanically, so it must be enclosed. The sheath lets a cable be clipped direct or laid on tray, though you might still choose conduit or trunking where it could be damaged. Table 4A1 has more columns (insulators, support wires, without fixings) and separate rows for single-core and multicore, so use it for exact answers.</p>
+    <p class="muted" style="font-size:0.9rem">"Sheathed" includes armoured (<abbr title="steel wire armoured">SWA</abbr>) and mineral-insulated cables. Trunking includes skirting and flush floor trunking. n/a means not applicable or not normally used.</p>
+    <p>A non-sheathed cable has insulation (basic protection) but no sheath to protect it mechanically, so it must be enclosed. The sheath lets a cable be clipped direct or laid on tray, though you might still choose conduit or trunking where it could be damaged. Two notes to the table matter in practice:</p>
+    <ul>
+      <li><strong>Protective conductors are the exception.</strong> A non-sheathed cable used as a protective conductor or protective bonding conductor doesn't have to be in conduit or ducting. That's why a single-insulated green-and-yellow main bonding conductor can be clipped direct along a wall.</li>
+      <li><strong>&sup2; Trunking only counts</strong> if it gives at least <strong>IP4X or IPXXD</strong> and its lid can only be removed with a tool or a deliberate action.</li>
+    </ul>
     <h3>General rules (521)</h3>
     <ul>
       <li><strong>Every conductor of a circuit through the same hole</strong> in a steel enclosure (521.5.1). Line and neutral in separate holes leave each surrounded by its own magnetic field, which induces eddy currents in the steel and heats it.</li>
@@ -366,13 +384,19 @@
       why: "514.4.2: one colour covers at least 30% and at most 70%, the other the rest." },
     { q: "What colour identifies a functional earthing conductor?",
       options: ["Pink", "Green and yellow", "Cream", "Orange"], answer: 0,
-      why: "Table 51: functional earthing (FE) and functional bonding conductors are pink." },
+      why: "Table 51: functional earthing (FE) and functional bonding (FB) conductors are pink." },
+    { q: "Under Amendment 4, what colours identify the positive and negative of a DC power circuit?",
+      options: ["Red positive, white negative", "Brown positive, grey negative", "Red positive, black negative", "Brown positive, blue negative"], answer: 0,
+      why: "Table 51: L+ red, L&minus; white, and the earthed or midpoint conductor (M) blue. Brown and grey is the older scheme you may still find." },
     { q: "Under 514.10, does a standard 400 V three-phase distribution board need a voltage warning notice?",
       options: ["No: each line is 230 V to earth", "Yes: 400 V is present between lines", "Only if it's in a home", "Only if it has an RCD"], answer: 0,
       why: "514.10 applies where the voltage to earth exceeds 230 V and wouldn't be expected. You may still fit one." },
     { q: "According to Table 4A1, how may non-sheathed (single insulated) cables be installed?",
       options: ["In conduit, trunking or ducting", "Clipped direct to the surface", "Laid on cable tray or ladder", "Buried directly in plaster"], answer: 0,
-      why: "With insulation but no sheath, they must be enclosed." },
+      why: "With insulation but no sheath, they must be enclosed (or on insulators). Trunking must be at least IP4X or IPXXD with a lid that needs a tool or deliberate action." },
+    { q: "A main protective bonding conductor is single-insulated green-and-yellow cable. Can it be clipped direct?",
+      options: ["Yes: Table 4A1 exempts protective and bonding conductors from being enclosed", "No: non-sheathed cable must always be in conduit or trunking", "Only if it's 16 mm² or larger", "Only outdoors"], answer: 0,
+      why: "Note 1 to Table 4A1: non-sheathed cables used as protective or protective bonding conductors need not be laid in conduit or ducting." },
     { q: "Leakage downstream of a 30 mA RCD should be no more than:",
       options: ["9 mA", "15 mA", "30 mA", "3 mA"], answer: 0,
       why: "531.3.2: no more than 30% of the rated residual operating current: 0.3 × 30 = 9 mA." },
