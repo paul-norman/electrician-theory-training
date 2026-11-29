@@ -31,6 +31,18 @@
   .ibtn[aria-expanded="true"] { background: var(--info); color: var(--surface); }
   .ibtn:focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
   .ibtn.why { border-color: var(--note); color: var(--note); width: auto; padding: 0 8px; border-radius: 999px; font-style: normal; font-size: 0.75rem; }
+  .tbtns { display: inline-flex; gap: 6px; align-items: center; vertical-align: 1px; margin-left: 6px; white-space: nowrap; }
+  .tbtns .ibtn { margin-left: 0; }
+  @media (min-width: 721px) {
+    .tbtns { display: flex; width: max-content; margin: 6px 0 0; }
+  }
+  @media (hover: hover) {
+    button.ibtn { transition: background-color 0.15s, color 0.15s; }
+    button.ibtn:not([aria-expanded="true"]):hover { background: var(--info-bg); }
+    button.ibtn.why:not([aria-expanded="true"]):hover { background: var(--note-bg); }
+    button.ibtn[aria-expanded="true"]:hover { box-shadow: 0 0 0 3px var(--info-bg); }
+    button.ibtn.why[aria-expanded="true"]:hover { box-shadow: 0 0 0 3px var(--note-bg); }
+  }
   .ibtn.why[aria-expanded="true"] { background: var(--note); color: var(--surface); }
   .prow { font-size: 0.75rem; display: inline-block; border-radius: 999px; padding: 2px 9px; font-weight: 600; white-space: nowrap; }
   .p1 { background: var(--bad-bg); color: var(--bad); }
@@ -38,6 +50,14 @@
   .p3 { background: var(--info-bg); color: var(--info); }
   .p4, .p5 { background: var(--surface-2); color: var(--muted); }
   td.pick { background: var(--surface-2); }
+  td.pick + td.pick { border-left: 1px solid var(--rule); }
+  /* The hidden detail rows come last in the table, so the last visible tool row would otherwise keep its
+     bottom border and double up with the table's own border. */
+  @media (min-width: 721px) {
+    table.tools tr.item:not(:has(~ tr.item)) td { border-bottom: 0; }
+    table.tools tr.item:not(:has(~ tr.item)):has(+ tr.more:not([hidden])) td,
+    table.tools tr.item:not(:has(~ tr.item)):has(+ tr.more[hidden] + tr.more:not([hidden])) td { border-bottom: 1px solid var(--rule); }
+  }
   .pick a { font-weight: 500; }
   .pick .price { display: block; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
   .pick .none { color: var(--muted); font-style: italic; }
@@ -90,7 +110,7 @@
   </header>
 
   <section class="prose">
-    <p>Press <span class="ibtn" aria-hidden="true">i</span> next to a tool to see what it's for and when you'd use it. Where a <span class="ibtn why" aria-hidden="true">Why pay more?</span> button appears, it explains what to look for and what the premium option gets you.</p>
+    <p>Press<span class="ibtn" aria-hidden="true">i</span> next to a tool to see what it's for and when you'd use it. Where an<span class="ibtn why" aria-hidden="true">Advice</span> button appears, it explains what to look for and what the premium option gets you.</p>
     <p>Prices will fluctuate often, but these should give a starting point. For test instruments a recognised UK seller is safer than an unknown marketplace one, so be careful if buying from Amazon or eBay.</p>
   </section>
 
@@ -203,10 +223,10 @@
         if (b == null && a == null) unpriced++;
         var id = "t" + (uid++);
         html += '<tr class="item"><td class="tool"><span class="tool-main"><span class="tname">' + esc(t.name) + "</span>" + (t.sug ? '<span class="sug">Suggested</span>' : "") + (t.hint ? '<span class="hint">' + esc(t.hint) + "</span>" : "") + "</span>" +
-          '<button type="button" class="ibtn" aria-expanded="false" aria-controls="' + id + 'd" aria-label="What is it for: ' + esc(t.name) + '">i</button></td>' +
+          '<span class="tbtns">' + (t.look ? '<button type="button" class="ibtn why" aria-expanded="false" aria-controls="' + id + 'w" aria-label="Advice: ' + esc(t.name) + '">Advice</button>' : "") +
+          '<button type="button" class="ibtn" aria-expanded="false" aria-controls="' + id + 'd" aria-label="What is it for: ' + esc(t.name) + '">i</button></span></td>' +
           '<td class="pri"><span class="prow p' + t.pri + '">' + t.pri + " · " + esc(TOOL_PRIORITIES[t.pri]) + "</span></td>" +
-          '<td class="pick' + (pk.best ? "" : " empty") + (pk.mine ? " mine" : "") + '" data-label="Industry favourite">' + opt(pk.best) +
-          (t.look ? ' <button type="button" class="ibtn why" aria-expanded="false" aria-controls="' + id + 'w">Why pay more?</button>' : "") + "</td>" +
+          '<td class="pick' + (pk.best ? "" : " empty") + (pk.mine ? " mine" : "") + '" data-label="Industry favourite">' + opt(pk.best) + "</td>" +
           '<td class="pick' + (pk.alt ? "" : " empty") + (pk.mine ? " mine" : "") + '" data-label="Affordable alternative">' + opt(pk.alt) + "</td>" +
           '<td class="tags" data-label="Suitable for">' + (t.tags.length ? t.tags.map(function (k) { return '<span class="tag">' + esc(TOOL_TAGS[k]) + "</span>"; }).join("") : '<span class="general">General work</span>') + "</td></tr>" +
           '<tr class="more" id="' + id + 'd" hidden><td colspan="5"><strong>What it\'s for</strong>' + esc(t.desc) + "</td></tr>" +
