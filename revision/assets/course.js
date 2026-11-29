@@ -457,7 +457,8 @@
   (function () {
     var keys = Object.keys(ACRONYMS).sort(function (a, b) { return b.length - a.length; });
     var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); };
-    var RE = new RegExp("(?<![A-Za-z0-9-])(" + keys.map(esc).join("|") + ")(s?)(?![A-Za-z0-9-])", "g");
+    // The leading group stands in for a lookbehind, which Safari only supports from iOS 16.4.
+    var RE = new RegExp("(^|[^A-Za-z0-9-])(" + keys.map(esc).join("|") + ")(s?)(?![A-Za-z0-9-])", "g");
     var SKIP = { SCRIPT: 1, STYLE: 1, ABBR: 1, TEXTAREA: 1, OPTION: 1, SELECT: 1, TITLE: 1, INPUT: 1, CODE: 1 };
     var SVGNS = "http://www.w3.org/2000/svg";
     function skip(n) {
@@ -472,8 +473,9 @@
       RE.lastIndex = 0;
       var frag = document.createDocumentFragment(), last = 0, m;
       while ((m = RE.exec(t))) {
-        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
-        var ab = document.createElement("abbr"); ab.title = ACRONYMS[m[1]]; ab.textContent = m[0];
+        var start = m.index + m[1].length;
+        if (start > last) frag.appendChild(document.createTextNode(t.slice(last, start)));
+        var ab = document.createElement("abbr"); ab.title = ACRONYMS[m[2]]; ab.textContent = m[2] + m[3];
         frag.appendChild(ab); last = m.index + m[0].length;
       }
       if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));

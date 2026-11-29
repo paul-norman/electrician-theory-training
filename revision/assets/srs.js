@@ -147,7 +147,7 @@
   function evalExpr(t) {
     var src = String(t).toLowerCase()
       .replace(/square\s*root\s*of|squareroot|sqrt|root|√/g, "√")
-      .replace(/pi|π/g, "π").replace(/[×*]|(?<=[\d)π])\s*x\s*(?=[\d(√π])/g, "*")
+      .replace(/pi|π/g, "π").replace(/[×*]/g, "*").replace(/([\d)π])\s*x\s*(?=[\d(√π])/g, "$1*")
       .replace(/÷/g, "/").replace(/[−–—]/g, "-").replace(/,/g, "").replace(/\s+/g, "");
     var toks = src.match(/\d*\.?\d+(?:e-?\d+)?|[+\-*\/^()√π]/g);
     if (!toks || toks.join("") !== src) return NaN;
