@@ -1,4 +1,4 @@
-/* Electrical Theory Revision — shared styles.
+/* Electrician Theory Training — shared styles.
    Layout: a reading column (~70ch) with wider panels for interactive diagrams.
    Colours follow UK wiring: brown line, blue neutral, green/yellow CPC; amber = current flow. */
 :root {

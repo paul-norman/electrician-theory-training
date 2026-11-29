@@ -1,4 +1,4 @@
-# Electrician theory training
+# Electrician Theory Training
 
 Interactive revision notes and flashcards for UK electrical theory, written while training as an electrician. The lessons explain each idea in plain English, with diagrams you can play with and a quiz at the end.
 

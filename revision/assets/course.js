@@ -1,4 +1,4 @@
-/* Electrical Theory Revision — shared behaviour: navigation, progress, quizzes,
+/* Electrician Theory Training — shared behaviour: navigation, progress, quizzes,
    practice questions and the formula-triangle calculator. No dependencies. */
 (function () {
   "use strict";
@@ -149,7 +149,7 @@
       var root = document.body.getAttribute("data-root") || (f ? "../" : "");
       var link = function (href, text, extra) { return '<a href="' + href + '"' + (extra || "") + ">" + text + "</a>"; };
       // One line: site name (and module on wide screens), quick links on wide screens, and the menu button.
-      var html = '<div class="topbar-inner"><span class="brand">' + link(root + "index.html", "Electrical Theory Revision") +
+      var html = '<div class="topbar-inner"><span class="brand">' + link(root + "index.html", "Electrician Theory Training") +
         (f ? ' <span class="crumb">/ ' + f.module.title + "</span>" : "") + "</span>" +
         '<span class="toplinks">' + link(root + "exams/", "Exams", ' class="toplink"') + link(root + "review/", "Flashcards", ' class="toplink"') + "</span>" +
         '<button type="button" class="menu-btn" aria-expanded="false" aria-controls="navpanel"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button></div>';
