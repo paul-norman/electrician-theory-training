@@ -205,6 +205,8 @@ input[type="number"], input[type="text"], input[type="search"], input[type="date
   height: var(--ctl-h); padding-top: 0; padding-bottom: 0; line-height: normal;
 }
 input[type="number"] { width: 9ch; font-family: var(--font-mono); }
+/* Safari sizes a select to its longest option; let it shrink to the space available instead. */
+select { max-width: 100%; min-width: 0; text-overflow: ellipsis; contain: paint; }
 
 .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .ro { background: var(--meter-bg); color: var(--meter-fg); border-radius: 8px; padding: 10px 12px; font-family: var(--font-mono); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
