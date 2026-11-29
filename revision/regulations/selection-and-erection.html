@@ -102,8 +102,9 @@
     <ul>
       <li><strong>Diagrams and charts</strong> showing each circuit, what it supplies and its protective device. In a home, the certificate and schedules from Appendix 6 can do this job. In bigger installations, a framed schedule next to the board is common practice.</li>
       <li><strong>Voltage warning</strong> (514.10): needed where a nominal voltage <em>exceeding 230 V to earth</em> exists and wouldn't be expected. On a normal three-phase board, each line is still 230 V to earth, so this rule doesn't require a "400 V" label, though you may fit one. Read exam questions on this carefully.</li>
-      <li><strong>Periodic inspection and testing notice</strong> giving the date of the next inspection.</li>
-      <li><strong><abbr title="residual current device">RCD</abbr> test notice</strong> fixed in a prominent position at or near <em>each</em> <abbr title="residual current device">RCD</abbr>, telling the user to press the test button every six months and to get expert advice if it doesn't trip (514.12.2). <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> gives the exact wording. It applies to homes too, despite what one tutor said.</li>
+      <li><strong>Periodic inspection and testing notice</strong> giving the date of the next inspection (514.12.1).</li>
+      <li><strong><abbr title="residual current device">RCD</abbr> test notice</strong> fixed in a prominent position at or near <em>each</em> <abbr title="residual current device">RCD</abbr>, telling the user to press the test button every six months and to get expert advice if it doesn't trip (514.12.2). <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> gives the exact wording.</li>
+      <li><strong>Homes are exempt from both of these notices</strong> where the certificate (or the <abbr title="Electrical Installation Condition Report">EICR</abbr>), with its guidance for recipients, has been given to the person ordering the work.</li>
       <li><strong>Alternative or multiple supplies</strong>, such as solar <abbr title="photovoltaic">PV</abbr> or a generator: a warning at the origin, the meter and the board, so nobody thinks the installation is dead when they've switched off only one source.</li>
     </ul>
     <h3>Mutual detrimental influence (515)</h3>
@@ -133,7 +134,7 @@
     </ul>
     <h3>General rules (521)</h3>
     <ul>
-      <li><strong>Every conductor of a circuit through the same hole</strong> in a steel enclosure (521.5.1). Line and neutral in separate holes leave each surrounded by its own magnetic field, which induces eddy currents in the steel and heats it.</li>
+      <li><strong>Every conductor of a circuit through the same hole</strong> in a steel enclosure (521.5.1). Line and neutral in separate holes leave each surrounded by its own magnetic field, which induces eddy currents in the steel and heats it. One exception: an additional protective conductor run in parallel with SWA armour (where Chapters 41 and 54 need one) may enter the enclosure on its own.</li>
       <li><strong>No borrowed neutrals</strong>: each circuit's line and neutral must stay together (see <a href="../circuits/lighting-circuits.html">Lighting circuits</a>). Isolating one circuit can leave a "dead" neutral carrying current from the other. With <abbr title="residual current device">RCDs</abbr>, both circuits' <abbr title="residual current device">RCDs</abbr> see an imbalance and trip.</li>
       <li><strong>Flexible cables</strong> may be used for fixed wiring only if they're heavy duty, unless the risk of damage is low or they're protected (521.9). A flex is normal from an isolator to an appliance, such as heat-resistant flex to an immersion heater.</li>
       <li><strong>Premature collapse</strong> (521.10.202): wiring must be supported so it can't drop in a fire and trap firefighters. Use metal clips, saddles or fixings; galvanised strapping ("builder's band") inside trunking works well. See <a href="../cables/installing-cables.html">Installing cables</a>.</li>
@@ -159,14 +160,14 @@
     <ul>
       <li><strong>530.4, fixing</strong>: equipment fixed securely with fixings suited to the wall, and loose items (such as a DIN-rail bell transformer) inside an enclosure.</li>
       <li><strong>531, devices for automatic disconnection</strong>: chosen to suit Section 411 and the earthing system. <abbr title="residual current device">RCDs</abbr> must break all live conductors (line <em>and</em> neutral). The <abbr title="circuit protective conductor">CPC</abbr> isn't a live conductor; it carries current only during a fault.</li>
-      <li><strong>531.3.2, unwanted tripping</strong>: computers and similar equipment leak a little current to earth in normal use. Add up the leakage downstream of an <abbr title="residual current device">RCD</abbr> and keep it to no more than 30% of the <abbr title="residual current device">RCD</abbr>'s rated residual current. Try the calculator below.</li>
+      <li><strong>531.3.2(c), unwanted tripping</strong>: computers and similar equipment leak a little current to earth in normal use. Add up the leakage downstream of an <abbr title="residual current device">RCD</abbr> and keep it to no more than 30% of the <abbr title="residual current device">RCD</abbr>'s rated residual current. Try the calculator below.</li>
       <li><strong>531.3.3, <abbr title="residual current device">RCD</abbr> types</strong>, shown by a symbol on the device: <abbr title="alternating current">AC</abbr> (pure <abbr title="alternating current">AC</abbr> only), A (also pulsating <abbr title="direct current">DC</abbr>; the normal choice now, because <abbr title="light-emitting diode">LED</abbr> drivers, computers and chargers can produce <abbr title="direct current">DC</abbr> that blinds a Type <abbr title="alternating current">AC</abbr>), F (adds mixed frequencies, for inverter appliances) and B (adds smooth <abbr title="direct current">DC</abbr>). <abbr title="residual current device">RCD</abbr> types are a different thing from the B, C and D curve types of circuit breakers.</li>
       <li><strong>532, fire</strong>: an <abbr title="residual current device">RCD</abbr> used for fire protection is rated at no more than 300 mA. <strong><abbr title="arc fault detection device">AFDDs</abbr></strong> (532.6) go at the origin of the circuit they protect, on single-phase <abbr title="alternating current">AC</abbr> circuits.</li>
       <li><strong>533</strong>: the standards for fuses, circuit breakers and <abbr title="residual current breaker with overcurrent protection">RCBOs</abbr> used for overcurrent protection.</li>
-      <li><strong>534, surge protective devices</strong>: Types 1, 2 and 3 by where they sit (Type 1 at the origin where lightning can strike the building directly, Type 2 at boards, Type 3 next to sensitive equipment), and lightning protection zones. Follow the manufacturer for the <abbr title="surge protective device">SPD</abbr>'s own overcurrent protection.</li>
-      <li><strong>536, coordination and selectivity</strong>: the device nearest the fault should operate first. A 13 A plug fuse on a 20 A radial is the everyday example. 536.4.5 also requires a consumer unit (an assembly to BS EN 61439) to suit the fault current it could see, such as a 16 kA conditional rating.</li>
+      <li><strong>534, surge protective devices</strong>: Types 1, 2 and 3 by where they sit (534.4.1): Type 1 or 2 at the origin (Type 1 where the building has a lightning protection system or needs protection against direct lightning), and Type 2 or 3 at sub-boards and next to sensitive equipment. Section 443 decides <em>whether</em> <abbr title="surge protective devices">SPDs</abbr> are needed. Follow the manufacturer for the <abbr title="surge protective device">SPD</abbr>'s own overcurrent protection.</li>
+      <li><strong>536, coordination and selectivity</strong>: the device nearest the fault should operate first. A 13 A plug fuse on a 20 A radial is the everyday example. 536 also covers consumer units and distribution boards (<strong>assemblies</strong> to BS EN IEC 61439). Their fault rating must suit the prospective fault current, which a domestic consumer unit usually meets with its <strong>16 kA conditional rating</strong> (536.4.201). The supply fuse mustn't overload them, and <strong>diversity doesn't count as load curtailment</strong> (536.4.202). Fit only breakers the consumer unit's maker approves; if you use another make, <strong>you become the manufacturer</strong> (536.4.203).</li>
       <li><strong>537, isolation and switching</strong>: four purposes (isolation, mechanical maintenance, emergency switching, functional switching). <strong>Table 537.4</strong> lists device types and which purposes each can serve. In a switch symbol, a small circle means it can be operated on load.</li>
-      <li><strong>Firefighter's switch</strong> (537.4): for high-voltage signs and lighting, such as neon signs on shopfronts and some outdoor lighting, so firefighters can kill it before using water. Red, clearly marked, in a conspicuous place reachable by firefighters, and <strong>no more than 2.75 m</strong> above the ground.</li>
+      <li><strong>Firefighter's switch</strong> (537.4): needed for outdoor lighting and indoor discharge lighting above low voltage, such as neon signs on shopfronts, and wherever the fire authority or licensing conditions call for one. It lets firefighters kill the supply before using water. Marked "FIREFIGHTER'S SWITCH" (or "FIRE SWITCH") and ON/OFF, with <strong>OFF at the top</strong>, in a conspicuous place reachable by firefighters, <strong>no more than 2.75 m</strong> above the ground.</li>
       <li><strong>538, monitoring</strong>: insulation monitoring devices (<abbr title="insulation monitoring device">IMDs</abbr>) for <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr> systems, and residual current monitors (<abbr title="residual current monitor">RCMs</abbr>).</li>
     </ul>
   </section>
@@ -337,11 +338,12 @@
     ["Connector blocks taped up and pushed into a ceiling", "526", "Connections must be enclosed."],
     ["Sealing the hole where a cable passes through a fire-resisting wall", "527", "Minimising the spread of fire."],
     ["Running data and 230 V cables in the same trunking compartment", "528", "Proximity of band I and band II circuits."],
-    ["Too many computers tripping one 30 mA RCD", "531", "531.3.2, unwanted tripping."],
+    ["Too many computers tripping one 30 mA RCD", "531", "531.3.2(c), unwanted tripping."],
     ["Choosing between Type AC and Type A RCDs", "531", "531.3.3, RCD types."],
     ["The maximum rating of an RCD for fire protection", "532", "Devices for protection against the risk of fire."],
     ["Where an AFDD must be placed", "532", "532.6, AFDDs."],
     ["Choosing a Type 2 surge protective device", "534", "Devices for protection against overvoltage."],
+    ["Fitting another make of circuit-breaker in a consumer unit", "536", "536.4.203, integration of devices and components."],
     ["A plug fuse blowing before the circuit's breaker", "536", "Coordination and selectivity."],
     ["The maximum mounting height of a firefighter's switch", "537", "537.4, firefighter's switches."],
     ["Which devices are suitable for emergency switching", "537", "Table 537.4."],
@@ -400,7 +402,7 @@
       why: "Note 1 to Table 4A1: non-sheathed cables used as protective or protective bonding conductors need not be laid in conduit or ducting." },
     { q: "Leakage downstream of a 30 mA RCD should be no more than:",
       options: ["9 mA", "15 mA", "30 mA", "3 mA"], answer: 0,
-      why: "531.3.2: no more than 30% of the rated residual operating current: 0.3 × 30 = 9 mA." },
+      why: "531.3.2(c): no more than 30% of the rated residual operating current: 0.3 × 30 = 9 mA." },
     { q: "Which RCD type is now the usual choice for general circuits?",
       options: ["Type A", "Type AC", "Type B", "Type C"], answer: 0,
       why: "Type A also detects pulsating DC from electronics. Type C is a circuit breaker curve, not an RCD type." },

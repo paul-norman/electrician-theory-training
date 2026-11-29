@@ -150,9 +150,9 @@
     { id: "fu-052", topic: "inspection", q: "What should the label at a bonding clamp say?",
       options: ["Safety Electrical Connection – Do Not Remove", "Danger: 230 V – Isolate Before Touching", "Earth Point – Test Here Annually", "Warning: Gas Pipe – Do Not Bond"], answer: 0,
       why: "The standard BS 951 label: Safety Electrical Connection – Do Not Remove.", ref: "BS 7671 Chapter 51: notices" },
-    { id: "fu-053", topic: "inspection", q: "Which notice should be fixed at or near the origin after initial verification?",
+    { id: "fu-053", topic: "inspection", q: "Which notice gives the date of the next recommended inspection?",
       options: ["A periodic inspection notice", "A building notice", "A no-smoking notice", "A building control notice"], answer: 0,
-      why: "It gives the date of the next recommended inspection. RCD test notices are needed too where there are RCDs.", ref: "BS 7671 Chapter 51: notices" },
+      why: "It's fixed at or near the origin. Homes are exempt where the certificate, with its guidance for recipients, has been given to the person ordering the work.", ref: "BS 7671 Chapter 51: notices" },
 
     // ---- Dead tests ----
     { id: "fu-060", topic: "dead", q: "Which is the correct order for the first three tests?",
