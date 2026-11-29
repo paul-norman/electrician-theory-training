@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <title>Tool Kit for Your First Years</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/course.css">
@@ -12,7 +13,11 @@
   .filters legend { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 0; margin-bottom: 6px; width: 100%; }
   .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; cursor: pointer; background: var(--surface-2); color: var(--fg); font: inherit; font-size: 0.88rem; }
   .chip[aria-pressed="true"], .chip:has(input:checked) { background: var(--info-bg); border-color: var(--info); color: var(--info); }
-  .chip input { margin: 0; accent-color: var(--info); }
+  /* The checkbox stays in the page for keyboards and screen readers, but the pill itself shows the state. */
+  .chip { position: relative; user-select: none; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+  .chip:has(input:focus-visible), .chip:focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
+  .chip[aria-pressed="true"]::before, .chip:has(input:checked)::before { content: "\2713"; font-weight: 600; }
   .totals { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.92rem; }
   .totals b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .totals .muted { width: 100%; font-size: 0.85rem; }
@@ -32,9 +37,10 @@
   .p2 { background: var(--note-bg); color: var(--note); }
   .p3 { background: var(--info-bg); color: var(--info); }
   .p4, .p5 { background: var(--surface-2); color: var(--muted); }
-  .opt a { font-weight: 500; }
-  .opt .price { display: block; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
-  .opt .none { color: var(--muted); font-style: italic; }
+  td.pick { background: var(--surface-2); }
+  .pick a { font-weight: 500; }
+  .pick .price { display: block; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+  .pick .none { color: var(--muted); font-style: italic; }
   .tag { display: inline-block; font-size: 0.75rem; border-radius: 6px; padding: 1px 7px; margin: 0 4px 4px 0; background: var(--surface-2); border: 1px solid var(--rule); white-space: nowrap; }
   .general { color: var(--muted); font-size: 0.85rem; }
   .hint { display: block; flex-basis: 100%; font-size: 0.82rem; color: var(--note); font-weight: 400; margin-top: 3px; }
@@ -44,6 +50,13 @@
   tr.note strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--info); margin-bottom: 4px; }
   tr.note p { margin: 0 0 6px; }
   tr.note p:last-child { margin-bottom: 0; }
+  .plat-ask { border: 0; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .plat-ask legend { font-weight: 600; color: var(--fg); padding: 0; margin-bottom: 6px; }
+  .plat-ask .chip { background: var(--surface); }
+  .plat-ask .chip:has(input:checked) { background: var(--take-bg); border-color: var(--take); color: var(--take); }
+  .plat-help { width: 100%; font-size: 0.85rem; color: var(--muted); }
+  .pick .plat { display: block; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--take); margin-bottom: 2px; }
+  td.pick.mine { background: var(--take-bg); }
   tr.more.look td { background: var(--note-bg); }
   tr.more td strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
   .empty { color: var(--muted); font-style: italic; }
@@ -51,15 +64,17 @@
     table.tools, table.tools tbody, table.tools tr, table.tools td { display: block; width: auto; }
     table.tools { min-width: 0; }
     table.tools thead { display: none; }
-    table.tools tr.item { padding: 10px var(--gutter-r) 4px var(--gutter-l); border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+    table.tools tr.item { padding: 16px var(--gutter-r) 10px var(--gutter-l); border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
     table.tools tbody tr.item:first-child { border-top: 0; }
     table.tools tr.item td { border: 0; padding: 0; }
     table.tools tr.item td.tool { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     table.tools td.pri { grid-column: 1 / -1; order: 2; }
-    table.tools tr.item td.opt, table.tools tr.item td.tags { order: 3; }
+    table.tools tr.item td.pick, table.tools tr.item td.tags { order: 3; }
     table.tools tr.item td.tags { grid-column: 1 / -1; padding-bottom: 6px; }
-    table.tools tr.item td.opt::before, table.tools tr.item td.tags::before { content: attr(data-label); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    table.tools tr.item td.pick::before, table.tools tr.item td.tags::before { content: attr(data-label); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     table.tools tr.item td.tags:empty { display: none; }
+    table.tools tr.item td.pick { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--rule); }
+    table.tools tr.item td.pick.empty { visibility: hidden; }
     table.tools tr.note td { padding: 12px var(--gutter-r) 12px var(--gutter-l); }
     table.tools tr.more td { border-bottom: 0; border-top: 1px solid var(--rule); padding: 10px var(--gutter-r) 10px var(--gutter-l); }
     .tool-main { display: flex; flex-wrap: wrap; align-items: center; }
@@ -94,7 +109,7 @@
 <script>
 (function () {
   var groupsEl = document.getElementById("groups"), totalsEl = document.getElementById("totals");
-  var state = { maxPri: 5, tags: {} };
+  var state = { maxPri: 5, tags: {}, platforms: {} };
   Object.keys(TOOL_TAGS).forEach(function (k) { state.tags[k] = true; });
   // Remember the filters between visits (ignored if storage is unavailable).
   var KEY = "toolkit-filters";
@@ -103,6 +118,7 @@
     if (saved) {
       if (TOOL_PRIORITIES[saved.maxPri]) state.maxPri = saved.maxPri;
       Object.keys(state.tags).forEach(function (k) { if (saved.tags && typeof saved.tags[k] === "boolean") state.tags[k] = saved.tags[k]; });
+      Object.keys(TOOL_PLATFORMS).forEach(function (k) { if (saved.platforms && saved.platforms[k] === true) state.platforms[k] = true; });
     }
   } catch (e) { /* ignore */ }
   var save = function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } };
@@ -139,12 +155,34 @@
     return t.tags.some(function (k) { return state.tags[k]; });
   };
   var opt = function (o) {
-    if (!o) return '<span class="none">None listed</span>';
+    if (!o) return "";
     var name = o.u ? '<a href="' + esc(o.u) + '" target="_blank" rel="noopener nofollow">' + esc(o.n) + "</a>" : '<span class="none">' + esc(o.n) + "</span>";
     var price = o.p != null ? money(o.p) : (o.u ? "price to check" : "");
-    return name + (price ? '<span class="price">' + price + "</span>" : "");
+    return (o.plat ? '<span class="plat">' + esc(o.plat) + "</span>" : "") + name + (price ? '<span class="price">' + price + "</span>" : "");
   };
 
+  // Which two products a row shows: its default picks, or, if the reader has ticked battery platforms
+  // and the row has picks for them, the dearest of those as the favourite and the cheapest as the alternative.
+  var picks = function (t) {
+    if (!t.platforms) return { best: t.best, alt: t.alt };
+    var mine = Object.keys(TOOL_PLATFORMS).filter(function (k) { return state.platforms[k] && t.platforms[k]; })
+      .map(function (k) { var o = Object.assign({}, t.platforms[k]); o.plat = TOOL_PLATFORMS[k]; return o; });
+    if (!mine.length) {
+      // No platform ticked: keep our favourite, and show the cheapest option across all platforms
+      // (or the row's own alternative, such as a mains tool, if that's cheaper) as the alternative.
+      var pool = Object.keys(t.platforms).map(function (k) { return t.platforms[k]; }).concat(t.alt ? [t.alt] : [])
+        .filter(function (o) { return o.p != null && !(t.best && o.n === t.best.n); });
+      pool.sort(function (a, b) { return a.p - b.p; });
+      return { best: t.best, alt: pool[0] || t.alt };
+    }
+    mine.sort(function (a, b) { return (b.p || 0) - (a.p || 0); });
+    return { best: mine[0], alt: mine.length > 1 ? mine[mine.length - 1] : null, mine: true };
+  };
+  var platformAsk = function () {
+    return '<fieldset class="plat-ask"><legend>Whose batteries do you own?</legend>' + Object.keys(TOOL_PLATFORMS).map(function (k) {
+      return '<label class="chip"><input type="checkbox" data-plat="' + k + '"' + (state.platforms[k] ? " checked" : "") + "> " + esc(TOOL_PLATFORMS[k]) + "</label>";
+    }).join("") + '<span class="plat-help">Tick any you have, and the cordless tools below switch to models that take your batteries.</span></fieldset>';
+  };
   var uid = 0;
   function render() {
     var html = "", best = 0, budget = 0, unpriced = 0, count = 0;
@@ -155,20 +193,21 @@
       if (!list.length) return;
       html += '<section class="group prose"><h2>' + esc(g.title) + '</h2><div class="table-wrap"><table class="tools"><thead><tr><th>Tool</th><th>Priority</th><th>Industry favourite</th><th>Affordable alternative</th><th>Suitable for</th></tr></thead><tbody>';
       notes.forEach(function (t) {
-        html += '<tr class="note"><td colspan="5"><strong>' + esc(t.name) + "</strong><p>" + esc(t.desc) + "</p>" + (t.look ? "<p>" + esc(t.look) + "</p>" : "") + "</td></tr>";
+        html += '<tr class="note"><td colspan="5"><strong>' + esc(t.name) + "</strong><p>" + esc(t.desc) + "</p>" + (t.look ? "<p>" + esc(t.look) + "</p>" : "") + (t.ask === "platforms" ? platformAsk() : "") + "</td></tr>";
       });
       list.forEach(function (t) {
         count++;
-        var b = t.best && t.best.p != null ? t.best.p : null, a = t.alt && t.alt.p != null ? t.alt.p : b;
+        var pk = picks(t);
+        var b = pk.best && pk.best.p != null ? pk.best.p : null, a = pk.alt && pk.alt.p != null ? pk.alt.p : b;
         if (b != null) best += b; if (a != null) budget += a;
         if (b == null && a == null) unpriced++;
         var id = "t" + (uid++);
         html += '<tr class="item"><td class="tool"><span class="tool-main"><span class="tname">' + esc(t.name) + "</span>" + (t.sug ? '<span class="sug">Suggested</span>' : "") + (t.hint ? '<span class="hint">' + esc(t.hint) + "</span>" : "") + "</span>" +
           '<button type="button" class="ibtn" aria-expanded="false" aria-controls="' + id + 'd" aria-label="What is it for: ' + esc(t.name) + '">i</button></td>' +
           '<td class="pri"><span class="prow p' + t.pri + '">' + t.pri + " · " + esc(TOOL_PRIORITIES[t.pri]) + "</span></td>" +
-          '<td class="opt" data-label="Industry favourite">' + opt(t.best) +
+          '<td class="pick' + (pk.best ? "" : " empty") + (pk.mine ? " mine" : "") + '" data-label="Industry favourite">' + opt(pk.best) +
           (t.look ? ' <button type="button" class="ibtn why" aria-expanded="false" aria-controls="' + id + 'w">Why pay more?</button>' : "") + "</td>" +
-          '<td class="opt" data-label="Affordable alternative">' + opt(t.alt) + "</td>" +
+          '<td class="pick' + (pk.alt ? "" : " empty") + (pk.mine ? " mine" : "") + '" data-label="Affordable alternative">' + opt(pk.alt) + "</td>" +
           '<td class="tags" data-label="Suitable for">' + (t.tags.length ? t.tags.map(function (k) { return '<span class="tag">' + esc(TOOL_TAGS[k]) + "</span>"; }).join("") : '<span class="general">General work</span>') + "</td></tr>" +
           '<tr class="more" id="' + id + 'd" hidden><td colspan="5"><strong>What it\'s for</strong>' + esc(t.desc) + "</td></tr>" +
           (t.look ? '<tr class="more look" id="' + id + 'w" hidden><td colspan="5"><strong>What to look for</strong>' + esc(t.look) + "</td></tr>" : "");
@@ -179,6 +218,12 @@
     totalsEl.innerHTML = "<span>" + count + " tools shown</span><span>Industry favourites: <b>" + money(best) + "</b></span><span>Affordable route: <b>" + money(budget) + "</b></span>" +
       '<span class="muted">Totals cover priced items only' + (unpriced ? " (" + unpriced + " not yet priced)" : "") + '. Where there\'s no alternative, the affordable route uses the favourite\'s price.</span>';
   }
+  groupsEl.addEventListener("change", function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute("data-plat"); if (!k) return;
+    if (e.target.checked) state.platforms[k] = true; else delete state.platforms[k];
+    save(); render();
+    var again = groupsEl.querySelector('input[data-plat="' + k + '"]'); if (again) again.focus();
+  });
   groupsEl.addEventListener("click", function (e) {
     var b = e.target.closest(".ibtn"); if (!b) return;
     var row = document.getElementById(b.getAttribute("aria-controls")); if (!row) return;
