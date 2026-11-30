@@ -267,15 +267,16 @@
   // along the drawn path, blue comes back. In three-plate the switch cable's blue (sleeved brown) is the
   // switched line coming back up; in two-plate the cable up to the light carries switched line and neutral.
   var FLOW = { "3": [[0, "any"], [1, 1], [3, 0], [4, 1]], "2": [[0, "any"], [1, 1], [3, 0], [4, 1]] };
-  // Cables drawn as grey sheaths; [path, label?]. Roses sit on the ceiling at x 120 and 280; switches on the wall at x 60 and 220.
+  // Cables drawn as grey sheaths. Roses sit on the ceiling at x 120 and 280 (each cable's end runs under the
+  // rose's edge); switches on the wall at x 60 and 220.
   var C = {
     "3": [
-      "M0,40 H112 V64", "M128,64 V40 H272 V64", "M288,64 V40 H360",
-      "M109,74 H60 V176", "M269,74 H220 V176"
+      "M0,40 H112 V76", "M128,76 V40 H272 V76", "M288,76 V40 H360",
+      "M110,74 H60 V176", "M270,74 H220 V176"
     ],
     "2": [
       "M0,40 H48 V176", "M60,176 V40 H208 V176", "M220,176 V40 H360",
-      "M72,176 V74 H109", "M232,176 V74 H269"
+      "M72,176 V74 H110", "M232,176 V74 H270"
     ]
   };
   var T = {
@@ -336,9 +337,10 @@
     });
     [120, 280].forEach(function (x, k) {
       if (on[k]) h += '<circle class="glow" cx="' + x + '" cy="118" r="20" opacity="0.35"/>';
-      h += '<line x1="' + x + '" y1="80" x2="' + x + '" y2="106" stroke="var(--fg)" stroke-width="2"/>';
+      h += '<line x1="' + x + '" y1="86" x2="' + x + '" y2="106" stroke="var(--fg)" stroke-width="2"/>';
       h += '<circle class="comp" cx="' + x + '" cy="118" r="12"/><path d="M' + (x - 8.5) + ',109.5 l17,17 M' + (x + 8.5) + ',109.5 l-17,17" stroke="var(--fg)" stroke-width="1.8"/>';
-      h += '<circle class="comp" cx="' + x + '" cy="74" r="11"/>';
+      // the ceiling rose: drawn after the cables, so their ends run in under its edges
+      h += '<rect class="comp" x="' + (x - 18) + '" y="66" width="36" height="20" rx="5"/>';
     });
     // switches: a plate with a rocker; the dark half of the rocker shows which way it's pressed (top = on),
     // and ON/OFF beside it, like the circuit breakers elsewhere
@@ -392,14 +394,16 @@
       var cs = cb.cores.map(function (k, i) { var x0 = cb.x + (i - (cb.cores.length - 1) / 2) * 4; return { k: k, x0: x0, tx: blocks[k[1]][3][k[2]] }; });
       var left = cs.filter(function (c) { return c.tx < c.x0; }).sort(function (a, b) { return a.x0 - b.x0; });
       var right = cs.filter(function (c) { return c.tx >= c.x0; }).sort(function (a, b) { return b.x0 - a.x0; });
-      left.concat(right).forEach(function (c) { h += core(c.k[0], c.x0, "top", c.tx, lvl, c.k[3]); lvl += 9; });
+      // fork: the cores split left and right at one height (used where the middle core drops straight down)
+      left.concat(right).forEach(function (c) { h += core(c.k[0], c.x0, "top", c.tx, lvl, c.k[3]); if (!cb.fork) lvl += 9; });
+      if (cb.fork) lvl += 9;
       if (cb.label) h += '<text class="small" x="' + (cb.left ? cb.x - 10 : cb.x + 10) + '" y="32"' + (cb.left ? ' text-anchor="end"' : "") + ' style="font-size:9.5px">' + cb.label + '</text>';
       parts.unshift(h);
     });
     h += parts.join("");
     if (flex) {
       h += '<path d="M' + flex.x + ',254 V222" stroke="var(--muted)" stroke-width="13" stroke-linecap="butt" opacity="0.35" fill="none"/>';
-      flex.cores.forEach(function (k, i) { var b = blocks[k[1]]; h += core(k[0], flex.x + (i - 1) * 4, "bottom", b[3][k[2]], lvlB, false); lvlB -= 9; });
+      flex.cores.forEach(function (k, i) { var b = blocks[k[1]]; h += core(k[0], flex.x + (i - 1) * 4, "bottom", b[3][k[2]], lvlB, false); if (!flex.fork) lvlB -= 9; });
       h += '<text class="small" x="' + (flex.x + 10) + '" y="250" style="font-size:9.5px">flex to the lamp</text>';
     }
     blocks.forEach(function (b) {
@@ -420,18 +424,24 @@
   }
   // Terminal blocks keep a fixed order on every diagram so they're easy to follow. Cable positions, core order
   // and terminal slots were chosen by testing every arrangement and keeping the one with fewest crossings
-  // (earth crossings counted worst).
+  // (earth crossings counted worst) and no two wires running on top of each other.
   function roseSvg() {
     var body = '<rect x="8" y="38" width="304" height="192" rx="26" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>';
     var two = mode === "2";
     // block indexes 0 loop, 1 neutral, 2 switch line, 3 earth; left to right always loop L, switch line, earth, neutral
-    var B = [blk("loop L", 54, 60, 3, two), blk("neutral", 266, 60, 3), blk("switch line", 124, 64, 3), blk("earth", 196, 64, 4)];
-    if (two) { B[2][0] = "switched L"; B[0][0] = "not used"; }
-    var cables = two ? [{ x: 160, label: "from the switch", cores: [["L", 2, 0], ["E", 3, 0], ["N", 1, 0]] }]
-      : [{ x: 175, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 1, 0]] },
-         { x: 50, label: "to switch", cores: [["L", 0, 0], ["E", 3, 0], ["N", 2, 0, true]] },
-         { x: 255, label: "out", cores: [["L", 0, 2], ["E", 3, 2], ["N", 1, 1]] }];
-    var flex = { x: 160, cores: [["L", 2, 1], ["E", 3, 3], ["N", 1, 2]] };
+    // two-plate: one connection point per terminal, with the cable above and the flex below both centred on
+    // the earth terminal, so the earth runs straight and the line and neutral fork either side of it
+    var B = two ? [blk("not used", 54, 60, 1, true), blk("neutral", 266, 60, 1), blk("switched L", 124, 64, 1), blk("earth", 196, 64, 1)]
+      : [blk("loop L", 54, 60, 3), blk("neutral", 266, 60, 3), blk("switch line", 124, 64, 3), blk("earth", 196, 64, 4)];
+    if (!two) B[0][3][0] = 36;   // the "to switch" line drops straight into the loop terminal
+    var cables = two ? [{ x: 196, fork: true, label: "from the switch", cores: [["L", 2, 0], ["E", 3, 0], ["N", 1, 0]] }]
+      : [{ x: 150, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 1, 0]] },
+         { x: 40, label: "to switch", cores: [["L", 0, 0], ["E", 3, 0], ["N", 2, 0, true]] },
+         { x: 290, label: "out", cores: [["L", 0, 2], ["E", 3, 2], ["N", 1, 1]] }];
+    // three-plate flex: centred under the "out" earth so its earth runs straight up; its line and neutral fork at
+    // one height and meet their blocks in line with the "to switch" blue and the "out" neutral above
+    var flex = two ? { x: 196, fork: true, cores: [["L", 2, 0], ["E", 3, 0], ["N", 1, 0]] }
+      : { x: B[3][3][2], fork: true, cores: [["L", 2, 0], ["E", 3, 2], ["N", 1, 1]] };
     return panel("Ceiling rose, cover off", body, B, cables, flex);
   }
   function switchSvg() {
@@ -439,9 +449,10 @@
     var two = mode === "2";
     // block indexes 0 COM, 1 L1, 2 L2, 3 earth, 4 neutrals
     var B = two ? swBlocks(2, true, 3, ["neutrals", 3]) : swBlocks(1, true, 1, null);
-    var cables = two ? [{ x: 155, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 4, 1]] },
-                         { x: 65, label: "out", cores: [["L", 0, 0], ["E", 3, 0], ["N", 4, 0]] },
-                         { x: 260, label: "to light", cores: [["L", 1, 0], ["E", 3, 2], ["N", 4, 2]] }]
+    if (two) B[0][3][0] = 46;   // the "out" line drops straight into COM
+    var cables = two ? [{ x: 140, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 4, 1]] },
+                         { x: 50, label: "out", cores: [["L", 0, 0], ["E", 3, 0], ["N", 4, 0]] },
+                         { x: 290, label: "to light", left: true, cores: [["L", 1, 0], ["E", 3, 2], ["N", 4, 2]] }]
       : [{ x: 160, label: "from the rose", cores: [["L", 0, 0], ["E", 3, 0], ["N", 1, 0, true]] }];
     return panel("Switch, from behind (in its back box)", body, B, cables, null);
   }
