@@ -319,7 +319,8 @@
     h += '<path class="wire w-line" d="' + dstr(L) + '" stroke-width="2"/>';
     h += '<path class="wire w-cpc-g" d="' + dstr(E) + '" stroke-width="2"/><path class="wire w-cpc-y" d="' + dstr(E) + '" stroke-width="2" style="stroke-dasharray:2.5 4.5;stroke-linecap:butt"/>';
     h += '<path class="wire w-neutral" d="' + dstr(N) + '" stroke-width="2"/>';
-    if (sleeved) { var len = plen(N); h += '<path class="wire w-line" d="' + dstr(N) + '" stroke-width="2.6" stroke-linecap="butt" style="stroke-dasharray:12 ' + (len - 24).toFixed(1) + ' 12"/>'; }
+    // the rose end is longer because part of it runs under the rose
+    if (sleeved) { var len = plen(N); h += '<path class="wire w-line" d="' + dstr(N) + '" stroke-width="2.6" stroke-linecap="butt" style="stroke-dasharray:20 ' + (len - 32).toFixed(1) + ' 12"/>'; }
     return h;
   }
   function draw() {
@@ -391,19 +392,23 @@
       h += '<path d="M' + cb.x + ',24 V56" stroke="var(--muted)" stroke-width="' + (cb.cores.length * 4 + 1) + '" stroke-linecap="butt" opacity="0.35" fill="none"/>';
       // cores heading left peel off leftmost first, cores heading right peel off rightmost first,
       // so no core's horizontal run crosses a neighbour that's still coming down
-      var cs = cb.cores.map(function (k, i) { var x0 = cb.x + (i - (cb.cores.length - 1) / 2) * 4; return { k: k, x0: x0, tx: blocks[k[1]][3][k[2]] }; });
+      var cs = cb.cores.map(function (k, i) { var x0 = cb.x + (i - (cb.cores.length - 1) / 2) * 4; return { k: k, i: i, x0: x0, tx: blocks[k[1]][3][k[2]] }; });
       var left = cs.filter(function (c) { return c.tx < c.x0; }).sort(function (a, b) { return a.x0 - b.x0; });
       var right = cs.filter(function (c) { return c.tx >= c.x0; }).sort(function (a, b) { return b.x0 - a.x0; });
       // fork: the cores split left and right at one height (used where the middle core drops straight down)
-      left.concat(right).forEach(function (c) { h += core(c.k[0], c.x0, "top", c.tx, lvl, c.k[3]); if (!cb.fork) lvl += 9; });
-      if (cb.fork) lvl += 9;
+      // lv: a hand-set turning height for each core (in cores order), where a layout needs it
+      if (cb.lv) cs.forEach(function (c) { h += core(c.k[0], c.x0, "top", c.tx, cb.lv[c.i], c.k[3]); });
+      else {
+        left.concat(right).forEach(function (c) { h += core(c.k[0], c.x0, "top", c.tx, lvl, c.k[3]); if (!cb.fork) lvl += 9; });
+        if (cb.fork) lvl += 9;
+      }
       if (cb.label) h += '<text class="small" x="' + (cb.left ? cb.x - 10 : cb.x + 10) + '" y="32"' + (cb.left ? ' text-anchor="end"' : "") + ' style="font-size:9.5px">' + cb.label + '</text>';
       parts.unshift(h);
     });
     h += parts.join("");
     if (flex) {
       h += '<path d="M' + flex.x + ',254 V222" stroke="var(--muted)" stroke-width="13" stroke-linecap="butt" opacity="0.35" fill="none"/>';
-      flex.cores.forEach(function (k, i) { var b = blocks[k[1]]; h += core(k[0], flex.x + (i - 1) * 4, "bottom", b[3][k[2]], lvlB, false); if (!flex.fork) lvlB -= 9; });
+      flex.cores.forEach(function (k, i) { var b = blocks[k[1]]; h += core(k[0], flex.x + (i - 1) * 4, "bottom", b[3][k[2]], flex.lv ? flex.lv[i] : lvlB, false); if (!flex.fork) lvlB -= 9; });
       h += '<text class="small" x="' + (flex.x + 10) + '" y="250" style="font-size:9.5px">flex to the lamp</text>';
     }
     blocks.forEach(function (b) {
@@ -433,15 +438,19 @@
     // the earth terminal, so the earth runs straight and the line and neutral fork either side of it
     var B = two ? [blk("not used", 54, 60, 1, true), blk("neutral", 266, 60, 1), blk("switched L", 124, 64, 1), blk("earth", 196, 64, 1)]
       : [blk("loop L", 54, 60, 3), blk("neutral", 266, 60, 3), blk("switch line", 124, 64, 3), blk("earth", 196, 64, 4)];
-    if (!two) B[0][3][0] = 36;   // the "to switch" line drops straight into the loop terminal
+    if (!two) {
+      // three-plate: "to switch" line straight into loop L, "out" neutral straight into neutral; the flex lines up
+      // with the "to switch" blue (switch line), the "in" earth and the "in" neutral
+      B[0][3] = [36, 54, 70]; B[1][3] = [244, 284]; B[3][3] = [176, 190, 204];
+    }
     var cables = two ? [{ x: 196, fork: true, label: "from the switch", cores: [["L", 2, 0], ["E", 3, 0], ["N", 1, 0]] }]
-      : [{ x: 150, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 1, 0]] },
-         { x: 40, label: "to switch", cores: [["L", 0, 0], ["E", 3, 0], ["N", 2, 0, true]] },
-         { x: 290, label: "out", cores: [["L", 0, 2], ["E", 3, 2], ["N", 1, 1]] }];
+      : [{ x: 160, label: "in", lv: [84, 93, 84], cores: [["L", 0, 1], ["E", 3, 1], ["N", 1, 0]] },
+         { x: 40, label: "to switch", lv: [66, 102, 75], cores: [["L", 0, 0], ["E", 3, 0], ["N", 2, 0, true]] },
+         { x: 280, label: "out", lv: [111, 66, 66], cores: [["L", 0, 2], ["E", 3, 2], ["N", 1, 1]] }];
     // three-plate flex: centred under the "out" earth so its earth runs straight up; its line and neutral fork at
     // one height and meet their blocks in line with the "to switch" blue and the "out" neutral above
     var flex = two ? { x: 196, fork: true, cores: [["L", 2, 0], ["E", 3, 0], ["N", 1, 0]] }
-      : { x: B[3][3][2], fork: true, cores: [["L", 2, 0], ["E", 3, 2], ["N", 1, 1]] };
+      : { x: 160, lv: [212, 203, 212], cores: [["L", 2, 0], ["E", 3, 1], ["N", 1, 0]] };
     return panel("Ceiling rose, cover off", body, B, cables, flex);
   }
   function switchSvg() {
@@ -449,10 +458,12 @@
     var two = mode === "2";
     // block indexes 0 COM, 1 L1, 2 L2, 3 earth, 4 neutrals
     var B = two ? swBlocks(2, true, 3, ["neutrals", 3]) : swBlocks(1, true, 1, null);
-    if (two) B[0][3][0] = 46;   // the "out" line drops straight into COM
-    var cables = two ? [{ x: 140, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 4, 1]] },
-                         { x: 50, label: "out", cores: [["L", 0, 0], ["E", 3, 0], ["N", 4, 0]] },
-                         { x: 290, label: "to light", left: true, cores: [["L", 1, 0], ["E", 3, 2], ["N", 4, 2]] }]
+    // two-plate: "out" line straight into COM and "to light" neutral straight into the neutrals connector;
+    // "in" is centred, its line and neutral turning at one height
+    if (two) { B[0][3] = [46, 66]; B[3][3] = [181, 192, 203]; B[4][3] = [238, 250, 276]; }
+    var cables = two ? [{ x: 160, label: "in", lv: [66, 84, 66], cores: [["L", 0, 1], ["E", 3, 1], ["N", 4, 1]] },
+                         { x: 50, label: "out", lv: [66, 93, 75], cores: [["L", 0, 0], ["E", 3, 0], ["N", 4, 0]] },
+                         { x: 272, label: "to light", left: true, lv: [102, 111, 66], cores: [["L", 1, 0], ["E", 3, 2], ["N", 4, 2]] }]
       : [{ x: 160, label: "from the rose", cores: [["L", 0, 0], ["E", 3, 0], ["N", 1, 0, true]] }];
     return panel("Switch, from behind (in its back box)", body, B, cables, null);
   }
