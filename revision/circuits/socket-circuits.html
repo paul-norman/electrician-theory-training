@@ -32,6 +32,12 @@
   </aside>
 
   <section class="prose">
+    <h2>The ring final circuit</h2>
+    <p>The ring is a British design. Both ends of the cable connect to the same 30 or 32 A device, so current reaches each socket along two parallel paths and the load is shared between the two legs. That lets 2.5 mm² cable, rated well below 32 A on its own, serve a 32 A circuit: regulation 433.1.204 accepts it as long as the cable's current-carrying capacity (I<sub>z</sub>, after any correction factors) is at least <strong>20 A</strong>, and the load is spread so no part of the ring carries more than that for long periods.</p>
+    <p>It was designed in the 1940s, when copper was short after the war: a ring covers a big floor area with less cable than radials would. Many electricians now prefer radials, but you'll meet rings in most existing homes, usually one downstairs, one upstairs and sometimes one just for the kitchen.</p>
+  </section>
+
+  <section class="prose">
     <h2>How can both ends go back to the board?</h2>
     <p>It looks wrong at first: a cable that leaves the board and comes straight back sounds like a short circuit. The trick is to stop thinking about the <em>cable</em> and think about each <strong>conductor</strong> on its own.</p>
     <ul>
@@ -50,7 +56,7 @@
     </div>
     <div class="stage">
       <svg id="spSvg" viewBox="0 0 360 214" role="img" aria-labelledby="wsplitd" style="max-width:600px;margin:0 auto">
-        <title id="wsplitd">The line conductor of a ring drawn as a loop starting and ending at the same breaker terminal. One socket with a load sits somewhere on the loop. Moving dashes show the current reaching it along both legs: faster and thicker on the shorter leg, which carries more of the current.</title>
+        <title id="wsplitd">A ring drawn as three loops: the line, the earth (circuit protective conductor) and the neutral. Both ends of the line go into the RCBO's line terminal, both ends of the neutral into its neutral terminal, and both ends of the earth to a shared earth block. One socket with a load sits somewhere on the ring. Moving dashes show the current reaching it along both legs of the line and returning along both legs of the neutral: faster and thicker on the shorter leg, which carries more of the current. The earth carries no current.</title>
         <g id="spG"></g>
       </svg>
     </div>
@@ -62,13 +68,10 @@
       <div class="ro"><span class="k">Leg A, from the top end</span><span class="v" id="spA">—</span><span class="s" id="spAs"></span></div>
       <div class="ro"><span class="k">Leg B, from the bottom end</span><span class="v" id="spB">—</span><span class="s" id="spBs"></span></div>
     </div>
-    <p class="caption">Only the line conductor is drawn. The neutral is a second loop alongside it, and the current comes back to the board along both of its legs in the same proportions.</p>
+    <p class="caption">The current goes out along both legs of the line (brown) and comes back along both legs of the neutral (blue) in the same proportions. The earth (green and yellow) is a third loop, with both ends joined at the earth block; it carries no current unless there's a fault.</p>
   </section>
 
   <section class="prose">
-    <h2>The ring final circuit</h2>
-    <p>The ring is a British design from the 1940s. Both ends of the cable connect to the same 30 or 32 A device, so current reaches each socket along two parallel paths and the load is shared between the two legs. That lets 2.5 mm² cable, rated well below 32 A on its own, serve a 32 A circuit: regulation 433.1.204 accepts it as long as the cable's current-carrying capacity (I<sub>z</sub>, after any correction factors) is at least <strong>20 A</strong>, and the load is spread so no part of the ring carries more than that for long periods.</p>
-    <p>It was designed in the 1940s, when copper was short after the war: a ring covers a big floor area with less cable than radials would. Many electricians now prefer radials, but you'll meet rings in most existing homes, usually one downstairs, one upstairs and sometimes one just for the kitchen.</p>
     <p>To keep the load spread, cookers, ovens and hobs over 2 kW get their own radial circuit, not the ring (Appendix 15). Rings are for socket-outlets and fused connection units only: never lighting or a cooker.</p>
     <p>The catch is that a ring needs to stay a ring. A break in one leg leaves every socket still working, fed from one side only, and nobody notices that the remaining cable could now be overloaded. That's what the ring final continuity test finds (see <a href="../testing/dead-tests.html">Dead tests</a>).</p>
   </section>
@@ -80,27 +83,35 @@
     </div>
     <div class="stage">
       <svg id="rrSvg" viewBox="0 0 360 204" role="img" aria-labelledby="w0d" style="max-width:600px;margin:0 auto">
-        <title id="w0d">A consumer unit with a ring circuit leaving and returning to it through five sockets, a non-fused spur to one extra socket, a fused connection unit spurred from the socket on the right of the ring, and a separate radial circuit ending at its last socket. Each twin and earth cable is drawn with its brown line, green-and-yellow protective conductor and blue neutral cores side by side.</title>
+        <title id="w0d">A consumer unit with two RCBOs and an earth bar. A ring circuit leaves one RCBO and returns to the same one through five sockets, a non-fused spur to one extra socket, a fused connection unit spurred from the socket on the right of the ring, and a separate radial circuit, on its own RCBO, running through two sockets and ending at the last one. In the board, each cable's line and neutral go to its RCBO and its earth to the earth bar. Each twin and earth cable is drawn with its brown line, green-and-yellow protective conductor and blue neutral cores side by side.</title>
         <!-- wires first, running into the boxes, so the boxes sit on top of their ends -->
-        <g id="rrCables" data-c="M38,92 H90 V30 H300 V160 H90 V112 H38|M222,30 V72|M300,80 H331 V124|M38,102 V188 H160"></g>
-        <rect class="box" x="10" y="80" width="56" height="44" rx="4"/>
+        <rect class="box" x="6" y="62" width="78" height="104" rx="4"/>
+        <rect x="65" y="82" width="12" height="68" rx="2" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.5"/>
+        <g id="rrCables" data-c="*M40,92 H112 V30 H300 V160 H112 V112 H40|M222,30 V72|M300,80 H331 V124|*M40,142 H94 V188 H170"></g>
+        <!-- the consumer unit and its earth bar, drawn under the cables, with one RCBO for the ring and another for the radial on top of them -->
         <rect class="sock" x="132" y="22" width="20" height="16" rx="2"/>
         <rect class="sock" x="212" y="22" width="20" height="16" rx="2"/>
         <rect class="sock" x="292" y="70" width="16" height="20" rx="2"/>
         <rect class="sock" x="212" y="152" width="20" height="16" rx="2"/>
         <rect class="sock" x="132" y="152" width="20" height="16" rx="2"/>
         <rect class="sock" x="212" y="64" width="20" height="16" rx="2"/>
-        <rect x="322" y="121" width="18" height="18" rx="2" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.8"/>
-        <rect class="sock" x="150" y="180" width="20" height="16" rx="2"/>
-        <text class="small" x="38" y="106" text-anchor="middle">board</text>
+        <rect id="rrFcu" x="322" y="121" width="18" height="18" rx="2" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.8"/>
+        <rect class="sock" x="120" y="180" width="20" height="16" rx="2"/>
+        <rect class="sock" x="160" y="180" width="20" height="16" rx="2"/>
+        <rect x="12" y="76" width="46" height="46" rx="3" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.8"/>
+        <rect x="12" y="128" width="46" height="30" rx="3" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.8"/>
+        <text class="small" x="45" y="57" text-anchor="middle">consumer unit</text>
+        <text class="small" x="35" y="97" text-anchor="middle">RCBO</text><text class="small" x="35" y="110" text-anchor="middle">32 A</text>
+        <text class="small" x="35" y="141" text-anchor="middle">RCBO</text><text class="small" x="35" y="153" text-anchor="middle">20 A</text>
+        <text class="small" x="71" y="78" text-anchor="middle">E</text>
         <text class="small" x="206" y="76" text-anchor="end">non-fused spur</text>
         <text class="small" x="331" y="153" text-anchor="middle">FCU</text>
         <text class="small" x="170" y="104" text-anchor="middle">ring: out and back</text>
-        <text class="small" x="170" y="118" text-anchor="middle">to the same device</text>
-        <text class="small" x="178" y="192">radial: stops at the last socket</text>
+        <text class="small" x="170" y="118" text-anchor="middle">to the same RCBO</text>
+        <text class="small" x="188" y="186">radial: its own RCBO,</text><text class="small" x="188" y="198">stops at the last socket</text>
       </svg>
     </div>
-    <p class="caption">Each cable is twin and earth: brown line, green-and-yellow <abbr title="circuit protective conductor">CPC</abbr> (bare in the cable, sleeved where it's terminated) and blue neutral.</p>
+    <p class="caption">Each circuit's line and neutral go to its own protective device in the consumer unit (an RCBO here; an MCB with a separate RCD does the same job), and every earth goes to the shared earth bar (E). Each cable is twin and earth: brown line, green-and-yellow <abbr title="circuit protective conductor">CPC</abbr> (bare in the cable, sleeved where it's terminated) and blue neutral.</p>
   </figure>
 
   <section class="prose">
@@ -241,16 +252,42 @@
     });
   }
   var dstr = function (P) { return P.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(""); };
+  // A cable written "*M..." starts (and may end) inside the board: its sheath is stripped at the board edge,
+  // its earth core stops on the earth bar, and the line and neutral carry on over the bar into the RCBO.
+  var BOARD = 84, BAR = 71;
+  function trim(P, x) {
+    P = P.map(function (p) { return p.slice(); });
+    if (P[0][0] < x) P[0][0] = x;
+    var n = P.length - 1; if (P[n][0] < x) P[n][0] = x;
+    return P;
+  }
   function cable(d) {
-    var P = pts(d), h = '<path d="' + d + '" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>';
-    h += '<path class="wire w-line" d="' + dstr(offset(P, -2.8)) + '" stroke-width="2"/>';
-    var e = dstr(offset(P, 0));
+    var inBoard = d.charAt(0) === "*"; if (inBoard) d = d.slice(1);
+    var P = pts(d), S = inBoard ? trim(P, BOARD) : P, E = offset(P, 0);
+    var h = '<path d="' + dstr(S) + '" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="' + (inBoard ? "butt" : "round") + '" stroke-linejoin="round" opacity="0.28"/>';
+    if (inBoard) E = trim(E, BAR);
+    var e = dstr(E);
     h += '<path class="wire w-cpc-g" d="' + e + '" stroke-width="2"/><path class="wire w-cpc-y" d="' + e + '" stroke-width="2" style="stroke-dasharray:2.5 4.5;stroke-linecap:butt"/>';
+    if (inBoard) [E[0], E[E.length - 1]].forEach(function (q) { if (q[0] === BAR) h += '<circle cx="' + BAR + '" cy="' + q[1] + '" r="2.6" fill="var(--cpc-g)" stroke="var(--fg)" stroke-width="1"/>'; });
+    h += '<path class="wire w-line" d="' + dstr(offset(P, -2.8)) + '" stroke-width="2"/>';
     h += '<path class="wire w-neutral" d="' + dstr(offset(P, 2.8)) + '" stroke-width="2"/>';
     return h;
   }
   var g = document.getElementById("rrCables");
   g.innerHTML = g.getAttribute("data-c").split("|").map(cable).join("");
+  // Faces: each socket gets the three UK pin slots (earth at the top, neutral and line below);
+  // the FCU gets a fuse symbol (a rectangle with the conductor running through it).
+  var NS = "http://www.w3.org/2000/svg", face = "";
+  document.querySelectorAll("#rrSvg rect.sock").forEach(function (r) {
+    var cx = +r.getAttribute("x") + +r.getAttribute("width") / 2, cy = +r.getAttribute("y") + +r.getAttribute("height") / 2;
+    face += '<rect x="' + (cx - 0.65) + '" y="' + (cy - 4.6) + '" width="1.3" height="3.2" rx="0.3" fill="var(--fg)"/>';
+    face += '<rect x="' + (cx - 5.2) + '" y="' + (cy + 1.6) + '" width="3.2" height="1.3" rx="0.3" fill="var(--fg)"/>';
+    face += '<rect x="' + (cx + 2) + '" y="' + (cy + 1.6) + '" width="3.2" height="1.3" rx="0.3" fill="var(--fg)"/>';
+  });
+  var fcu = document.getElementById("rrFcu"), fx = +fcu.getAttribute("x") + 9, fy = +fcu.getAttribute("y") + 9;
+  face += '<path d="M' + (fx - 7) + ',' + fy + ' H' + (fx + 7) + '" stroke="var(--fg)" stroke-width="1.2"/>';
+  face += '<rect x="' + (fx - 4.5) + '" y="' + (fy - 2.5) + '" width="9" height="5" fill="none" stroke="var(--fg)" stroke-width="1.4"/>';
+  var fg = document.createElementNS(NS, "g"); fg.innerHTML = face; document.getElementById("rrSvg").appendChild(fg);
   var svg = document.getElementById("rrSvg");
   Course.layout(svg.parentNode, 600, function (m) { svg.classList.toggle("wide-text", m === "wide"); });
 })();
@@ -259,34 +296,58 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  // The ring's line conductor as one loop: out from the breaker terminal, round, and back to the same terminal.
-  var LOOP = [[66, 96], [100, 96], [100, 34], [320, 34], [320, 180], [100, 180], [100, 118], [66, 118]];
-  var seg = [], total = 0;
-  for (var i = 1; i < LOOP.length; i++) { var l = Math.hypot(LOOP[i][0] - LOOP[i - 1][0], LOOP[i][1] - LOOP[i - 1][1]); seg.push(l); total += l; }
-  // inner length (excluding the short tails in the board) is what the slider runs along
-  var tail = seg[0], inner = total - seg[0] - seg[seg.length - 1];
-  function at(d) { for (var i = 0; i < seg.length; i++) { if (d <= seg[i]) { var f = d / seg[i]; return [LOOP[i][0] + (LOOP[i + 1][0] - LOOP[i][0]) * f, LOOP[i][1] + (LOOP[i + 1][1] - LOOP[i][1]) * f, i]; } d -= seg[i]; } return LOOP[LOOP.length - 1].concat([seg.length - 1]); }
-  function upTo(d) { var p = at(d), out = LOOP.slice(0, p[2] + 1); out.push([p[0], p[1]]); return out; }
-  function from(d) { var p = at(d); return [[p[0], p[1]]].concat(LOOP.slice(p[2] + 1)); }
+  // Three nested loops, 12 apart: earth outermost (both ends to the earth block left of the RCBO, wrapping
+  // round it), line in the middle and neutral inside (both ends of each to its own RCBO terminal).
+  // Traced clockwise, so "inward" is (-dy, dx).
+  var LL = [[80, 84], [124, 84], [124, 32], [328, 32], [328, 182], [124, 182], [124, 130], [80, 130]];
+  var NN = [[90, 96], [136, 96], [136, 44], [316, 44], [316, 170], [136, 170], [136, 118], [90, 118]];
+  var EE = [[12, 104], [12, 70], [112, 70], [112, 20], [340, 20], [340, 194], [112, 194], [112, 144], [12, 144], [12, 110]];
+  function lens(P) { var s = []; for (var i = 1; i < P.length; i++) s.push(Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return s; }
+  var seg = lens(LL);
+  // the slider runs along the top, right and bottom of the ring (not the short runs by the board)
+  var tail = seg[0] + seg[1], inner = seg[2] + seg[3] + seg[4];
+  function at(P, S, d) { for (var i = 0; i < S.length; i++) { if (d <= S[i]) { var f = d / S[i]; return [P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f, i]; } d -= S[i]; } return P[P.length - 1].concat([S.length - 1]); }
+  function upTo(P, S, d) { var p = at(P, S, d), out = P.slice(0, p[2] + 1); out.push([p[0], p[1]]); return out; }
+  function from(P, S, d) { var p = at(P, S, d); return [[p[0], p[1]]].concat(P.slice(p[2] + 1)); }
+  // distance along loop P to the point on segment i nearest q (clamped to the segment)
+  function along(P, S, i, q) {
+    var d = 0; for (var k = 0; k < i; k++) d += S[k];
+    var a = P[i], b = P[i + 1], t = ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (S[i] * S[i]);
+    return d + Math.max(0, Math.min(1, t)) * S[i];
+  }
+  var nseg = lens(NN);
   var ds = function (P) { return P.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(""); };
   function draw() {
-    var f = +$("spPos").value / 100, I = +$("spI").value, d = tail + f * inner, p = at(d);
+    var f = +$("spPos").value / 100, I = +$("spI").value, d = tail + f * inner, p = at(LL, seg, d);
     var ia = I * (1 - f), ib = I * f; // current divides in inverse proportion to each leg's length
+    var a = LL[p[2]], b = LL[p[2] + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
+    var q = [p[0] + 12 * nx, p[1] + 12 * ny], dn = along(NN, nseg, p[2], q);
     var h = "";
-    h += '<path class="wire w-line" d="' + ds(LOOP) + '"/>';
-    h += '<path class="flow" id="spFa" d="' + ds(upTo(d)) + '"/>';
-    h += '<path class="flow" id="spFb" d="' + ds(from(d).slice().reverse()) + '"/>';
-    // breaker with its one line terminal, and the socket
-    h += '<rect x="12" y="78" width="54" height="58" rx="4" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>';
-    h += '<text x="39" y="102" text-anchor="middle" class="small">breaker</text><text x="39" y="116" text-anchor="middle" class="small">32 A</text>';
-    h += '<circle cx="66" cy="107" r="4" fill="var(--fg)"/><path d="M66,96 V118" stroke="var(--fg)" stroke-width="2"/>';
-    h += '<rect x="' + (p[0] - 12) + '" y="' + (p[1] - 10) + '" width="24" height="20" rx="3" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.8"/>';
-    h += '<text x="200" y="106" text-anchor="middle" class="small">both ends of the brown</text><text x="200" y="120" text-anchor="middle" class="small">go into the same terminal</text>';
-    h += '<text x="110" y="26" class="small" style="fill:var(--flow)">leg A</text><text x="110" y="200" class="small" style="fill:var(--flow)">leg B</text>';
+    // the RCBO goes first, so the line and neutral show running into it
+    h += '<rect x="40" y="76" width="50" height="62" rx="4" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/>';
+    h += '<text x="60" y="103" text-anchor="middle" class="small">RCBO</text><text x="60" y="117" text-anchor="middle" class="small">32 A</text>';
+    // earth wires first, then the earth block over their ends
+    h += '<path class="wire w-cpc-g" d="' + ds(EE) + '"/><path class="wire w-cpc-y" d="' + ds(EE) + '" style="stroke-linecap:butt"/>';
+    h += '<rect x="2" y="92" width="20" height="30" rx="3" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/><text x="12" y="111" text-anchor="middle" class="small">E</text>';
+    h += '<path class="wire w-line" d="' + ds(LL) + '"/>';
+    h += '<path class="wire w-neutral" d="' + ds(NN) + '"/>';
+    // each pair of ends joined on one terminal
+    h += '<path d="M80,84 V130" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="107" r="3.5" fill="var(--line)"/>';
+    h += '<path d="M90,96 V118" stroke="var(--neutral)" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="107" r="3.5" fill="var(--neutral)"/>';
+    // current out along both legs of the line, and back along both legs of the neutral
+    h += '<path class="flow" id="spFa" d="' + ds(upTo(LL, seg, d)) + '"/>';
+    h += '<path class="flow" id="spFb" d="' + ds(from(LL, seg, d).slice().reverse()) + '"/>';
+    h += '<path class="flow" id="spNa" d="' + ds(upTo(NN, nseg, dn).slice().reverse()) + '"/>';
+    h += '<path class="flow" id="spNb" d="' + ds(from(NN, nseg, dn)) + '"/>';
+    h += '<rect x="' + (p[0] - (nx ? 20 : 12)) + '" y="' + (p[1] - (ny ? 20 : 12)) + '" width="' + (nx ? 40 : 24) + '" height="' + (ny ? 40 : 24) + '" rx="3" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="1.8" opacity="0.85"/>';
+    h += '<text x="226" y="97" text-anchor="middle" class="small">both ends of the line</text><text x="226" y="111" text-anchor="middle" class="small">and neutral go into their</text><text x="226" y="125" text-anchor="middle" class="small">respective RCBO terminals</text>';
+    h += '<text x="144" y="62" class="small" style="fill:var(--flow)">leg A</text><text x="144" y="152" class="small" style="fill:var(--flow)">leg B</text>';
     $("spG").innerHTML = h;
     Course.setFlow($("spFa"), ia, 13); Course.setFlow($("spFb"), ib, 13);
+    Course.setFlow($("spNa"), ia, 13); Course.setFlow($("spNb"), ib, 13);
     // dash thickness follows each leg's share of the current, so the busier leg stands out
-    $("spFa").style.strokeWidth = (2 + 6 * (1 - f)).toFixed(1); $("spFb").style.strokeWidth = (2 + 6 * f).toFixed(1);
+    var wa = (2 + 6 * (1 - f)).toFixed(1), wb = (2 + 6 * f).toFixed(1);
+    $("spFa").style.strokeWidth = wa; $("spNa").style.strokeWidth = wa; $("spFb").style.strokeWidth = wb; $("spNb").style.strokeWidth = wb;
     $("spPosO").textContent = Math.round(f * 100) + "% of the way round";
     $("spIO").textContent = I + " A";
     $("spA").textContent = Course.sig(ia, 3) + " A"; $("spAs").textContent = Math.round((1 - f) * 100) + "% of the current";

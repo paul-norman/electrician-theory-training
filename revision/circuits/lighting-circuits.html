@@ -16,7 +16,7 @@
   .sw:focus { outline: none; }
   .sw:focus-visible .hit { stroke: var(--flow); stroke-width: 2; stroke-dasharray: 3 3; }
   .glow { fill: var(--flow); }
-  #plSvg.wide-text text { font-size: 8px; }
+  #plSvg.wide-text text, #lsSvg.wide-text text { font-size: 8px; }
   .flow.thin { stroke-width: 2.2; stroke-dasharray: 2 8; animation-name: march10; }
   @keyframes march10 { to { stroke-dashoffset: -10; } }
   .strap { stroke-dasharray: none; }
@@ -123,6 +123,12 @@
       </svg>
     </div>
     <p class="caption" id="lsCap" aria-live="polite"></p>
+    <p class="label" style="font-size:0.85rem;font-weight:600;margin-top:4px">Close up: the connections <span class="muted" style="font-weight:400">(schematic: real switches lay their terminals out differently)</span></p>
+    <div class="stage">
+      <svg id="swW" class="only-wide" viewBox="0 0 660 268" role="img" aria-labelledby="swWd" style="margin:0 auto"><title id="swWd">Inside each switch for the switching arrangement chosen, showing which terminal each core goes to.</title><g id="swWg"></g></svg>
+      <svg id="swN" class="only-narrow" viewBox="0 0 320 540" role="img" aria-labelledby="swNd" style="max-width:360px;margin:0 auto"><title id="swNd">Inside each switch for the switching arrangement chosen, showing which terminal each core goes to.</title><g id="swNg"></g></svg>
+    </div>
+    <p class="caption" id="swCap" aria-live="polite"></p>
   </section>
 
   <section class="prose">
@@ -130,8 +136,9 @@
     <ul>
       <li><strong>One-way</strong>: a single switch with two terminals, controlling a light from one place. Twin and earth runs to the switch.</li>
       <li><strong>Two-way</strong>: for a light switched from two places, such as the top and bottom of the stairs. Each two-way switch has a common terminal (COM) and two others (L1 and L2). The two switches are joined by two <strong>strappers</strong> in three-core and earth cable. The light is on when both switches connect their commons to the same strapper; operating either switch changes that.</li>
-      <li><strong>Intermediate</strong>: for three or more places, such as a long landing. Intermediate switches go in the strappers between the two two-way switches. Each one either passes the strappers straight through or crosses them over, so every switch changes the light.</li>
+      <li><strong>Intermediate</strong>: for three or more places, such as a long landing. An intermediate switch is a different type from a one-way or two-way switch: it has four terminals (two pairs) and no common. Intermediate switches go in the strappers between the two two-way switches. Each one either passes the strappers straight through or crosses them over, so every switch changes the light.</li>
     </ul>
+    <p>Most plate switches sold are <strong>two-way</strong> (a single-pole changeover: COM connects to L1 or L2), used one-way by leaving L2 empty. An <strong>intermediate</strong> is a crossover switch: it connects its two pairs straight through or crossed over. Where a multi-gang plate needs a mix, such as one intermediate and two two-way gangs, use a <strong>grid switch</strong> system, which builds the plate from separate switch modules.</p>
     <p>In three-core and earth, the cores are brown, black and grey. Where they're used as strappers or switched lines, they're identified as line conductors (with brown sleeving where needed), because all of them can be live.</p>
   </section>
 
@@ -171,10 +178,10 @@
     document.querySelectorAll("#mode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-m") === st.m)); });
     h += '<text class="small" x="8" y="94">L</text><text class="small" x="8" y="' + (YN + 4) + '">N</text>';
     // lamp and neutral (common to all)
-    h += wire("w-neutral", "M16," + YN + " H320 V112");
+    h += wire("w-neutral", "M24," + YN + " H320 V112");
     if (st.m === "one") {
       lit = st.one === 1;
-      h += wire("w-line", "M16,90 H120 M160,90 H298");
+      h += wire("w-line", "M24,90 H120 M160,90 H298");
       h += st.one ? lever(124, 90, 156, 90) : lever(124, 90, 154, 72);
       h += contact(124, 90) + contact(156, 90);
       h += '<text class="small" x="140" y="114" text-anchor="middle">one-way switch</text>';
@@ -182,7 +189,7 @@
     } else {
       var xA = 70, xB = 270, xI1 = 150, xI2 = 190;
       var aY = st.a ? YB : YT, bY = st.b ? YB : YT;
-      h += wire("w-line", "M16,90 H" + (xA - 4));
+      h += wire("w-line", "M24,90 H" + (xA - 4));
       h += wire("w-line", "M" + (xB + 4) + ",90 H298");
       if (st.m === "two") {
         h += wire("w-line", "M" + (xA + 30) + "," + YT + " H" + (xB - 30) + " M" + (xA + 30) + "," + YB + " H" + (xB - 30));
@@ -255,7 +262,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var mode = "3", on = [true, false];
+  var mode = "3", on = [false, true];
   // Which cores carry current, per cable: [cable index, needs lamp (0, 1 or "any")]. Brown runs forwards
   // along the drawn path, blue comes back. In three-plate the switch cable's blue (sleeved brown) is the
   // switched line coming back up; in two-plate the cable up to the light carries switched line and neutral.
@@ -358,31 +365,38 @@
   // Each panel is 320 × 250. A block is [label, centre x, width, slot xs, unused?]; a core is
   // [colour, from x (sheath), "top"|"bottom", block index, slot index, sleeved?].
   var BLK_Y = 150, BLK_H = 22;
-  var COL = { L: "var(--line)", N: "var(--neutral)", E: "cpc" };
+  // L brown, N blue, E green-and-yellow; K black and G grey are the other two cores of three-core and earth.
+  var COL = { L: "var(--line)", N: "var(--neutral)", E: "cpc", K: "var(--l2)", G: "var(--l3)" };
   function core(c, x0, side, tx, lvl, sleeved) {
     var y0 = side === "top" ? 56 : 222, ty = side === "top" ? BLK_Y : BLK_Y + BLK_H;
     var P = [[x0, y0], [x0, lvl], [tx, lvl], [tx, ty]];
-    var d = dstr(P), h;
-    if (c === "E") h = '<path class="wire w-cpc-g" d="' + d + '" stroke-width="2.4"/><path class="wire w-cpc-y" d="' + d + '" stroke-width="2.4" style="stroke-dasharray:2.5 4.5;stroke-linecap:butt"/>';
-    else h = '<path class="wire" d="' + d + '" stroke="' + COL[c] + '" stroke-width="2.4"/>';
+    // a thin outline in the background colour, so where one core passes over another there's a visible gap
+    var d = dstr(P), h = '<path d="' + d + '" fill="none" stroke="var(--surface)" stroke-width="5.2" stroke-linejoin="miter"/>';
+    if (c === "E") h += '<path class="wire w-cpc-g" d="' + d + '" stroke-width="2.4"/><path class="wire w-cpc-y" d="' + d + '" stroke-width="2.4" style="stroke-dasharray:2.5 4.5;stroke-linecap:butt"/>';
+    else h += (c === "K" ? '<path class="wire ph2-halo" d="' + d + '" stroke-width="4"/>' : "") + '<path class="wire" d="' + d + '" stroke="' + COL[c] + '" stroke-width="2.4"/>';
     if (sleeved) { var len = plen(P); h += '<path class="wire w-line" d="' + d + '" stroke-width="3" stroke-linecap="butt" style="stroke-dasharray:12 ' + (len - 24).toFixed(1) + ' 12"/>'; }
     return h;
   }
   function panel(title, body, blocks, cables, flex) {
     var h = '<text class="small" x="160" y="10" text-anchor="middle" style="font-weight:600;fill:var(--fg)">' + title + '</text>';
     h += body;
-    var lvl = 66, lvlB = 212;
+    var lvl = 66, lvlB = 212, parts = [];
+    // Levels are handed out in cable order, but the cables are drawn in reverse, so a cable's cores that
+    // reach across the panel near the top pass over the cables listed after it.
     cables.forEach(function (cb) {
-      // the sheath carries on inside the enclosure before the cores come out (best practice)
-      h += '<path d="M' + cb.x + ',24 V56" stroke="var(--muted)" stroke-width="13" stroke-linecap="butt" opacity="0.35" fill="none"/>';
+      var h = "";
+      // the sheath carries on inside the enclosure before the cores come out (best practice); 4 px per core
+      h += '<path d="M' + cb.x + ',24 V56" stroke="var(--muted)" stroke-width="' + (cb.cores.length * 4 + 1) + '" stroke-linecap="butt" opacity="0.35" fill="none"/>';
       // cores heading left peel off leftmost first, cores heading right peel off rightmost first,
       // so no core's horizontal run crosses a neighbour that's still coming down
-      var cs = cb.cores.map(function (k, i) { var x0 = cb.x + (i - 1) * 4; return { k: k, x0: x0, tx: blocks[k[1]][3][k[2]] }; });
+      var cs = cb.cores.map(function (k, i) { var x0 = cb.x + (i - (cb.cores.length - 1) / 2) * 4; return { k: k, x0: x0, tx: blocks[k[1]][3][k[2]] }; });
       var left = cs.filter(function (c) { return c.tx < c.x0; }).sort(function (a, b) { return a.x0 - b.x0; });
       var right = cs.filter(function (c) { return c.tx >= c.x0; }).sort(function (a, b) { return b.x0 - a.x0; });
       left.concat(right).forEach(function (c) { h += core(c.k[0], c.x0, "top", c.tx, lvl, c.k[3]); lvl += 9; });
-      if (cb.label) h += '<text class="small" x="' + (cb.x + 10) + '" y="32" style="font-size:9.5px">' + cb.label + '</text>';
+      if (cb.label) h += '<text class="small" x="' + (cb.left ? cb.x - 10 : cb.x + 10) + '" y="32"' + (cb.left ? ' text-anchor="end"' : "") + ' style="font-size:9.5px">' + cb.label + '</text>';
+      parts.unshift(h);
     });
+    h += parts.join("");
     if (flex) {
       h += '<path d="M' + flex.x + ',254 V222" stroke="var(--muted)" stroke-width="13" stroke-linecap="butt" opacity="0.35" fill="none"/>';
       flex.cores.forEach(function (k, i) { var b = blocks[k[1]]; h += core(k[0], flex.x + (i - 1) * 4, "bottom", b[3][k[2]], lvlB, false); lvlB -= 9; });
@@ -396,30 +410,39 @@
     return h;
   }
   var slots = function (c, n, w) { var o = []; for (var i = 0; i < n; i++) o.push(c - w / 2 + w * (i + 1) / (n + 1)); return o; };
-  // Block order, cable positions, terminal slots and the order cables turn off were chosen by testing
-  // every arrangement and keeping the one with fewest crossings (earth crossings counted worst).
+  var blk = function (label, x, w, n, unused) { return [label, x, w, slots(x, n, w), unused]; };
+  // Every switch uses the same terminal order and positions: COM, L1, L2, earth, then neutrals or a connector.
+  // Arguments are slot counts; extra is [label, slots] or null.
+  function swBlocks(com, l2unused, earth, extra) {
+    var B = [blk("COM", 56, 44, com), blk("L1", 104, 36, 1), blk("L2", 148, 36, 1, l2unused), blk("earth", 196, 44, earth)];
+    if (extra) B.push(blk(extra[0], 256, 60, extra[1]));
+    return B;
+  }
+  // Terminal blocks keep a fixed order on every diagram so they're easy to follow. Cable positions, core order
+  // and terminal slots were chosen by testing every arrangement and keeping the one with fewest crossings
+  // (earth crossings counted worst).
   function roseSvg() {
     var body = '<rect x="8" y="38" width="304" height="192" rx="26" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>';
     var two = mode === "2";
-    // block indexes stay 0 loop, 1 neutral, 2 switch line, 3 earth; only their positions change
-    var B = [["loop L", 118, 60, slots(118, 3, 60), two], ["neutral", 266, 60, slots(266, 3, 60)], ["switch line", 45, 64, slots(45, 3, 64)], ["earth", 191, 64, slots(191, 4, 64)]];
+    // block indexes 0 loop, 1 neutral, 2 switch line, 3 earth; left to right always loop L, switch line, earth, neutral
+    var B = [blk("loop L", 54, 60, 3, two), blk("neutral", 266, 60, 3), blk("switch line", 124, 64, 3), blk("earth", 196, 64, 4)];
     if (two) { B[2][0] = "switched L"; B[0][0] = "not used"; }
-    var cables = two ? [{ x: 160, label: "from the switch", cores: [["L", 2, 0], ["E", 3, 1], ["N", 1, 0]] }]
-      : [{ x: 160, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 1, 0]] },
-         { x: 40, label: "to switch", cores: [["L", 0, 0], ["E", 3, 0], ["N", 2, 0, true]] },
-         { x: 280, label: "out", cores: [["L", 0, 2], ["E", 3, 2], ["N", 1, 1]] }];
+    var cables = two ? [{ x: 160, label: "from the switch", cores: [["L", 2, 0], ["E", 3, 0], ["N", 1, 0]] }]
+      : [{ x: 175, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 1, 0]] },
+         { x: 50, label: "to switch", cores: [["L", 0, 0], ["E", 3, 0], ["N", 2, 0, true]] },
+         { x: 255, label: "out", cores: [["L", 0, 2], ["E", 3, 2], ["N", 1, 1]] }];
     var flex = { x: 160, cores: [["L", 2, 1], ["E", 3, 3], ["N", 1, 2]] };
     return panel("Ceiling rose, cover off", body, B, cables, flex);
   }
   function switchSvg() {
     var body = '<rect x="14" y="38" width="294" height="192" rx="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>';
     var two = mode === "2";
-    var B = [["COM", 60, 50, slots(60, 2, 50)], ["L1", 120, 40, slots(120, 1, 40)], ["L2", 172, 40, slots(172, 1, 40), true], ["neutrals", 276, 52, slots(276, 3, 52), !two], ["earth", 226, 36, slots(226, 3, 36)]];
-    if (!two) B[3] = null;
-    var cables = two ? [{ x: 150, label: "out", cores: [["L", 0, 1], ["E", 4, 1], ["N", 3, 2]] },
-                         { x: 250, label: "to light", cores: [["L", 1, 0], ["E", 4, 2], ["N", 3, 1]] },
-                         { x: 50, label: "in", cores: [["L", 0, 0], ["E", 4, 0], ["N", 3, 0]] }]
-      : [{ x: 100, label: "from the rose", cores: [["L", 0, 0], ["E", 4, 1], ["N", 1, 0, true]] }];
+    // block indexes 0 COM, 1 L1, 2 L2, 3 earth, 4 neutrals
+    var B = two ? swBlocks(2, true, 3, ["neutrals", 3]) : swBlocks(1, true, 1, null);
+    var cables = two ? [{ x: 155, label: "in", cores: [["L", 0, 1], ["E", 3, 1], ["N", 4, 1]] },
+                         { x: 65, label: "out", cores: [["L", 0, 0], ["E", 3, 0], ["N", 4, 0]] },
+                         { x: 260, label: "to light", cores: [["L", 1, 0], ["E", 3, 2], ["N", 4, 2]] }]
+      : [{ x: 160, label: "from the rose", cores: [["L", 0, 0], ["E", 3, 0], ["N", 1, 0, true]] }];
     return panel("Switch, from behind (in its back box)", body, B, cables, null);
   }
   function drawCU() {
@@ -430,9 +453,52 @@
       ? "Three-plate: the rose's loop terminal joins the incoming, outgoing and switch-cable line cores. The switch cable's blue (sleeved brown) brings the switched line back to the switch-line terminal, which feeds the lamp's brown. At the switch, the permanent line goes to COM and the switched line to L1. Every CPC goes to an earth terminal."
       : "Two-plate: the rose only needs two terminals, switched line and neutral (plus earth). At the switch, the incoming and outgoing line cores share COM, the cable to the light takes the switched line from L1, and the three neutrals are joined in a connector in the back box.";
   }
+  // ---- Close-up of the switch terminals for one-way, two-way and intermediate (follows the #mode buttons) ----
+  // Terminals keep a fixed order; cable positions and core order were chosen for fewest crossings, as above.
+  function swPanel(title, B, cables) {
+    var body = '<rect x="14" y="38" width="294" height="192" rx="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>';
+    return panel(title, body, B, cables, null);
+  }
+  function switchPanels(m) {
+    if (m === "one") return [swPanel("Switch, from behind (in its back box)",
+      swBlocks(1, true, 1, null),
+      [{ x: 160, label: "from the rose", cores: [["L", 0, 0], ["E", 3, 0], ["N", 1, 0, true]] }])];
+    var nxt = m === "int" ? "intermediate" : "switch 2", prv = m === "int" ? "the intermediate" : "switch 1";
+    var sw1 = swPanel("Switch 1 (two-way), from behind",
+      swBlocks(1, false, 2, ["connector", 2]),
+      [{ x: 60, label: "from the rose", cores: [["L", 0, 0], ["E", 3, 1], ["N", 4, 1, true]] },
+       { x: 150, label: "to " + nxt, cores: [["K", 1, 0], ["G", 2, 0], ["E", 3, 0], ["L", 4, 0]] }]);
+    var sw2 = swPanel("Switch 2 (two-way), from behind",
+      swBlocks(1, false, 1, null),
+      [{ x: 160, label: "from " + prv, cores: [["L", 0, 0], ["K", 1, 0], ["G", 2, 0], ["E", 3, 0]] }]);
+    if (m === "two") return [sw1, sw2];
+    var mid = swPanel("Intermediate switch (4 terminals), from behind",
+      [blk("in L1", 38, 36, 1), blk("in L2", 82, 36, 1), blk("out L1", 126, 36, 1), blk("out L2", 170, 36, 1), blk("earth", 216, 40, 2), blk("connector", 272, 56, 2)],
+      [{ x: 60, label: "from switch 1", cores: [["K", 0, 0], ["G", 1, 0], ["E", 4, 1], ["L", 5, 1]] },
+       { x: 148, label: "to switch 2", cores: [["K", 2, 0], ["G", 3, 0], ["E", 4, 0], ["L", 5, 0]] }]);
+    return [sw1, mid, sw2];
+  }
+  var SWCAP = {
+    one: "One-way: the cable from the rose brings the permanent line to COM, and its blue core (sleeved brown) takes the switched line back up from L1. A two-way switch is often used, with L2 left empty.",
+    two: "Two-way: the permanent line from the rose goes to COM on switch 1. The black and grey cores of the three-core and earth are the strappers, L1 to L1 and L2 to L2. Switch 2's COM sends the switched line back on the three-core's brown, which is joined to the twin and earth's blue (sleeved brown) in a connector in switch 1's back box, and so back up to the light.",
+    int: "Intermediate: the middle switch is a different type, with four terminals and no COM. The strappers from switch 1 go to one pair (in L1, in L2) and the strappers to switch 2 to the other (out L1, out L2). The browns carrying the switched line back are joined in a connector. Switches 1 and 2 are wired as for two-way."
+  };
+  function drawSW() {
+    var b = document.querySelector('#mode button[aria-pressed="true"]'), m = b ? b.getAttribute("data-m") : "two";
+    var P = switchPanels(m), n = P.length, w = n * 340 - 20, h = 10 + (n - 1) * 276 + 254;
+    $("swWg").innerHTML = P.map(function (p, k) { return '<g transform="translate(' + k * 340 + ',12)">' + p + "</g>"; }).join("");
+    $("swW").setAttribute("viewBox", "0 0 " + w + " 268");
+    $("swW").style.maxWidth = w + "px";
+    $("swNg").innerHTML = P.map(function (p, k) { return '<g transform="translate(0,' + (10 + k * 276) + ')">' + p + "</g>"; }).join("");
+    $("swN").setAttribute("viewBox", "0 0 320 " + h);
+    $("swCap").textContent = SWCAP[m];
+  }
+  $("mode").addEventListener("click", function (e) { if (e.target.closest("button")) drawSW(); });
+  drawSW();
   document.querySelectorAll("#plate button").forEach(function (b) { b.addEventListener("click", function () { mode = b.getAttribute("data-p"); draw(); drawCU(); }); });
   draw(); drawCU();
   Course.layout($("plSvg").parentNode, 600, function (m) { $("plSvg").classList.toggle("wide-text", m === "wide"); });
+  Course.layout($("lsSvg").parentNode, 600, function (m) { $("lsSvg").classList.toggle("wide-text", m === "wide"); });
 })();
 </script>
 </body>
