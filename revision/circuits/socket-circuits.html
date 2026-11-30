@@ -33,7 +33,7 @@
 
   <section class="prose">
     <h2>The ring final circuit</h2>
-    <p>The ring is a British design. Both ends of the cable connect to the same 30 or 32 A device, so current reaches each socket along two parallel paths and the load is shared between the two legs. That lets 2.5 mm² cable, rated well below 32 A on its own, serve a 32 A circuit: regulation 433.1.204 accepts it as long as the cable's current-carrying capacity (I<sub>z</sub>, after any correction factors) is at least <strong>20 A</strong>, and the load is spread so no part of the ring carries more than that for long periods.</p>
+    <p>The ring is a British design. Both ends of the cable connect to the same 30 or 32 A device, so current reaches each socket along two parallel paths and the load is shared between the two legs. That lets 2.5 mm² cable, rated well below 32 A on its own, serve a 32 A circuit: regulation 433.1.204 accepts it as long as the cable can carry at least <strong>20 A</strong>, and the load is spread so no part of the ring carries more than that for long periods.</p>
     <p>It was designed in the 1940s, when copper was short after the war: a ring covers a big floor area with less cable than radials would. Many electricians now prefer radials, but you'll meet rings in most existing homes, usually one downstairs, one upstairs and sometimes one just for the kitchen.</p>
   </section>
 
@@ -128,27 +128,9 @@
       </table>
     </div>
     <p>There's no limit on the number of sockets within that floor area, but kitchens and utility rooms, with their heavy appliances, often get a circuit of their own. Many new homes now use radials throughout: they're simpler to test and fault-find, and a broken conductor shows up straight away.</p>
+    <p>Working out a ring's cable size and voltage drop from scratch comes later, in <a href="../design/cable-sizing.html">Cable sizing and voltage drop</a>. For everyday work, the standard circuits above do the job.</p>
   </section>
 
-  <section class="prose">
-    <h2>Designing a ring final</h2>
-    <p>A ring follows the same design steps as any circuit (see <a href="../design/cable-sizing.html">Cable sizing and voltage drop</a>), with three twists:</p>
-    <ul>
-      <li><strong>Design current:</strong> there's no single load, because nobody knows what will be plugged in. The On-Site Guide (Table 7.1) gives an assumed load to use: 26 A for a 32 A ring.</li>
-      <li><strong>Cable rating:</strong> divide <strong>20 A</strong> by the correction factors, not the 32 A device rating, because each leg only has to carry part of the load (regulation 433.1.204).</li>
-      <li><strong>Voltage drop:</strong> divide by <strong>4,000</strong>, not 1,000, using the total length of the ring. Assume the load is in the middle: the current splits into two halves, and each travels only half the ring, so the drop is a quarter of a radial's.</li>
-    </ul>
-    <p><span class="formula">V<sub>drop</sub> = <span class="frac"><span>mV/A/m × I<sub>b</sub> × L</span><span>4,000</span></span></span></p>
-  </section>
-
-  <div class="examples">
-    <div class="example">
-      <span class="q">A downstairs ring, 50 m long, in single-core 70 °C cables in trunking (method B), ambient 35 °C. Sockets need an <abbr title="residual current device">RCD</abbr>, so a 32 A Type B <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>.</span>
-      <span class="w">I<sub>b</sub> = 26 A (assumed load), I<sub>n</sub> = 32 A<br><span class="frac"><span>20</span><span>0.94</span></span> = 21.28 A<br>2.5 mm² singles, method B: 24 A (Table 4D1A)<br>V<sub>drop</sub> = <span class="frac"><span>18 × 26 × 50</span><span>4,000</span></span> = 5.85 V</span>
-      <span class="a">2.5 mm²: 5.85 V is under 11.5 V</span>
-    </div>
-  </div>
-  <p class="caption">Use the table for the cable you're actually using: single-core cables (Table 4D1A, On-Site Guide F4) have their own ratings and voltage drops, separate from twin and earth (Table 4D5, F6). Naming the wrong table loses marks in a design assignment.</p>
 
   <section class="prose">
     <h2>Spurs</h2>
@@ -223,7 +205,7 @@
       why: "13 A. The fuse protects the spur cable." },
     { q: "Why can a 2.5 mm² cable be used on a 32 A ring?",
       options: ["The load is shared between the two legs of the ring", "2.5 mm² cable is rated well above 32 A", "Rings only ever carry a few amps", "The RCD limits the current to 30 mA"], answer: 0,
-      why: "Each socket is fed from both directions, so each leg carries part of the current. The cable's I<sub>z</sub> must be at least 20 A (regulation 433.1.204)." },
+      why: "Each socket is fed from both directions, so each leg carries part of the current. The cable must be able to carry at least 20 A (regulation 433.1.204)." },
     { q: "A break develops in one leg of a ring. What happens?",
       options: ["Every socket still works, but the cable can be overloaded", "Half the sockets stop working at once", "The circuit breaker trips straight away", "The RCD trips because of the imbalance"], answer: 0,
       why: "The sockets are fed from one side only, so nobody notices. The ring continuity test finds it." },

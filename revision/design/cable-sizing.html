@@ -151,6 +151,26 @@
     </div>
   </div>
 
+  <section class="prose">
+    <h2>Designing a ring final</h2>
+    <p>A ring final (see <a href="../circuits/socket-circuits.html">Socket circuits: rings and radials</a>) follows the same design steps as the circuits above, with three twists:</p>
+    <ul>
+      <li><strong>Design current:</strong> there's no single load, because nobody knows what will be plugged in. The On-Site Guide (Table 7.1) gives an assumed load to use: 26 A for a 32 A ring.</li>
+      <li><strong>Cable rating:</strong> divide <strong>20 A</strong> by the correction factors, not the 32 A device rating, because each leg only has to carry part of the load (regulation 433.1.204).</li>
+      <li><strong>Voltage drop:</strong> divide by <strong>4,000</strong>, not 1,000, using the total length of the ring. Assume the load is in the middle: the current splits into two halves, and each travels only half the ring, so the drop is a quarter of a radial's.</li>
+    </ul>
+    <p><span class="formula">V<sub>drop</sub> = <span class="frac"><span>mV/A/m × I<sub>b</sub> × L</span><span>4,000</span></span></span></p>
+  </section>
+
+  <div class="examples">
+    <div class="example">
+      <span class="q">A downstairs ring, 50 m long, in single-core 70 °C cables in trunking (method B), ambient 35 °C. Sockets need an <abbr title="residual current device">RCD</abbr>, so a 32 A Type B <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>.</span>
+      <span class="w">I<sub>b</sub> = 26 A (assumed load), I<sub>n</sub> = 32 A<br><span class="frac"><span>20</span><span>0.94</span></span> = 21.28 A<br>2.5 mm² singles, method B: 24 A (Table 4D1A)<br>V<sub>drop</sub> = <span class="frac"><span>18 × 26 × 50</span><span>4,000</span></span> = 5.85 V</span>
+      <span class="a">2.5 mm²: 5.85 V is under 11.5 V</span>
+    </div>
+  </div>
+  <p class="caption">Use the table for the cable you're actually using: single-core cables (Table 4D1A, On-Site Guide F4) have their own ratings and voltage drops, separate from twin and earth (Table 4D5, F6). Naming the wrong table loses marks in a design assignment.</p>
+
   <section class="callout info">
     <h3>Ready-made tables</h3>
     <p>For everyday circuits you don't always need to work it all out. The On-Site Guide and the Electrician's Guide to the Building Regulations have tables of standard final circuits: for a given load, device and reference method, they give the cable size and the maximum circuit length. For example, a 7.2 kW shower on a 32 A Type B device can use 6 mm² for methods A, B, C, 100 and 102 up to a set maximum length, or 10 mm² for method 101. They only hold within their assumptions (device type, conditions, no grouping and so on), so if the job doesn't match, do the full calculation.</p>
