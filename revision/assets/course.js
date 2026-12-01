@@ -25,7 +25,7 @@
       desc: "What cables are made of, how they're sized, and why size matters.",
       lessons: [
         { id: "conductors", file: "conductors-and-cables.html", title: "Conductors and cables", desc: "Metals, cross-sectional area, insulation and heat." },
-        { id: "installing-cables", file: "installing-cables.html", title: "Installing cables", desc: "Cable types, colours old and new, safe zones, joists and buried cables." }
+        { id: "installing-cables", file: "installing-cables.html", title: "Installing cables", desc: "Cable types, colours old and new, safe zones, joists, buried cables and conduit." }
       ]
     },
     {

@@ -549,6 +549,9 @@
     { id: "cu-31", lesson: "consumer-units", q: "On a split-load board, what happens if a circuit's neutral goes to the wrong RCD's neutral bar?", a: "Nuisance tripping: the RCDs see currents that don't balance", accept: ["nuisance tripping", "the rcd trips", "rcds trip", "it trips", "tripping", "the rcds trip"] },
     { id: "cu-32", lesson: "consumer-units", q: "An SPD's indicator window has turned red. What does it mean?", a: "It has absorbed a surge and needs replacing", accept: ["replace it", "needs replacing", "it has failed", "faulty", "it needs replacing", "it has absorbed a surge", "replace"] },
     { id: "cu-33", lesson: "consumer-units", q: "Swapping a Type B breaker for a Type C of the same rating does what to the circuit's maximum Z<sub>s</sub>?", a: "Halves it (Type C needs 10 × I<sub>n</sub> to trip instantly, not 5 ×)", accept: ["halves", "halves it", "halved", "it halves", "half"] },
+    { id: "cu-34", lesson: "consumer-units", q: "Which terminals does an RCBO's circuit neutral connect to?", a: "The RCBO's own neutral terminal (its fly lead goes to the neutral bar)", accept: ["rcbo", "the rcbo", "the rcbo's", "rcbo neutral terminal", "its own"] },
+    { id: "cu-35", lesson: "consumer-units", q: "What closes an unused way in a consumer unit?", a: "A blanking plate (or a spare circuit breaker)", accept: ["blank", "a blank", "blanking plate", "a blanking plate", "blanking plates"] },
+    { id: "cu-36", lesson: "consumer-units", q: "What tool makes sure consumer unit terminals are tightened to the manufacturer's setting?", a: "A torque screwdriver", accept: ["torque screwdriver", "a torque screwdriver", "torque driver"] },
     // ---------------- Three-phase: why ----------------
     { id: "tp-01", lesson: "three-phase", q: "Single-phase power pulses up and down 100 times a second. What is the total power like with a balanced three-phase load?", a: "Constant: one phase is always near its peak, so the total stays steady", accept: ["constant", "steady", "smooth", "it's constant", "its constant", "constant power", "steady power", "it stays constant", "even", "level"] },
     { id: "tp-02", lesson: "three-phase", q: "Three single-phase circuits need six conductors. Roughly how many does a three-phase supply need to do the same job?", a: "Three or four: three lines, plus a shared neutral that carries almost nothing when balanced", num: 4, tol: 0.25 },
@@ -593,6 +596,8 @@
     { id: "bond-15", lesson: "bonding", q: "Water comes in through a plastic pipe, then changes to copper inside. Does the copper need main bonding?", a: "No: it isn't connected to the ground outside, so it isn't extraneous", accept: ["no", "n"] },
     { id: "bond-16", lesson: "bonding", q: "In On-Site Guide Figure 4.1, conductors 1, 2, 3 and 4 are the CPC, main bonding, earthing conductor and what?", a: "Supplementary protective bonding conductors", accept: ["supplementary bonding", "supplementary protective bonding", "supplementary", "supplementary bonding conductor", "supplementary bonding conductors"] },
 
+    { id: "bond-17", lesson: "bonding", q: "A metal water pipe goes back underground and comes up again in another part of the house. Does it need bonding where it comes up?", a: "Yes: it's extraneous there", accept: ["yes", "y"] },
+    { id: "bond-18", lesson: "bonding", q: "Which regulation requires you to check the earthing and bonding are adequate before an addition or alteration?", a: "132.16", accept: ["132.16", "reg 132.16", "regulation 132.16"] },
     // ---------------- Automatic disconnection ----------------
     { id: "ads-01", lesson: "ads", q: "Complete the formula: Z<sub>s</sub> = Z<sub>e</sub> + ___", a: "(R<sub>1</sub> + R<sub>2</sub>)", accept: ["r1+r2", "r1 + r2", "(r1+r2)", "(r1 + r2)", "r1r2"] },
     { id: "ads-02", lesson: "ads", q: "On a TN system, maximum disconnection time for a final circuit up to 63 A with sockets?", a: "0.4 s", num: 0.4, tol: 0, unit: "s" },
@@ -610,6 +615,9 @@
     { id: "ads-14", lesson: "ads", q: "Table 41.1 is arranged by U<sub>0</sub>. What does U<sub>0</sub> mean?", a: "The nominal voltage to earth (230 V in the UK)", accept: ["voltage to earth", "nominal voltage to earth", "line to earth voltage", "the voltage to earth", "230 v to earth"] },
     { id: "ads-15", lesson: "ads", q: "Name the three jobs an RCD can do in an installation.", a: "Fault protection (on TT), additional protection (30 mA or less) and fire protection (300 mA or less)", accept: ["fault additional fire", "fault, additional, fire", "fault protection additional protection fire protection", "additional fault fire", "fire fault additional", "fault, additional and fire"] },
 
+    { id: "ads-16", lesson: "ads", q: "A 32 A socket circuit is fed from a sub-board on TN. Is it a final or distribution circuit, and what's its maximum disconnection time?", a: "Final circuit: 0.4 s", accept: ["final", "final 0.4", "final, 0.4", "0.4", "0.4 s", "final circuit 0.4 s"] },
+    { id: "ads-17", lesson: "ads", q: "What is the highest earth fault loop resistance a 100 mA RCD allows for fault protection (50 V)?", a: "500 Ω", num: 500, tol: 0, unit: "Ω" },
+    { id: "ads-18", lesson: "ads", q: "Is there a special RCD you buy for fire protection?", a: "No: any RCD rated 300 mA or less", accept: ["no", "n"] },
     // ---------------- The earth fault loop explorer ----------------
     { id: "efl-01", lesson: "efl", q: "Name the parts of the earth fault loop inside the installation.", a: "The circuit's line conductor (R<sub>1</sub>) and circuit protective conductor (R<sub>2</sub>)", accept: ["r1 and r2", "r1 r2", "r1+r2", "line and cpc", "line conductor and cpc", "line and protective conductor", "the line and the cpc"] },
     { id: "efl-02", lesson: "efl", q: "Is the neutral conductor part of the earth fault loop in a TN-S installation?", a: "No: the fault current returns through the CPC and the earthing system", accept: ["no", "n"] },
@@ -638,6 +646,8 @@
     { id: "ic-17", lesson: "installing-cables", q: "When you see the words \"additional protection\", what device and rating should you think of?", a: "A 30 mA RCD", accept: ["30 ma rcd", "30ma rcd", "rcd", "a 30 ma rcd", "30 ma", "30ma"] },
     { id: "ic-18", lesson: "installing-cables", q: "Since 2022, is a warning notice about mixed old and new wiring colours required?", a: "No: Amendment 2 removed the requirement (you can still fit one)", accept: ["no", "n"] },
     { id: "ic-19", lesson: "installing-cables", q: "Green goo oozing from old PVC wiring at accessories suggests what?", a: "The cable is breaking down (plasticiser reacting with the copper) and the wiring probably needs replacing", accept: ["rewire", "needs replacing", "replace", "replace the wiring", "cable breaking down", "degraded cable", "rewiring"] },
+    { id: "ic-22", lesson: "installing-cables", q: "What is used to bend PVC conduit without it kinking or snapping?", a: "A bending spring inside it", accept: ["spring", "a spring", "bending spring", "a bending spring"] },
+    { id: "ic-23", lesson: "installing-cables", q: "Why file the inside of a cut end of steel conduit?", a: "To remove the burr so cables aren't damaged when drawn in", accept: ["burr", "remove the burr", "to remove the burr", "deburr"] },
 
     // ---------------- Lighting circuits ----------------
     { id: "lc-01", lesson: "lighting", q: "Which terminal of a loop-in ceiling rose is always live?", a: "The loop (permanent line) terminal", accept: ["loop", "the loop", "loop terminal", "permanent line", "line loop", "the loop terminal", "live loop"] },
@@ -651,7 +661,7 @@
     { id: "lc-09", lesson: "lighting", q: "In which lighting method does the supply loop from switch to switch, with one cable up to each light?", a: "Two-plate", accept: ["two plate", "two-plate", "2 plate", "2-plate"] },
     { id: "lc-10", lesson: "lighting", q: "With three-plate (loop-in) wiring, is there a neutral at the switch?", a: "No (unless three-core and earth is run to it)", accept: ["no", "n"] },
     { id: "lc-11", lesson: "lighting", q: "What's it called when a neutral is taken from a different circuit, and is it allowed?", a: "A borrowed neutral: never allowed", accept: ["borrowed neutral", "a borrowed neutral", "borrowed neutral never", "borrowed neutral no"] },
-    { id: "lc-12", lesson: "lighting", q: "Minimum back box depth recommended for two-plate switch positions?", a: "35 mm", num: 35, tol: 0, unit: "mm" },,
+    { id: "lc-12", lesson: "lighting", q: "Minimum back box depth recommended for two-plate switch positions?", a: "35 mm", num: 35, tol: 0, unit: "mm" },
     { id: "lc-13", lesson: "lighting", q: "An emergency light that's off normally and only lights when the supply fails is called what?", a: "Non-maintained", accept: ["non-maintained", "non maintained", "nonmaintained"] },
     { id: "lc-14", lesson: "lighting", q: "Which circuit should an emergency light be fed from, so it comes on if the normal lights fail?", a: "The local lighting circuit", accept: ["local lighting circuit", "the local lighting circuit", "local lighting", "the lighting circuit it covers", "local"] },
 
@@ -688,6 +698,8 @@
     { id: "dsg-14", lesson: "design-current", q: "Which BS EN number covers circuit breakers (MCBs)?", a: "BS EN 60898", accept: ["60898", "bs en 60898", "en 60898", "bs en60898"] },
     { id: "dsg-15", lesson: "design-current", q: "Regulation 411.3.3 requires a 30 mA RCD for socket-outlets up to 32 A. Does it say socket-outlets or socket circuits?", a: "Socket-outlets", accept: ["socket-outlets", "socket outlets", "outlets", "the outlets", "sockets"] },
     { id: "dsg-16", lesson: "design-current", q: "In BS 7671 Appendix 5, what does the code BA5 describe?", a: "Skilled persons (electrically)", accept: ["skilled", "skilled person", "skilled persons", "electrically skilled persons", "skilled people"] },
+    { id: "dsg-17", lesson: "design-current", q: "A cooker control unit is rated 45 A. Does that rating protect the circuit?", a: "No: it's the switch contacts' rating, not protection", accept: ["no", "n"] },
+    { id: "dsg-18", lesson: "design-current", q: "A cooker control unit has a socket. Which circuit feeds that socket?", a: "The cooker circuit", accept: ["cooker", "the cooker circuit", "cooker circuit"] },
 
     // ---------------- Cable sizing and voltage drop ----------------
     { id: "csz-01", lesson: "cable-sizing", q: "Which correction factor allows for ambient temperature?", a: "C<sub>a</sub>", accept: ["ca", "c a"] },
@@ -708,13 +720,15 @@
     { id: "csz-16", lesson: "cable-sizing", q: "C<sub>i</sub> for a cable passing through 50 mm of thermal insulation (Table 52.2)?", a: "0.88", num: 0.88, tol: 0 },
     { id: "csz-17", lesson: "cable-sizing", q: "A route is partly method 100 and partly method 101. Which do you size the cable for?", a: "The worse one (method 101): check every method on the route", accept: ["101", "method 101", "the worst", "worst", "the worse one", "worse"] },
     { id: "csz-18", lesson: "cable-sizing", q: "What's the largest size of flat twin and earth cable?", a: "16 mm²", num: 16, tol: 0, unit: "mm²" },
-    { id: "csz-19", lesson: "cable-sizing", q: "40 A device, C<sub>a</sub> 0.94, C<sub>g</sub> 0.80, C<sub>i</sub> 0.88. What I<sub>t</sub> does the cable need?", a: "60.4 A (more than 16 mm² twin and earth can carry in method 100)", num: 60.44, unit: "A" },,
+    { id: "csz-19", lesson: "cable-sizing", q: "40 A device, C<sub>a</sub> 0.94, C<sub>g</sub> 0.80, C<sub>i</sub> 0.88. What I<sub>t</sub> does the cable need?", a: "60.4 A (more than 16 mm² twin and earth can carry in method 100)", num: 60.44, unit: "A" },
     { id: "csz-20", lesson: "cable-sizing", q: "At the design stage, what do you multiply GN3 Table B1's R<sub>1</sub> + R<sub>2</sub> figures by for 70 °C twin and earth?", a: "1.2 (GN3 Table B3)", num: 1.2, tol: 0 },
     { id: "csz-21", lesson: "cable-sizing", q: "What value of C<sub>min</sub> is used when working out the fault current from Z<sub>s</sub>?", a: "0.95", num: 0.95, tol: 0 },
     { id: "csz-22", lesson: "cable-sizing", q: "GN3's voltage drop from a test reading: (R<sub>1</sub> + R<sub>n</sub>) × I<sub>b</sub> × what factor?", a: "1.2", num: 1.2, tol: 0 },
     { id: "csz-23", lesson: "cable-sizing", q: "C<sub>min</sub> is 0.95. What's C<sub>max</sub>, and what voltage does it give from 230 V?", a: "1.1, giving 253 V", accept: ["1.1", "1.1 253", "1.1, 253 v", "1.1 253v", "1.1 and 253"] },
     { id: "csz-24", lesson: "cable-sizing", q: "Replacing a 7 kW shower with a 9 kW one: can the existing cable always be reused?", a: "No: check the cable, device and RCD first (it often needs a bigger cable)", accept: ["no", "n"] },
+    { id: "csz-25", lesson: "cable-sizing", q: "What size is the CPC in 16 mm² twin and earth?", a: "6 mm²", accept: ["6", "6mm", "6 mm", "6mm2", "6 mm2"] },
 
+    { id: "csz-26", lesson: "cable-sizing", q: "For the CPC's adiabatic check, where do you find k: Chapter 54 or Table 43.1?", a: "Chapter 54 (e.g. Table 54.3)", accept: ["chapter 54", "54", "54.3", "table 54.3"] },
     // ---------------- Safe isolation ----------------
     { id: "iso-01", lesson: "safe-isolation", q: "After testing a circuit dead, what must you do with the voltage indicator?", a: "Prove it again on a known live source", accept: ["prove it", "re-prove it", "reprove it", "prove it again", "re-prove", "reprove", "test it on a known source", "prove it on a proving unit", "prove it works"] },
     { id: "iso-02", lesson: "safe-isolation", q: "Maximum exposed metal at a test probe tip, according to GS38?", a: "4 mm (2 mm or less recommended)", num: 4, tol: 0, unit: "mm" },
@@ -764,6 +778,7 @@
     { id: "insp-32", lesson: "periodic", q: "Amendment 4's EICR splits section K into which two boxes?", a: "C1 and C2 observations; C3 and FI observations", accept: ["c1 c2 and c3 fi", "c1 and c2, c3 and fi", "c1/c2 and c3/fi", "c1 c2, c3 fi"] },
     { id: "insp-33", lesson: "inspection", q: "On an MEIWC with no faults seen elsewhere, what should the comments say: \"no issues\" or \"no issues noticed\"?", a: "No issues noticed", accept: ["no issues noticed", "noticed"] },
     { id: "insp-34", lesson: "inspection", q: "On an EIC, is a consumer unit change a new installation, an addition or an alteration?", a: "An alteration", accept: ["alteration", "an alteration"] },
+    { id: "insp-35", lesson: "periodic", q: "On a periodic inspection where nothing can be switched off, may you disconnect the main bonding to test it?", a: "No: use the long-lead method instead", accept: ["no", "n"] },
     { id: "dt-01", lesson: "dead-tests", q: "Which test comes first in the sequence of tests?", a: "Continuity of protective conductors (including bonding)", accept: ["continuity", "continuity of protective conductors", "cpc continuity", "continuity of cpc", "r1+r2", "continuity of protective conductors including bonding"] },
     { id: "dt-02", lesson: "dead-tests", q: "Which instrument measures continuity?", a: "A low-resistance ohmmeter", accept: ["low resistance ohmmeter", "low-resistance ohmmeter", "ohmmeter", "continuity tester", "low reading ohmmeter", "multifunction tester"] },
     { id: "dt-03", lesson: "dead-tests", q: "In continuity test method 2, what is measured?", a: "R<sub>2</sub> only, using a long wander lead", accept: ["r2", "r2 only", "the cpc", "cpc resistance"] },
@@ -792,6 +807,7 @@
     { id: "dt-26", lesson: "dead-tests", q: "Separation test across a shaver socket's isolating transformer (electrical separation): test voltage and minimum?", a: "500 V DC, 1 MΩ", accept: ["500 v 1 mω", "500v 1mω", "500 1", "500, 1", "500 v, 1 mω", "500v 1 megohm"] },
     { id: "dt-27", lesson: "dead-tests", q: "Total of insulation resistances in parallel: always lower than what?", a: "The lowest single reading", accept: ["the lowest", "lowest", "the lowest reading", "lowest reading", "the lowest value", "lowest value", "the lowest resistance"] },
     { id: "dt-28", lesson: "dead-tests", q: "Which two Edison screw lampholder sizes don't need the centre contact on the line?", a: "E14 and E27 (to BS EN 60238)", accept: ["e14 and e27", "e14 e27", "e14, e27", "e27 and e14", "e14 & e27"] },
+    { id: "dt-29", lesson: "dead-tests", q: "An exam question gives no ambient temperature. Do you apply a Table B2 factor to R1 + R2?", a: "No: use the 20 °C values", accept: ["no", "n"] },
     { id: "tb-01", lesson: "test-bench", q: "Ring step 2: with r1 = rn = 0.37 Ω, what should each socket read?", a: "About 0.18 Ω (r1 + rn, divided by 4)", num: 0.185, tol: 0.01, unit: "Ω" },
     { id: "tb-02", lesson: "test-bench", q: "Ring step 3 readings are lowest by the board and highest mid-ring. What's wrong?", a: "The legs are cross-connected the wrong way (same leg to same leg)", accept: ["wrong cross connection", "legs cross connected wrong", "cross connected wrong", "same leg", "links wrong", "wrong links", "legs not crossed"] },
     { id: "tb-03", lesson: "test-bench", q: "A socket reads open in ring step 3 but fine in step 2. What's the fault?", a: "Line and neutral reversed at that socket", accept: ["reversed polarity", "line and neutral reversed", "polarity reversed", "l and n reversed", "reverse polarity"] },

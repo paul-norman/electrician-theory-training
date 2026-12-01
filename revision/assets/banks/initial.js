@@ -224,7 +224,13 @@
       why: "Neutral-to-earth faults and borrowed neutrals show up as RCD trips; finding them first avoids being blamed for them.", ref: GN3 + ", additions and alterations" },
     { id: "iv-088", topic: "calc", q: "A 7 kW shower on 6 mm² (34 A rated) is replaced with a 9 kW one needing a 40 A device. What's the outcome?",
       options: ["The cable must be upgraded: 34 A is less than the 42.6 A required", "The swap is fine: 6 mm² suits any shower", "Only the circuit breaker needs changing", "Only an RCD needs adding"], answer: 0,
-      why: "I<sub>t</sub> ≥ " + F("40", "0.94") + " = 42.6 A, so 10 mm² (45 A) is needed, with an RCBO for the bathroom.", ref: "BS 7671 Appendix 4, Table 4D5" }
+      why: "I<sub>t</sub> ≥ " + F("40", "0.94") + " = 42.6 A, so 10 mm² (45 A) is needed, with an RCBO for the bathroom.", ref: "BS 7671 Appendix 4, Table 4D5" },
+    { id: "iv-089", topic: "calc", q: "An exam question asks for the expected R1 + R2 of 25 m of 2.5/1.5 mm² cable but gives no temperature. Which is right?",
+      options: ["19.51 × 25 ÷ 1,000 = 0.49 Ω", "19.51 × 1.2 × 25 ÷ 1,000 = 0.59 Ω", "19.51 × 1.06 × 25 ÷ 1,000 = 0.52 Ω", "19.51 × 25 = 487.75 Ω"], answer: 0,
+      why: "Table B2 only corrects to the temperature on the day, so with none given use the 20 °C value. Table B3's 1.2 is for designers.", ref: GN3 + ", Tables B1 and B2" },
+    { id: "iv-090", topic: "calc", q: "What is the design current per line of a balanced 5 kW three-phase load at 400 V?",
+      options: ["7.21 A", "12.5 A", "21.74 A", "4.16 A"], answer: 0,
+      why: "I<sub>b</sub> = P ÷ (√3 × 400) = 5,000 ÷ 692.8 = 7.21 A.", ref: "On-Site Guide, Appendix F" }
   ];
   // Add every Fundamental question: initial verification covers the same ground at greater depth.
   var Fu = window.BANK_FUNDAMENTAL;

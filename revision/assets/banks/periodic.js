@@ -286,7 +286,13 @@
       why: "It's found by testing, so it goes with the test results; the code (C1) and description go in section K.", ref: GN3 + ", condition report" },
     { id: "pe-116", topic: "safety", q: "A consumer unit's cover is missing in a rented flat and can't be replaced on the day. What should the inspector do?",
       options: ["Tell the person responsible immediately, in writing, and record a C1", "Switch off the main switch and leave it locked off", "Make a temporary cover from wood or card", "Fit a new consumer unit as part of the report"], answer: 0,
-      why: "Make safe where you reasonably can, but don't cut a home's whole supply or improvise a fire risk; report it at once.", ref: GN3 + ", dangerous conditions" }
+      why: "Make safe where you reasonably can, but don't cut a home's whole supply or improvise a fire risk; report it at once.", ref: GN3 + ", dangerous conditions" },
+    { id: "pe-117", topic: "extent", q: "No previous records exist for an installation due a periodic inspection. How does this affect the inspection?",
+      options: ["It must start with exploratory work to identify the circuits and their controls", "Sampling is fixed at 10% until faults are found", "All concealed cables must be exposed", "All equipment must be dismantled"], answer: 0,
+      why: "Without records, the inspector first traces which device controls which circuit (GN3 3.6). Dismantling and exposing hidden cables isn't expected.", ref: GN3 + ", 3.6" },
+    { id: "pe-118", topic: "testing", q: "A circuit with metal-clad accessories can't be isolated during a periodic inspection. How is CPC continuity checked?",
+      options: ["Low-resistance ohmmeter with a long lead from the MET", "Disconnect the CPC at the board and test it", "Insulation resistance tester at 250 V", "Earth fault loop impedance tester on the no-trip setting only"], answer: 0,
+      why: "Protective conductors mustn't be disconnected on a live installation; the long-lead method tests to each accessory's metalwork (GN3 3.10).", ref: GN3 + ", 3.10" }
   ];
   // Reuse the safety, safe isolation and live test questions from the Fundamental bank.
   var MAP = { safety: "safety", isolation: "safety", live: "testing" };

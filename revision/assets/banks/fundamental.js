@@ -507,7 +507,10 @@
       why: "The type comes from the symbol. The B in B32 is the overcurrent tripping curve.", ref: GN3 + ", RCD types (Figure 2.32)" },
     { id: "fu-194", topic: "dead", q: "New sockets are added by taking one leg of a ring to them and leaving it there. What's the problem?",
       options: ["The ring becomes two radials of 2.5 mm² cable on a 32 A device", "The new sockets won't work", "The RCD will trip immediately", "Nothing, as long as it tests continuous"], answer: 0,
-      why: "Everything still works, so it goes unnoticed, but each leg can now be overloaded. Keep the ring intact.", ref: GN3 + ", continuity of ring final circuits" }
+      why: "Everything still works, so it goes unnoticed, but each leg can now be overloaded. Keep the ring intact.", ref: GN3 + ", continuity of ring final circuits" },
+    { id: "fu-195", topic: "live", q: "What happens to prospective fault current readings taken further into an installation?",
+      options: ["They decrease", "They increase", "They stay the same", "They double"], answer: 0,
+      why: "More cable in the loop means more impedance, so less fault current: the origin gives the highest value.", ref: GN3 + ", 2.6.16" }
   ];
   // Lessons to revise for each topic (paths from the course root)
   var LINKS = {"safety": [["testing/safe-isolation.html", "Safe isolation"]], "isolation": [["testing/safe-isolation.html", "Safe isolation"]], "verification": [["testing/inspection-and-certification.html", "Inspection and certification"]], "inspection": [["testing/inspection-and-certification.html", "Inspection and certification"], ["earthing/protective-bonding.html", "Protective bonding"]], "dead": [["testing/dead-tests.html", "Dead tests"]], "live": [["testing/live-tests.html", "Live tests"]], "certs": [["testing/inspection-and-certification.html", "Inspection and certification"]]};

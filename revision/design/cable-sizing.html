@@ -34,7 +34,7 @@
   <section class="prose">
     <h2>Heat is the limit</h2>
     <p>Current through a cable's resistance makes heat (P = I² × R; see <a href="../principles/power.html">Power</a>). The cable settles at the temperature where it loses heat as fast as it makes it. Its <strong>current-carrying capacity</strong> is the current that keeps it at or below its maximum working temperature: 70 °C for ordinary <abbr title="polyvinyl chloride">PVC</abbr> (thermoplastic) twin and earth (see <a href="../cables/conductors-and-cables.html">Conductors and cables</a>). Anything that stops heat escaping lowers that current.</p>
-    <p>More copper can carry more current, and more heat, before it gets too hot: a teaspoon left in hot tea burns your fingers sooner than a dessert spoon would. Twin and earth comes in 1, 1.5, 2.5, 4, 6, 10 and 16 mm². Clipped to a wall, 1 mm² is rated 16 A and 16 mm² is rated 85 A. Wrap the same 16 mm² in insulation (method 103) and its rating halves, to 42.5 A. An undersized cable doesn't trip anything: it just runs hot until the insulation fails, and that can start a fire.</p>
+    <p>More copper can carry more current, and more heat, before it gets too hot: a teaspoon left in hot tea burns your fingers sooner than a dessert spoon would. Twin and earth comes in 1, 1.5, 2.5, 4, 6, 10 and 16 mm². Clipped to a wall, 1 mm² is rated 16 A and 16 mm² is rated 85 A. Wrap the same 16 mm² in insulation (method 103) and its rating halves, to 42.5 A. Apart from 1 mm², the <abbr title="circuit protective conductor">CPC</abbr> is smaller than the live conductors: 1.5/1, 2.5/1.5, 4/1.5, 6/2.5, 10/4 and 16/6 mm². Twin and earth isn't made bigger than 16 mm². An undersized cable doesn't trip anything: it just runs hot until the insulation fails, and that can start a fire.</p>
   </section>
 
   <section class="prose">
@@ -66,6 +66,7 @@
       <li><strong>C<sub>i</sub>, thermal insulation</strong>. A cable totally surrounded by insulation for more than 0.5 m: 0.5, which halves its rating. Shorter lengths have smaller reductions (Table 52.2): 50 mm of insulation gives 0.88, 100 mm 0.78, 200 mm 0.63 and 400 mm 0.51. If the length falls between two rows, use the longer one. Don't apply C<sub>i</sub> for the insulation that methods 100 to 103 already allow for, but do apply it if the route also passes through insulation somewhere else, such as through a filled cavity wall.</li>
       <li><strong>C<sub>c</sub></strong>: 0.725 where the protective device is a rewirable fuse (see <a href="design-current.html">Design current and diversity</a>), and 0.9 for cables buried in the ground.</li>
     </ul>
+    <p>Only multiply factors that act on the <strong>same part</strong> of the route. Ambient temperature always applies. But if the cable is grouped in trunking in one place and goes through insulation somewhere else, work out each part separately and size for the worse one.</p>
     <p>Divide the device rating by all the factors that apply to get the rating to look up in the table:</p>
     <p><span class="formula">I<sub>t</sub> ≥ <span class="frac"><span>I<sub>n</sub></span><span>C<sub>a</sub> × C<sub>g</sub> × C<sub>i</sub> × C<sub>c</sub></span></span></span></p>
   </section>
@@ -87,7 +88,7 @@
 
   <section class="prose">
     <h2>Voltage drop</h2>
-    <p>Long, thin cables lose voltage along their length, and equipment at the far end gets less than it needs, just as a long hosepipe delivers less pressure than a short one. <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 4 gives a voltage drop for each cable size in <strong>millivolts per amp per metre (mV/A/m)</strong>. It already counts both the line and neutral, so use the cable's route length:</p>
+    <p>Long, thin cables lose voltage along their length, and equipment at the far end gets less than it needs, just as a long hosepipe delivers less pressure than a short one. <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 4 gives a voltage drop for each cable size in <strong>millivolts per amp per metre (mV/A/m)</strong>. It already counts both the line and neutral, so use the cable's route length. For most cable types the ratings are in an "A" table and the voltage drops in the matching "B" table (4E1A and 4E1B, say); twin and earth (4D5) has both in one table.</p>
     <p><span class="formula">V<sub>drop</sub> = <span class="frac"><span>mV/A/m × I<sub>b</sub> × L</span><span>1,000</span></span></span></p>
     <p>Voltage drop can also be checked from a test reading (GN3 2.6.20): the combined resistance of line and neutral, R<sub>1</sub> + R<sub>n</sub>, times the load current, times 1.2 to allow for the conductors at working temperature. For R<sub>1</sub> + R<sub>n</sub> = 0.3 Ω and a 5 kW load (<span class="frac"><span>5,000</span><span>230</span></span> = 21.74 A): 0.3 × 21.74 × 1.2 = 7.83 V, within 11.5 V.</p>
     <p>Use the design current I<sub>b</sub> here, not the device rating. For an installation fed from the public supply, the limits from the origin to the load are <strong>3% for lighting</strong> (6.9 V at 230 V) and <strong>5% for other uses</strong> (11.5 V). If the drop is too high, use a bigger cable or a shorter route. For a final circuit fed from a sub-board, add the sub-main's drop to the final circuit's.</p>
@@ -141,6 +142,11 @@
       <span class="a">10 mm²: 2.9 V is under 11.5 V</span>
     </div>
     <div class="example">
+      <span class="q">The same cooker, but the cable runs in trunking (method B), then drops down a chase in an insulated wall (method A).</span>
+      <span class="w">Size for the worst part of the route: method A<br>10 mm² is too small; 16 mm² is rated 57 A<br>V<sub>drop</sub> = <span class="frac"><span>2.8 × 24.5 × 27</span><span>1,000</span></span> = 1.85 V</span>
+      <span class="a">16 mm²: a big, costly cable for 2 m of wall. A designer would change the route instead.</span>
+    </div>
+    <div class="example">
       <span class="q">A 3 kW immersion heater, 20 m of twin and earth in surface trunking (method B), ambient 35 °C. No <abbr title="residual current device">RCD</abbr> needed (see <a href="design-current.html">Design current and diversity</a>), so a 16 A Type B circuit breaker.</span>
       <span class="w">I<sub>b</sub> = <span class="frac"><span>3,000</span><span>230</span></span> = 13.04 A, so I<sub>n</sub> = 16 A<br><span class="frac"><span>16</span><span>0.94</span></span> = 17.02 A<br>1.5 mm² is only 16.5 A (method B); 2.5 mm² is 23 A<br>V<sub>drop</sub> = <span class="frac"><span>18 × 13.04 × 20</span><span>1,000</span></span> = 4.69 V</span>
       <span class="a">2.5 mm²: 4.69 V is under 11.5 V. Without the hot airing cupboard, 1.5 mm² would have done.</span>
@@ -154,7 +160,7 @@
 
   <section class="callout info">
     <h3>Two more checks to finish a design</h3>
-    <p>A cable that passes on current and voltage drop still has to pass on <strong>fault protection</strong>: Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub> + R<sub>2</sub>) must be low enough for the device to disconnect in time (see <a href="../earthing/automatic-disconnection.html">Automatic disconnection</a>). And the <abbr title="circuit protective conductor">CPC</abbr> must be big enough to carry the fault current until then without overheating, which <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> checks with the <strong>adiabatic equation</strong>, S = <span class="frac"><span>√(I² × t)</span><span>k</span></span>, in regulation 543.1.3. The live conductors get a similar check, the time they can survive a short circuit (try it in <a href="../regulations/protection-for-safety.html">Part 4: protection for safety</a>). Twin and earth with the standard <abbr title="circuit protective conductor">CPC</abbr> usually passes in ordinary domestic circuits, but it has to be checked.</p>
+    <p>A cable that passes on current and voltage drop still has to pass on <strong>fault protection</strong>: Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub> + R<sub>2</sub>) must be low enough for the device to disconnect in time (see <a href="../earthing/automatic-disconnection.html">Automatic disconnection</a>). And the <abbr title="circuit protective conductor">CPC</abbr> must be big enough to carry the fault current until then without overheating, which <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> checks with the <strong>adiabatic equation</strong>, S = <span class="frac"><span>√(I² × t)</span><span>k</span></span>, in regulation 543.1.3. For the <abbr title="circuit protective conductor">CPC</abbr>, take k from the Chapter 54 tables (115 for copper in 70 °C thermoplastic cable, Table 54.3), not Table 43.1, which is for the live conductors' check. The live conductors get a similar check, the time they can survive a short circuit (try it in <a href="../regulations/protection-for-safety.html">Part 4: protection for safety</a>). Twin and earth with the standard <abbr title="circuit protective conductor">CPC</abbr> usually passes in ordinary domestic circuits, but it has to be checked.</p>
   </section>
 
   <section class="prose">
