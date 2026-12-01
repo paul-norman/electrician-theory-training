@@ -88,15 +88,15 @@
   </section>
 
   <section class="prose">
-    <h2><abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>: the installation provides its own earth</h2>
-    <p>The supply provides no earth at all, typically on rural overhead lines. The installation's <abbr title="main earthing terminal">MET</abbr> is connected to its own <strong>earth electrode</strong>, usually a copper-clad steel rod driven into the ground. A fault current has to travel through the ground back to the transformer's own earth, and soil is a poor conductor, so the earth fault loop impedance is many ohms.</p>
-    <p>That makes the fault current far too small to trip a circuit breaker quickly. So on a <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr> system the fault protection normally comes from <strong><abbr title="residual current device">RCDs</abbr></strong>, which only need a few milliamps of imbalance. Guidance Note 3 advises that an electrode resistance above about <strong>200 Ω</strong> may not be stable, because it changes as the ground dries out or freezes.</p>
-  </section>
-
-  <section class="prose">
     <h2><abbr title="protective neutral bonding">PNB</abbr>: protective neutral bonding</h2>
     <p>Amendment 4 of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> (2026) adds requirements and drawings for <strong>protective neutral bonding (<abbr title="protective neutral bonding">PNB</abbr>)</strong>. It's a form of <abbr title="TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation">TN-C-S</abbr> where the neutral and earth are connected together, and to earth, at <strong>one point only</strong>, at or near the consumer's installation, rather than at many points along the network. You'll typically meet it where a single customer, such as a farm or a large house, is fed from its own transformer.</p>
     <p>You need to recognise a <abbr title="protective neutral bonding">PNB</abbr> supply and know it isn't the same as <abbr title="protective multiple earthing">PME</abbr>, because it can change the earthing arrangement, the risk assessment and which equipment is suitable. The details are in Part 3 of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> (regulation 312.2.1.1 and its figures).</p>
+  </section>
+
+  <section class="prose">
+    <h2><abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>: the installation provides its own earth</h2>
+    <p>The supply provides no earth at all, typically on rural overhead lines. The installation's <abbr title="main earthing terminal">MET</abbr> is connected to its own <strong>earth electrode</strong>, usually a copper-clad steel rod driven into the ground. A fault current has to travel through the ground back to the transformer's own earth, and soil is a poor conductor, so the earth fault loop impedance is many ohms.</p>
+    <p>That makes the fault current far too small to trip a circuit breaker quickly. So on a <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr> system the fault protection normally comes from <strong><abbr title="residual current device">RCDs</abbr></strong>, which only need a few milliamps of imbalance. Guidance Note 3 advises that an electrode resistance above about <strong>200 Ω</strong> may not be stable, because it changes as the ground dries out or freezes.</p>
   </section>
 
   <section class="prose">
@@ -123,6 +123,11 @@
       </table>
     </div>
     <p>Appearances can mislead: sheaths get replaced, and labels go missing. If in doubt, ask the <abbr title="distribution network operator">DNO</abbr>, and always measure Z<sub>e</sub> (see <a href="../testing/live-tests.html">Live tests</a>). Never connect an installation's earth to a gas or water pipe: pipes aren't an earth electrode, and plastic sections can break the path without anyone knowing.</p>
+  </section>
+
+  <section class="prose">
+    <h2>An outbuilding on its own earth</h2>
+    <p>A garden building fed from a <abbr title="TN-S earthing: separate (S) neutral and protective conductors all the way from the transformer">TN-S</abbr> or <abbr title="TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation">TN-C-S</abbr> house may be made <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>, with its own earth electrode, often to avoid taking a <abbr title="protective multiple earthing">PME</abbr> earth outside. Then the two earths must stay separate: the <abbr title="steel wire armoured">SWA</abbr> armour (earthed from the house) is terminated in an insulated enclosure at the outbuilding, not on its metal consumer unit, and only line and neutral go on to the main switch. Every circuit in the outbuilding then needs <abbr title="residual current device">RCD</abbr> protection.</p>
   </section>
 
   <section aria-labelledby="qz">

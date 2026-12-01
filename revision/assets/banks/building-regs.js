@@ -328,7 +328,10 @@
       why: "TN-S uses a separate earth, usually the lead sheath of the supply cable.", ref: "Electrician\'s Guide to the Building Regulations, Chapter 3 (mains position)" + ", 3.2: earthing arrangements" },
     { id: "br-132", topic: "mains", q: "What is the usual maximum Z<sub>e</sub> quoted for a TN-C-S supply?",
       options: ["0.35 Ω", "0.8 Ω", "21 Ω", "200 Ω"], answer: 0,
-      why: "0.35 Ω for TN-C-S, 0.8 Ω for TN-S.", ref: "Electrician\'s Guide to the Building Regulations, Chapter 3 (mains position)" + ", 3.2: earthing arrangements" }
+      why: "0.35 Ω for TN-C-S, 0.8 Ω for TN-S.", ref: "Electrician\'s Guide to the Building Regulations, Chapter 3 (mains position)" + ", 3.2: earthing arrangements" },
+    { id: "br-133", topic: "law", q: "Which schedule of the Building Regulations 2010 lists exempt buildings and work, in seven classes?",
+      options: ["Schedule 2", "Schedule 1", "Schedule 3", "Schedule 4"], answer: 0, fixed: true,
+      why: "Schedule 1 holds the requirements (Parts A to T); Schedule 2 the exempt buildings and work.", ref: "Building Regulations 2010, Schedule 2" }
   ];
   // Lessons to revise for each topic (paths from the course root)
   var LINKS = {"law": [["regulations/laws-and-guidance.html", "Laws and guidance"]], "scope": [["regulations/part-p-and-notification.html", "Part P and notification"]], "england": [["regulations/part-p-and-notification.html", "Part P and notification"], ["regulations/bathrooms.html", "Bathrooms and special locations"]], "wales": [["regulations/part-p-and-notification.html", "Part P and notification"]], "cert": [["regulations/part-p-and-notification.html", "Part P and notification"]], "parts": [["regulations/laws-and-guidance.html", "Laws and guidance"], ["cables/installing-cables.html", "Installing cables"]], "mains": [["supply/your-supply.html", "Your supply: conductors and earthing"], ["earthing/earthing-systems.html", "Earthing systems"]]};

@@ -10,14 +10,6 @@
 <style>
   .verdict { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
   .verdict strong { font-family: var(--font-display); font-size: 1.05rem; }
-  .verdict.c1 { background: var(--bad-bg); } .verdict.c1 strong { color: var(--bad); }
-  .verdict.c2 { background: var(--note-bg); } .verdict.c2 strong { color: var(--note); }
-  .verdict.c3 { background: var(--info-bg); } .verdict.c3 strong { color: var(--info); }
-  .verdict.nc { background: var(--ok-bg); } .verdict.nc strong { color: var(--ok); }
-  select.wide { width: 100%; max-width: 620px; }
-  .codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-  .code { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--rule); background: var(--surface); }
-  .code .n { font-family: var(--font-mono); font-weight: 600; font-size: 1.2rem; }
   .num-in { font: inherit; font-family: var(--font-mono); font-size: 1rem; width: 9ch; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface-2); color: var(--fg); }
   .verdict.ok { background: var(--ok-bg); } .verdict.ok strong { color: var(--ok); }
   .verdict.bad { background: var(--bad-bg); } .verdict.bad strong { color: var(--bad); }
@@ -34,7 +26,7 @@
 
   <aside class="callout takeaway" aria-label="Key takeaways">
     <h3>Key takeaways</h3>
-    <p><strong>Initial verification</strong> (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Chapter 64) checks new work, by inspection and then testing, before it's energised and used. It's recorded on an <strong><abbr title="Electrical Installation Certificate">EIC</abbr></strong> (new installations, new circuits, consumer unit changes) or a <strong><abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr></strong> (an addition or alteration without a new circuit), given to the person who ordered the work. An <abbr title="Electrical Installation Certificate">EIC</abbr> has three signatures: designer, installer and inspector (a sole trader signs all three; the single-signature form has been withdrawn). It needs a set of schedules for each board. <strong>Periodic inspection</strong> (Chapter 65) reports on an existing installation's condition on an <strong><abbr title="Electrical Installation Condition Report">EICR</abbr></strong>, within an agreed extent and limitations. Each observation is coded: <strong>C1</strong> danger present, <strong>C2</strong> potentially dangerous, <strong>C3</strong> improvement recommended, <strong>FI</strong> further investigation required. Any C1 or C2 makes the report unsatisfactory; under Amendment 4, an FI no longer does so automatically. Guidance Note 3 is the reference book for all three inspection and testing exams.</p>
+    <p><strong>Initial verification</strong> (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Chapter 64) checks new work, by inspection and then testing, before it's energised and used. It's recorded on an <strong><abbr title="Electrical Installation Certificate">EIC</abbr></strong> (new installations, new circuits, consumer unit changes) or a <strong><abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr></strong> (an addition or alteration without a new circuit), given to the person who ordered the work. An <abbr title="Electrical Installation Certificate">EIC</abbr> has three signatures: designer, installer and inspector (a sole trader signs all three; the single-signature form has been withdrawn). It needs a set of schedules for each board. <strong>Periodic inspection</strong> (Chapter 65) reports on an existing installation's condition on an <strong><abbr title="Electrical Installation Condition Report">EICR</abbr></strong>, within an agreed extent and limitations. (See <a href="periodic-inspection.html">Periodic inspection</a>.) Guidance Note 3 is the reference book for all three inspection and testing exams.</p>
   </aside>
 
   <section class="prose">
@@ -51,17 +43,23 @@
         </tbody>
       </table>
     </div>
+    <p>An <abbr title="Electrical Installation Certificate">EIC</abbr> or <abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr> is a <strong>certificate</strong>: you're certifying that the work is safe to put into use, so anything wrong is put right, by the installer, and the inspection and tests repeated before you sign (GN3 2.6.2). There's nowhere on it to record a defect in your own work. An <abbr title="Electrical Installation Condition Report">EICR</abbr> is a <strong>report</strong>, like an MOT: you record what you find and code it.</p>
+    <p>You can only certify work you did or were responsible for. If a homeowner selling up finds the extension wired a few years ago has no certificate, you can't issue an <abbr title="Electrical Installation Certificate">EIC</abbr> for it: you don't know how it was installed, and you'd be putting your name to it. Offer an <abbr title="Electrical Installation Condition Report">EICR</abbr> instead. (A third-party notifier, who notifies building control for another electrician, needs evidence from the start of the job, such as photos of the first fix, for the same reason; see <a href="../regulations/part-p-and-notification.html">Part P and notification</a>.)</p>
+    <h3>Test at first fix, too</h3>
+    <p>Inspection and testing also happen during construction (GN3 2.4). After first fix, before plastering, join the cable ends (lever connectors are handy) and test continuity and insulation resistance on each circuit, then record the results and give the client a copy. If a cable is later cut or screwed through by another trade, your earlier readings show it was sound when you left. Repeat all the tests at second fix and compare.</p>
   </section>
 
   <section class="prose">
     <h2>Guidance Note 3</h2>
     <p>GN3 is the only book allowed in all three inspection and testing exams (Level 2 fundamental, Level 3 initial verification, Level 3 periodic), so treat it as one subject and learn the whole book. Chapter 1 covers general requirements (safety, competence, the client, additions and alterations), Chapter 2 initial verification, including every test in order (the only place the tests are described in full), Chapter 3 periodic inspection, Chapter 4 test instruments, and Chapter 5 completed model forms. Numbers in the margin point to the matching <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> regulations.</p>
-    <p>Section 1.1 on safety asks for particular care with any test instrument that can produce more than <strong>50 V <abbr title="alternating current">AC</abbr> or 120 V <abbr title="direct current">DC</abbr></strong> in dry conditions, or <strong>25 V <abbr title="alternating current">AC</abbr> or 60 V <abbr title="direct current">DC</abbr></strong> in wet or damp ones (insulation testers), and with tests that use the supply itself (earth fault loop, earth electrode and <abbr title="residual current device">RCD</abbr> tests). Table 1.1 explains the measurement category (CAT) markings on instruments. Instruments must meet BS EN 61010 and leads GS38.</p>
+    <p>Section 1.1 on safety asks for particular care with any test instrument that can produce more than <strong>50 V <abbr title="alternating current">AC</abbr> or 120 V <abbr title="direct current">DC</abbr></strong> in dry conditions, or <strong>25 V <abbr title="alternating current">AC</abbr> or 60 V <abbr title="direct current">DC</abbr></strong> in wet or damp ones (insulation testers), and with tests that use the supply itself (earth fault loop, earth electrode and <abbr title="residual current device">RCD</abbr> tests). Table 1.1 explains the measurement category (CAT) markings on instruments. Instruments must meet BS EN 61010 (safety) and BS EN 61557 (performance and accuracy), and leads GS38. GN3 describes each test in Chapter 2 and each instrument in Chapter 4 (low-resistance ohmmeters 4.3, insulation resistance testers 4.4 and so on); each test points to its instrument's section. A question about the test (what voltage to test at) is answered in Chapter 2; a question about the instrument itself (its range or accuracy) in Chapter 4.</p>
+    <p>There's no law saying instruments must be sent away for calibration every year, though it's sensible. What the <abbr title="Electricity at Work Regulations 1989">EAWR</abbr> require is suitable equipment, so check accuracy yourself regularly, monthly for example, with a check box, and keep a record. A British Standard test finger (12.5 mm) checks openings in enclosures for IP2X.</p>
   </section>
 
   <section class="prose">
     <h2>Inspection comes first</h2>
-    <p>Inspection is done before testing, usually with the installation isolated. You're checking that the equipment is the right type, correctly selected and installed, and not damaged. The schedule of inspections on the certificate lists the headings, and the inspector is responsible for everything each heading covers. Some typical items:</p>
+    <p>Inspection is done before testing (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> 642.1), normally with the installation disconnected from the supply. Inspection and testing are done by skilled persons during construction and on completion, before the installation is put into service (134.2.1, 641.1). So it shouldn't be in use before you've verified it, even if the site manager wants the lights on for the decorators.</p>
+    <p>You're checking that the equipment meets its standard, is correctly selected and installed, isn't damaged, and suits its environment: the aim is to prevent danger to people and livestock and damage to property. The schedule of inspections on the certificate lists the headings, and the inspector is responsible for everything each heading covers (the full checklist is in <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 6). Some typical items:</p>
     <ul>
       <li>the method of protection against electric shock, and its parts: barriers, enclosures, earthing, bonding and <abbr title="residual current device">RCDs</abbr></li>
       <li>cables of the right size and type, properly supported, routed in safe zones or protected, and with fire barriers restored where they pass through walls and floors</li>
@@ -69,6 +67,37 @@
       <li>devices for isolation and switching in the right places, and labelled</li>
       <li><abbr title="ingress protection">IP</abbr> ratings suited to the location, and special locations meeting Part 7</li>
       <li>required notices and labels: <abbr title="residual current device">RCD</abbr> test notices, periodic inspection notices, and warnings where there are other sources such as solar panels</li>
+      <li>protective devices of the type, rating and breaking capacity in the design, each with the right size of conductor</li>
+      <li>exposed-conductive parts connected to the <abbr title="circuit protective conductor">CPC</abbr> (metal conduit and trunking can be the <abbr title="circuit protective conductor">CPC</abbr> if they're continuous), and extraneous-conductive parts bonded: the gas within 600 mm of where it enters, after the meter</li>
+      <li>a <abbr title="circuit protective conductor">CPC</abbr> at every point, even plastic switches in plastic boxes (joined in a connector if there's no terminal), so a metal fitting can go there later. A green-and-yellow core in the box isn't proof: old circuits were sometimes extended in twin and earth from a circuit with no <abbr title="circuit protective conductor">CPC</abbr>, which is why continuity is tested.</li>
+      <li>single-insulated cables only inside conduit or trunking</li>
+      <li>enclosures at least IP4X on top surfaces and IP2X elsewhere (see <a href="../regulations/protection-for-safety.html">Part 4: protection for safety</a>)</li>
+    </ul>
+    <p>GN3 Table 2.4 lists the protective measures and what gives basic and fault protection in each. Some measures are only allowed where skilled or instructed persons control or supervise the installation, such as a switch room: obstacles, placing out of reach, non-conducting locations, earth-free local bonding, and electrical separation for more than one item. They're never used in a home: bare busbars in a domestic garage aren't allowed however high they are.</p>
+    <h3>Protective conductors</h3>
+    <ul>
+      <li><strong>Containment and armour as the <abbr title="circuit protective conductor">CPC</abbr></strong>: metal conduit and trunking, the armour of <abbr title="steel wire armoured">SWA</abbr> and the copper sheath of mineral-insulated cable can all be the <abbr title="circuit protective conductor">CPC</abbr> if the designer intended it, and the schedule says so in place of a size. Plastic conduit needs a separate <abbr title="circuit protective conductor">CPC</abbr>. A spare core used as a <abbr title="circuit protective conductor">CPC</abbr> (often the black of a three-core <abbr title="steel wire armoured">SWA</abbr> on a single-phase circuit, with the grey as neutral) is sleeved green and yellow at each end.</li>
+      <li><strong><abbr title="steel wire armoured">SWA</abbr> glands</strong>: outdoors, a gland that seals the outer sheath, with a shroud, so no armour is exposed to rust. Into a plastic enclosure, an earth tag (banjo) on the gland and a fly lead to the earth terminal keep the armour earthed.</li>
+      <li>Metal containment that isn't the <abbr title="circuit protective conductor">CPC</abbr> is still earthed. In a fault, everything connected to the <abbr title="main earthing terminal">MET</abbr> rises together for the split second before disconnection; the danger is touching two parts at <em>different</em> potentials.</li>
+      <li>Main bonding conductors sized from <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Table 54.8 and connected to extraneous-conductive-parts only (see <a href="../earthing/protective-bonding.html">Protective bonding</a>).</li>
+    </ul>
+    <h3>Additional protection and <abbr title="residual current device">RCDs</abbr></h3>
+    <p>Additional protection (GN3 "Additional protection") comes from a 30 mA <abbr title="residual current device">RCD</abbr> (no more than 30 mA) or supplementary bonding. It's never the only protection: one of the protective measures in Sections 411 to 414 is still needed. Check every circuit that needs an <abbr title="residual current device">RCD</abbr> has one, using item 8.18 of the Appendix 6 checklist (see <a href="../design/design-current.html">Design current and diversity</a>). Some things to watch:</p>
+    <ul>
+      <li>A cooker circuit in surface trunking to a cooker switch needs no <abbr title="residual current device">RCD</abbr>. Change the switch for one with a socket-outlet and it does.</li>
+      <li>The exception for sockets in 411.3.3 needs a non-domestic installation run by skilled or instructed persons <em>and</em> a documented risk assessment, and no chance of the socket feeding equipment outdoors.</li>
+      <li>GN3 Table 2.7 lists the <abbr title="residual current device">RCD</abbr> types: <abbr title="residual current circuit breaker: an RCD without overcurrent protection">RCCBs</abbr>, <abbr title="residual current breaker with overcurrent protection">RCBOs</abbr>, <abbr title="residual current device">RCD</abbr> socket-outlets and fused connection units, modular <abbr title="residual current device">RCDs</abbr>, and devices with <abbr title="direct current">DC</abbr> detection. Type <abbr title="alternating current">AC</abbr> is only for fixed equipment known to have no <abbr title="direct current">DC</abbr> component, which rules it out for most modern loads (<abbr title="light-emitting diode">LED</abbr> drivers, electronics).</li>
+      <li>A TN-C system, with neutral and protective conductor combined inside the installation, can't use <abbr title="residual current device">RCDs</abbr> at all. You'll rarely see one.</li>
+    </ul>
+    <h3>Devices, labels and other systems</h3>
+    <ul>
+      <li><strong>Devices</strong>: the type as designed, not just the rating. Type C suits switch-on surges (fluorescent lighting with starters, motors, air conditioning) and can give selectivity on a distribution circuit. A moulded case circuit breaker or a motor starter's overload relay has settings: check they match the design.</li>
+      <li><strong>Labels</strong> (GN3 has examples): circuit charts; "Safety Electrical Connection – Do Not Remove" at earthing and bonding connections; alternative supplies (514.15.1); high protective conductor currents; a warning where something can't be isolated by one device. A 400/230 V three-phase board doesn't need a voltage warning, because each line is still 230 V to earth. Homes don't need the periodic inspection or <abbr title="residual current device">RCD</abbr> notices when the certificate has the information. Switches and fused connection units whose purpose isn't obvious are labelled durably, such as "dishwasher" engraved on the plate.</li>
+      <li><strong>Old colours</strong>: in red and black wiring, a black used as a switch line needs red sleeving. Never swap old colours round to match the new ones.</li>
+      <li><strong>Mutual detrimental influences</strong> (515): nothing else, such as heat, steam or another system, harming the installation, and data and telecom (Band I) cables kept apart from mains (Band II) cables. The voltage bands are defined under "voltage" in <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Part 2.</li>
+      <li><strong>Connections</strong>: accessible unless maintenance-free; conductors never trimmed to fit a terminal (use a ferrule or the right terminal); BS 951 clamps only on pipes; a tug test on each conductor; neutrals never switched on their own.</li>
+      <li><strong>Installation</strong>: secure fixings for the surface; fire stopping restored where wiring passes through walls and floors (and inside trunking); heat-resistant sleeving at hot fittings; pendants and batten holders on a box, not screwed straight to timber; enough access and working space (Section 729 covers gangways in switch rooms).</li>
+      <li><strong>Safety services</strong>: emergency lighting (see <a href="../circuits/lighting-circuits.html">Lighting circuits</a>) and fire alarms, which a specialist usually commissions.</li>
     </ul>
     <p>Use every sense: look for damage and scorching, feel for heat, listen for buzzing, and notice any smell of burning.</p>
   </section>
@@ -107,19 +136,8 @@
       <li><strong>Prospective fault current and Z<sub>e</sub></strong>, by enquiry to the network operator or by measurement.</li>
       <li><strong>Supply protective device</strong>: type and rating from the label on the cut-out fuse carrier. Never pull the network operator's fuse to look; say in the comments that you've taken it from the label.</li>
       <li><strong>Main switch</strong>: its standard (often BS EN 60947-3), number of poles, and current rating, such as 100 A. It's an on-load isolator, not overcurrent protection.</li>
-      <li><strong>Maximum demand</strong>, after diversity. Adding up the circuit breaker ratings almost always comes to more than the 100 A supply, so use diversity instead (see the calculator below and <a href="../design/design-current.html">Design current and diversity</a>).</li>
+      <li><strong>Maximum demand</strong>, after diversity. Adding up the circuit breaker ratings almost always comes to more than the 100 A supply, so use diversity instead (see the calculator below and <a href="../design/design-current.html">Design current and diversity</a>). It mustn't be more than the main switch rating or the supply fuse: if it is, the sums are wrong or the installation is overloaded.</li>
     </ul>
-    <h3>Who's responsible for what (GN3 2.1)</h3>
-    <p>The inspector checks the work against the design but doesn't redo it. For example, you'd check at the board that the cable sizes and device ratings match the designer's circuit schedule. You wouldn't redo the cable-sizing calculations (that's the designer's job), or check that the size is kept along the whole run (that's the installer's). Inspection confirms other people's work; it doesn't take their responsibility away or fix their problems.</p>
-    <h3>Adding to an existing installation</h3>
-    <p>Before adding a circuit, check the existing installation can take it (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> 132.16): the cut-out and meter in good condition, the earthing and bonding in place, and a consumer unit fit to extend. You certify only your own work, but if you notice other defects, tell the client and note them in the comments, including any they decline to have fixed. Anything immediately dangerous must be made safe. Some things to look out for:</p>
-    <ul>
-      <li>A meter with its cover missing, or a consumer unit with a missing blank, leaves live parts exposed: C1 on a condition report, and the energy supplier must be called for the meter.</li>
-      <li>Bitumen dripping from an old cut-out means it's overheating. Get the network operator to look at it.</li>
-      <li>A plastic consumer unit in good condition can take a new circuit; a cracked or heat-damaged one can't.</li>
-    </ul>
-    <h3>Test at first fix, too</h3>
-    <p>Inspection and testing also happen during construction (GN3 2.4). After first fix, before plastering, join the cable ends (lever connectors are handy) and test continuity and insulation resistance on each circuit, then record the results and give the client a copy. If a cable is later cut or screwed through by another trade, your earlier readings show it was sound when you left. Repeat all the tests at second fix and compare.</p>
   </section>
 
   <section class="widget" aria-labelledby="w2">
@@ -139,46 +157,44 @@
   </section>
 
   <section class="prose">
-    <h2><abbr title="Electrical Installation Condition Report">EICR</abbr> codes</h2>
-  </section>
-  <div class="codes">
-    <div class="code"><span class="n" style="color:var(--bad)">C1</span><strong>Danger present</strong><span>Risk of injury now. Immediate remedial action: make it safe on the spot, and tell the person responsible.</span></div>
-    <div class="code"><span class="n" style="color:var(--note)">C2</span><strong>Potentially dangerous</strong><span>Not dangerous this minute, but would become so if a fault or another event happened. Urgent remedial action.</span></div>
-    <div class="code"><span class="n" style="color:var(--info)">C3</span><strong>Improvement recommended</strong><span>Not a source of danger, but improving it would make the installation safer. Often an older installation that met the rules of its day.</span></div>
-    <div class="code"><span class="n">FI</span><strong>Further investigation</strong><span>Something needs investigating without delay, but the inspection couldn't establish what. Rarely needed in a house.</span></div>
-  </div>
-  <section class="prose">
-    <p>The overall result is <strong>unsatisfactory</strong> if there's any C1 or C2. With only C3s, it can be satisfactory. Amendment 4 of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> (2026) changed two things in Chapter 65: an FI code no longer makes the report unsatisfactory on its own, and the inspector must take account of the notes in Appendix 6 and include guidance for the person receiving the report. Photos and thermal images can be attached as evidence.</p>
-    <p>Electrical Safety First's <strong>Best Practice Guide 4</strong> gives typical codes for common findings, and is allowed into the periodic inspection practical. The coding is still the inspector's judgement.</p>
+    <h3>The schedule of circuit details</h3>
+    <p>This records what each circuit is and how it's protected (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> 514.9.1 asks for this information to be available). Inspecting means checking at the board that every entry matches what's actually there.</p>
+    <ul>
+      <li><strong>The board</strong>: its reference and location, what supplies it and that device's details, any <abbr title="surge protective device">SPD</abbr>, and any <abbr title="residual current device">RCD</abbr> on its supply.</li>
+      <li><strong>Each circuit</strong>: description, type of wiring (a letter code from the form) and reference method (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Table 4A2), number of points served (a double socket counts as one point), and live and <abbr title="circuit protective conductor">CPC</abbr> sizes.</li>
+      <li><strong>Overcurrent device</strong>: its BS EN number (60898 for a circuit breaker, 61009 for an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>), type, rating, breaking capacity in kA, and the maximum permitted Z<sub>s</sub>, normally from <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Table 41.3. If you take it from somewhere else, such as GN3 or the On-Site Guide, say so in the remarks column.</li>
+      <li><strong><abbr title="residual current device">RCD</abbr></strong>: for an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>, the same BS EN number again and the same rating; for a separate <abbr title="residual current device">RCD</abbr> (61008), its own rating, such as 80 A. Read the type from the symbol on the device, not a letter, and record the rated residual current (30 mA).</li>
+      <li><strong>Remarks</strong>: also list equipment that could be damaged by testing, such as <abbr title="light-emitting diode">LED</abbr> drivers, dimmers and <abbr title="Universal Serial Bus">USB</abbr> sockets.</li>
+    </ul>
+    <p>On the schedule of test results, write N/A where a test doesn't apply, and check the numbers make sense: on a ring, r<sub>1</sub> and r<sub>n</sub> should match and r<sub>2</sub> be about 1.67 times as big for 2.5/1.5 mm² (see <a href="dead-tests.html">Dead tests</a>), and a measured Z<sub>s</sub> should be within about 80% of the table value (see <a href="live-tests.html">Live tests</a>).</p>
+    <h3>Who's responsible for what (GN3 2.1)</h3>
+    <p>The inspector checks the work against the design but doesn't redo it. For example, you'd check at the board that the cable sizes and device ratings match the designer's circuit schedule. You wouldn't redo the cable-sizing calculations (that's the designer's job), or check that the size is kept along the whole run (that's the installer's). Inspection confirms other people's work; it doesn't take their responsibility away or fix their problems.</p>
+    <h3>Adding to an existing installation</h3>
+    <p>Before adding a circuit, check the existing installation can take it (<abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> 132.16): the cut-out and meter in good condition, the earthing and bonding in place, and a consumer unit fit to extend. You certify only your own work, but if you notice other defects, tell the client and note them in the comments, including any they decline to have fixed. Anything immediately dangerous must be made safe. Some things to look out for:</p>
+    <ul>
+      <li>A meter with its cover missing, or a consumer unit with a missing blank, leaves live parts exposed: C1 on a condition report, and the energy supplier must be called for the meter.</li>
+      <li>Bitumen dripping from an old cut-out means it's overheating. Get the network operator to look at it.</li>
+      <li>A plastic consumer unit in good condition can take a new circuit; a cracked or heat-damaged one can't.</li>
+    </ul>
+    <p>Your work must meet the current edition even when the rest was installed to an older one. Adding sockets to a circuit with no <abbr title="residual current device">RCD</abbr> is the classic problem: the best answer is to give the whole circuit <abbr title="residual current device">RCD</abbr> protection. If that isn't possible, the new part can comply on its own, for example with the new cables in earthed metal conduit and <abbr title="residual current device">RCD</abbr> socket-outlets; record on the certificate that the existing circuit has no <abbr title="residual current device">RCD</abbr>. An <abbr title="Electrical Installation Certificate">EIC</abbr> for new circuits can include alterations to existing ones on the same job, so one document covers it all.</p>
+    <p>The <abbr title="Electrical Installation Certificate">EIC</abbr> has boxes for a <strong>new installation</strong> (a rewire), an <strong>addition</strong> (new circuits) or an <strong>alteration</strong>. Replacing a consumer unit is an alteration, and the whole installation is tested, because the protective devices change: a 30 A BS 3036 fuse allows 1.04 Ω, a B32 circuit breaker 1.37 Ω. <strong>Test before taking the old board off.</strong> <abbr title="residual current device">RCDs</abbr> trip on neutral-to-earth faults and borrowed neutrals that old fuses never noticed, and once the old board is in the bin, you own the problem and the client will say it was fine before you came. Offering an <abbr title="Electrical Installation Condition Report">EICR</abbr> first is good practice. The next inspection the designer recommends on the <abbr title="Electrical Installation Certificate">EIC</abbr> will be a periodic inspection, reported on an <abbr title="Electrical Installation Condition Report">EICR</abbr>.</p>
+    <h3>A minor works certificate, field by field</h3>
+    <p>Say you've added a socket and a fused spur to a downstairs ring for a wall-mounted television. Working down the <abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr>:</p>
+    <ul>
+      <li><strong>Part 1, the work</strong>: your unique certificate number, the client, the date, the address, and a description that someone else could follow: "alteration to downstairs ring final to supply additional TV sockets", not "new sockets".</li>
+      <li><strong>Departures from <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr></strong>, and the edition worked to (the current amendment, even though the rest of the installation may be older).</li>
+      <li><strong>Permitted exceptions</strong> (411.3.3): only for sockets without 30 mA <abbr title="residual current device">RCD</abbr> protection in a non-domestic installation run by skilled persons, with the risk assessment box ticked. In a home, write "None". The risk assessment box is for that exception, not your own job risk assessment.</li>
+      <li><strong>Comments on the existing installation</strong>: what you checked and anything you noticed, such as "earthing and bonding adequate; cracked light switch in WC, client notified". If you saw nothing, write "no issues noticed" rather than "no issues": you didn't inspect the other circuits.</li>
+      <li><strong>Part 2, earthing</strong>: the earthing arrangement, and Z<sub>db</sub>, the loop impedance at the board supplying the circuit (nothing is disconnected for it). At the origin it should be within the Z<sub>e</sub> figure for the system; at a sub-board, compare it with the maximum for the device feeding that board (a C32 circuit breaker, 0.68 Ω in Table 41.3). Then tick the earthing conductor and the main bonding to water and gas.</li>
+      <li><strong>Part 3, the circuit</strong>: board reference, location and type ("under stairs, metal, <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> board"); circuit number and description; reference method(s); 2.5/1.5 mm²; the device (BS EN 61009, B32, 6 kA) and its <abbr title="residual current device">RCD</abbr> details (the same BS EN number, Type A from the symbol, 32 A, 30 mA); <abbr title="arc fault detection device">AFDD</abbr> and <abbr title="surge protective device">SPD</abbr> N/A if there aren't any.</li>
+      <li><strong>Part 4, test results</strong>: ring end-to-end readings, the highest R<sub>1</sub> + R<sub>2</sub> (at the furthest spur), insulation resistance at 500 V, polarity, Z<sub>s</sub> (measured, or Z<sub>db</sub> + R<sub>1</sub> + R<sub>2</sub>), the slower <abbr title="residual current device">RCD</abbr> trip time at 1 ×, and the <abbr title="residual current device">RCD</abbr> test button ticked as working.</li>
+      <li><strong>Part 5, the declaration</strong>: your signature, for and on behalf of your company.</li>
+    </ul>
+    <p>Certificates have no codes: each box is a tick, a value or N/A. Take your time and write neatly, especially in the practical assessment (two <abbr title="Electrical Installation Certificate">EICs</abbr> and an <abbr title="Electrical Installation Condition Report">EICR</abbr>): a box left unticked, such as the <abbr title="residual current device">RCD</abbr> test button, means going back to put it right.</p>
   </section>
 
-  <section class="widget" aria-labelledby="w1">
-    <div class="widget-title">
-      <span class="eyebrow">Try it</span>
-      <h3 id="w1">Code the observation</h3>
-    </div>
-    <label for="obs" class="label" style="font-size:0.85rem;font-weight:600">What you found</label>
-    <select id="obs" class="wide"></select>
-    <div class="verdict" id="obsV" aria-live="polite"><strong></strong><span></span></div>
-    <p class="caption">Typical codes, following Electrical Safety First Best Practice Guide 4. The inspector decides in each case.</p>
-  </section>
-
   <section class="prose">
-    <h2>How often?</h2>
-    <p>Guidance Note 3 recommends maximum intervals between inspections. The inspector sets the actual date on the report, depending on the installation's condition and use. Some examples:</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Installation</th><th>Recommended maximum interval</th></tr></thead>
-        <tbody>
-          <tr><td>Home (owner-occupied)</td><td>10 years, and on change of occupancy</td></tr>
-          <tr><td>Rented home</td><td>5 years, and on change of occupancy. In England's private rented sector, a 5-yearly inspection is a legal requirement.</td></tr>
-          <tr><td>Commercial premises, such as shops and offices</td><td>5 years</td></tr>
-          <tr><td>Industrial premises</td><td>3 years</td></tr>
-          <tr><td>Swimming pools</td><td>1 year</td></tr>
-          <tr><td>Construction site installations</td><td>3 months</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p>Condition reports on existing installations, their codes and how often they're needed are covered in <a href="periodic-inspection.html">Periodic inspection</a>.</p>
   </section>
 
   <section aria-labelledby="qz">
@@ -202,29 +218,6 @@
     else { v.className = "verdict bad"; v.querySelector("strong").textContent = "Over a 100 A supply"; v.querySelector("span").textContent = "Even with diversity, this needs a proper assessment, or load management, or a bigger supply."; }
   }
   $("mdIn").addEventListener("input", md); md();
-  // [finding, code, why]
-  var OBS = [
-    ["A broken socket-outlet with live parts you can touch", "C1", "Danger present: someone could touch a live part right now. Make it safe immediately."],
-    ["No main protective bonding to the incoming gas and water pipes", "C2", "Not dangerous until there's a fault, but then touchable metal could sit at a dangerous voltage."],
-    ["Line and neutral reversed at a socket-outlet", "C2", "Incorrect polarity is potentially dangerous: things switched 'off' can stay live."],
-    ["Charring around a consumer unit connection", "C2", "Evidence of excessive heat means a potential fire risk."],
-    ["Sockets with no RCD that could supply equipment outdoors", "C2", "Missing additional protection where portable equipment is likely to be used outdoors is potentially dangerous."],
-    ["A Type AC RCD where a Type A is now required", "C3", "Not a source of danger in itself, but improvement is recommended."],
-    ["Unsheathed flex used for a pendant light", "C3", "Improvement recommended."],
-    ["Old red and black cable colours in an otherwise sound installation", "none", "Older colours met the rules when installed. On their own they don't need a code."],
-    ["No supplementary bonding in a bathroom where every circuit has a 30 mA RCD and main bonding is present", "none", "Supplementary bonding can be omitted when those conditions are met, so there's nothing to code."]
-  ];
-  var LABEL = { C1: "C1: danger present", C2: "C2: potentially dangerous", C3: "C3: improvement recommended", none: "No code needed" };
-  var CLS = { C1: "c1", C2: "c2", C3: "c3", none: "nc" };
-  OBS.forEach(function (o, k) { var e = document.createElement("option"); e.value = k; e.textContent = o[0]; $("obs").appendChild(e); });
-  function obs() {
-    var o = OBS[+$("obs").value], v = $("obsV");
-    v.className = "verdict " + CLS[o[1]];
-    v.querySelector("strong").textContent = LABEL[o[1]];
-    v.querySelector("span").textContent = o[2];
-  }
-  $("obs").addEventListener("change", obs); obs();
-
   Course.quiz("#quiz", [
     { q: "A house has a consumer unit in the house and a sub-board in the garage. What paperwork does a full rewire need?",
       options: ["One EIC, with a set of schedules for each board", "Two EICs, one for each board", "One EIC and one MEIWC", "An EIC for the house and an EICR for the garage"], answer: 0,
@@ -240,22 +233,7 @@
       why: "An addition with no new circuit gets a MEIWC." },
     { q: "Why does an EIC have room for three signatures?",
       options: ["Design, construction and inspection may be done by different people", "The client, the electrician and building control must all sign it", "One signature is needed for each schedule attached to it", "It has to be signed again at each periodic inspection"], answer: 0,
-      why: "Designer, installer and inspector each take responsibility for their part." },
-    { q: "What does code C2 mean on an EICR?",
-      options: ["Potentially dangerous: urgent remedial action", "Danger present: immediate remedial action", "Improvement recommended, but not dangerous", "Further investigation required without delay"], answer: 0,
-      why: "C1 danger present, C2 potentially dangerous, C3 improvement recommended, FI further investigation." },
-    { q: "An EICR has three C3 observations and nothing else. What's the overall outcome?",
-      options: ["It can be satisfactory", "It must be unsatisfactory", "It must be marked FI", "It can't be completed"], answer: 0,
-      why: "Only C1 or C2 observations force an unsatisfactory result." },
-    { q: "Under Amendment 4, what changed about FI codes?",
-      options: ["An FI no longer makes the report unsatisfactory on its own", "FI codes can no longer be used in domestic installations", "Every FI must now be upgraded to a C2 straight away", "FI was renamed C4 to match the European codes"], answer: 0,
-      why: "Amendment 4 removed the automatic link between an FI and an unsatisfactory report." },
-    { q: "During periodic inspection you find a fault. What's your job?",
-      options: ["Record and code it in the report", "Find and fix it before finishing", "Ignore it if the client didn't ask", "Issue an EIC for the repair"], answer: 0,
-      why: "Periodic inspection reports on condition. Fault-finding and repairs are separate work (but a C1 must be made safe)." },
-    { q: "What's the recommended maximum interval between inspections for a rented home?",
-      options: ["1 year", "3 years", "5 years", "10 years"], answer: 2,
-      why: "5 years, and on change of occupancy. In England's private rented sector it's a legal requirement." }
+      why: "Designer, installer and inspector each take responsibility for their part." }
   ]);
 })();
 </script>

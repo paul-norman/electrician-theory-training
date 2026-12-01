@@ -82,11 +82,12 @@
       desc: "Working safely, then proving an installation is fit to use and recording it.",
       lessons: [
         { id: "safe-isolation", file: "safe-isolation.html", title: "Safe isolation", desc: "The procedure, GS38 test equipment, and proving dead." },
-        { id: "inspection", file: "inspection-and-certification.html", title: "Inspection and certification", desc: "Initial verification, periodic inspection, certificates and codes." },
+        { id: "inspection", file: "inspection-and-certification.html", title: "Inspection and certification", desc: "Initial verification, what to inspect, and the certificates." },
         { id: "dead-tests", file: "dead-tests.html", title: "Dead tests", desc: "Continuity, ring finals, insulation resistance and polarity." },
         { id: "test-bench", file: "test-bench.html", title: "Dead test bench", desc: "Virtual ring final and insulation resistance tests, with faults to diagnose." },
         { id: "live-tests", file: "live-tests.html", title: "Live tests", desc: "Earth electrodes, Z<sub>e</sub>, Z<sub>s</sub>, fault current and RCDs." },
-        { id: "live-test-bench", file: "live-test-bench.html", title: "Live test bench", desc: "Virtual Z<sub>e</sub>, fault current, Z<sub>s</sub>, RCD and polarity tests, with mistakes to spot." }
+        { id: "live-test-bench", file: "live-test-bench.html", title: "Live test bench", desc: "Virtual Z<sub>e</sub>, fault current, Z<sub>s</sub>, RCD and polarity tests, with mistakes to spot." },
+        { id: "periodic", file: "periodic-inspection.html", title: "Periodic inspection", desc: "Condition reports: extent, limitations, sampling, inspecting live, and codes." }
       ]
     },
     {
@@ -436,10 +437,12 @@
     "PFC": "prospective fault current",
     "PME": "protective multiple earthing",
     "PNB": "protective neutral bonding",
+    "PPE": "personal protective equipment",
     "PSCC": "prospective short-circuit current",
     "PUWER": "Provision and Use of Work Equipment Regulations 1998",
     "PV": "photovoltaic",
     "PVC": "polyvinyl chloride",
+    "RAMS": "risk assessments and method statements",
     "RCBO": "residual current breaker with overcurrent protection",
     "RCCB": "residual current circuit breaker: an RCD without overcurrent protection",
     "RCD": "residual current device",
@@ -452,7 +455,8 @@
     "TN-C-S": "TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation",
     "TN-S": "TN-S earthing: separate (S) neutral and protective conductors all the way from the transformer",
     "TT": "TT earthing: the installation has its own earth electrode, with no earth from the supply",
-    "UKCA": "UK Conformity Assessed"
+    "UKCA": "UK Conformity Assessed",
+    "USB": "Universal Serial Bus"
   };
   (function () {
     var keys = Object.keys(ACRONYMS).sort(function (a, b) { return b.length - a.length; });

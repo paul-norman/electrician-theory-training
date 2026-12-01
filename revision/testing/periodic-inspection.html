@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Periodic Inspection</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .verdict { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .verdict strong { font-family: var(--font-display); font-size: 1.05rem; }
+  .verdict.c1 { background: var(--bad-bg); } .verdict.c1 strong { color: var(--bad); }
+  .verdict.c2 { background: var(--note-bg); } .verdict.c2 strong { color: var(--note); }
+  .verdict.c3 { background: var(--info-bg); } .verdict.c3 strong { color: var(--info); }
+  .verdict.nc { background: var(--ok-bg); } .verdict.nc strong { color: var(--ok); }
+  select.wide { width: 100%; max-width: 620px; }
+  .codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .code { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--rule); background: var(--surface); }
+  .code .n { font-family: var(--font-mono); font-weight: 600; font-size: 1.2rem; }
+  .verdict.fi { background: var(--surface-2); } .verdict.fi strong { color: var(--fg); }
+  .verdict .item { font-size: 0.9rem; color: var(--muted); }
+  .flow { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+</style>
+</head>
+<body data-lesson="periodic">
+<nav class="topbar" id="topbar"></nav>
+<main class="page">
+  <header class="lesson-head">
+    <h1>Periodic inspection</h1>
+    <p class="lead">An existing installation is already in use. Periodic inspection and testing decides whether it's safe to carry on using it, and reports what was found.</p>
+  </header>
+
+  <aside class="callout takeaway" aria-label="Key takeaways">
+    <h3>Key takeaways</h3>
+    <p>Periodic inspection and testing (GN3 Chapter 3, <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Chapter 65) reports on whether an existing installation is safe for <strong>continued use</strong>, on an <abbr title="Electrical Installation Condition Report">EICR</abbr>. It's live when you arrive, so all four senses count, and inspection matters more than testing. The client decides the <strong>extent</strong> (what's covered) and any <strong>limitations</strong> (such as no power off); you record both, with who agreed them, plus any operational limitations of your own, such as suspected asbestos. Larger installations are <strong>sampled</strong>, and the sample increased if results are poor. For each item, think SAD COWS: safety, age, damage, corrosion, overloading, wear and tear, external influences, suitability. A departure from the current edition isn't automatically a fault: ask whether it's actually unsafe. You report and code what you find, you don't fix it, but a dangerous situation (C1) is reported to the person responsible at once, in writing, and made safe where you reasonably can. Any C1 or C2 makes the report unsatisfactory.</p>
+  </aside>
+
+  <section class="prose">
+    <h2>How it differs from initial verification</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Initial verification</th><th>Periodic inspection and testing</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Installation</strong></td><td>New work, from one socket to a whole building</td><td>Existing, already in use</td></tr>
+          <tr><td><strong>Question</strong></td><td>Is it safe to use for the first time?</td><td>Is it safe for continued use?</td></tr>
+          <tr><td><strong>Document</strong></td><td>A certificate (<abbr title="Electrical Installation Certificate">EIC</abbr> or <abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr>)</td><td>A report (<abbr title="Electrical Installation Condition Report">EICR</abbr>), with schedules of inspections, circuit details and test results</td></tr>
+          <tr><td><strong>State on arrival</strong></td><td>Dead: never switched on</td><td>Live and in use</td></tr>
+          <tr><td><strong>Inspection</strong></td><td>Everything, including cables before they're hidden</td><td>What's agreed and reasonably accessible, often by sampling</td></tr>
+          <tr><td><strong>Testing</strong></td><td>Every applicable test, in order</td><td>The tests needed, chosen with GN3's guidance</td></tr>
+          <tr><td><strong>Required information</strong></td><td>Design details, including circuit lengths</td><td>Previous reports, certificates and drawings, if they exist</td></tr>
+          <tr><td><strong>Defects</strong></td><td>Put right by the installer before certifying</td><td>Recorded and coded; danger made safe, but not repaired as part of the job</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In an exam, picture the circuit as it would be: on a periodic question it's live and in use, which changes many answers.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Why it's done</h2>
+    <p>The purpose (GN3 3.1) is to report, in your engineering judgement, whether the installation is fit for continued use: that people and livestock are protected against shock and burns, property against fire and heat, that nothing is damaged or deteriorated so as to impair safety, and that any defects or departures from <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> that could give rise to danger are found.</p>
+    <p>There's no general law saying it must be done every so many years. The <abbr title="Electricity at Work Regulations 1989">EAWR</abbr> (regulation 4(2)) require systems to be maintained to prevent danger, and periodic inspection is how most people show that. For privately rented homes in England, the Housing Act regulations do require an inspection every 5 years (GN3 1.3.2). Where an installation has continuous maintenance, such as a hospital with its own electricians who certify every job they do, GN3 notes that regular periodic inspection may not be needed.</p>
+    <p>People also ask for one (GN3 3.2) because an insurer, mortgage lender or licensing authority wants it, on a change of occupancy, ownership or use, after a fire or flood, before an addition, or for peace of mind. The client pays for a report and nothing else, so be clear what they'll get.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Before you start: information, extent and limitations</h2>
+    <p><strong>Information</strong> (GN3 3.6). You won't know circuit lengths, and you don't need them, but previous reports, certificates and drawings help enormously: they show what's there, where, and what was sampled last time. The less you know, the longer it takes and the more it costs the client.</p>
+    <p><strong>Extent</strong> is what the report covers, and the client decides it. A school might leave out a block built four years ago whose <abbr title="Electrical Installation Certificate">EIC</abbr> recommends its first inspection after five, or ask only for the floor that flooded. Record it in section D of the report.</p>
+    <p><strong>Agreed limitations</strong> are restrictions the client sets: no circuits switched off, no access to a secure store, nothing done in occupied rooms. Record each one and who agreed it (confirming by email is sensible). You don't invent them. <strong>Operational limitations</strong> are the ones you meet on the day and record yourself, such as a ceiling you suspect contains asbestos, or a room you couldn't get into. Don't use them to dodge work: if there's an asbestos register that says the ceiling is clear, you'd struggle to justify it.</p>
+    <p>The report already states that cables hidden in trunking and conduit, under floors, in roof spaces and in the fabric of the building aren't inspected unless that's specifically agreed. And a "no power off" limitation limits what you can safely do: don't take accessories apart live. A socket whose terminals let go in your hand on a live circuit leaves you with no safe way out, so if you must open things, isolate first or don't open them.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Sampling</h2>
+    <p>Inspecting and testing 100% of a large installation is unrealistic (GN3 3.8), so you sample. Before choosing, think about the installation's age and likely condition, work done since the last inspection, differences between areas (sockets by a warehouse's open loading door versus the dry back corner), how it's used and by whom, the environment (see <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 5, external influences), any ongoing maintenance, the time since the last inspection, the size of the installation, the owner's input, and the quality of the records. Every circuit should still be inspected and tested within the maximum recommended interval.</p>
+    <ol class="flow">
+      <li>Survey the installation and set the sample sizes.</li>
+      <li>If you know what was sampled last time, choose different items, unless something there has changed. If you don't, choose on your own judgement.</li>
+      <li>Inspect and test the samples.</li>
+      <li>Good results: complete the report. Poor or borderline results: <strong>increase the sample</strong> and go again. A fault in one place suggests the same fault elsewhere.</li>
+    </ol>
+    <p>GN3's recommended sample sizes include:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Recommended sample</th></tr></thead>
+        <tbody>
+          <tr><td>Main switchgear, outside</td><td>100%</td></tr>
+          <tr><td>Main switchgear, inside</td><td>Ideally 100%, not less than 20%</td></tr>
+          <tr><td>Final circuit distribution boards</td><td>Ideally 100%, not less than 25%</td></tr>
+          <tr><td>Final circuit accessories</td><td>10% to 100%</td></tr>
+          <tr><td>Earthing and bonding conductors</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A small installation, such as a house with half a dozen circuits, is usually inspected 100%. Two warnings from the notes under GN3's table: don't sample a sample (if you sample 10% of sub-mains, inspect the boards and accessories on <em>those</em> sub-mains, rather than a sample of a sample), and remember that inspecting 10% of final circuits means 90% weren't looked at.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Inspecting</h2>
+    <p>Because the installation is live, you can use all four senses: <strong>sight</strong> (damage, scorching, missing covers), <strong>hearing</strong> (buzzing, arcing), <strong>smell</strong> (overheating, burning) and <strong>touch</strong> (warmth, looseness, a gentle tug on a conductor). On initial verification, with nothing switched on, it's mostly sight and touch. Knowing what a correct installation looks like is what lets you spot what isn't.</p>
+    <p>For each item, GN3 3.8 lists what to consider: its <strong>safety</strong>, <strong>age</strong>, <strong>damage</strong> and deterioration, <strong>corrosion</strong>, <strong>overloading</strong>, <strong>wear</strong> and tear, the <strong>external influences</strong> on it, and its <strong>suitability</strong>. Tutors shorten it to <strong>SAD COWS</strong> (Safety, Age, Damage, Corrosion, Overloading, Wear, Suitability), with external influences folded into suitability.</p>
+    <p>Take things apart only where it's justified (GN3 3.3): lifting floor tiles that would be damaged isn't, but avoiding a loft because it's awkward is hard to justify. The checklist in <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 6 (guidance for the inspector) covers what to look at, such as earthing and bonding conductors, isolators, protective devices, cables, trunking and conduit.</p>
+    <p><strong>Departures aren't automatically faults.</strong> A house wired before domestic lighting circuits needed 30 mA <abbr title="residual current device">RCD</abbr> protection (411.3.4) departs from today's edition, but that alone doesn't make it unsafe. Ask whether it's actually dangerous: if Z<sub>s</sub> shows the circuit still disconnects in time, it has fault protection, and an <abbr title="residual current device">RCD</abbr> would be an improvement rather than a necessity. Landlords don't have to bring installations up to each new edition; they need a satisfactory report.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Testing</h2>
+    <p>There's no specific requirement to test everything on a periodic inspection (GN3 3.3): inspection does most of the work. Where testing means dismantling, weigh the risk of taking things apart and putting them back. GN3 3.10 gives guidance test by test. For example, a ring final's continuity test may not be needed if there are records of a previous test and nothing has changed since. The tests themselves are the same as on new work (see <a href="dead-tests.html">Dead tests</a> and <a href="live-tests.html">Live tests</a>); what changes is deciding which are needed, which is easy once you know what each test is for.</p>
+    <p>Much of the work is live. <abbr title="Electricity at Work Regulations 1989">EAWR</abbr> regulation 14 allows live work only where it's unreasonable for the equipment to be dead, reasonable to work live, and suitable precautions are taken. A Z<sub>s</sub> test meets the first two by its nature (it can't be done dead), so the precautions are GS38 equipment and keeping others away with barriers and signs. An exam answer of "carry out safe isolation" to a question about taking a Z<sub>s</sub> reading is wrong for that reason.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Dangerous situations</h2>
+    <p>You're there to report, not repair. If you replace a broken socket, that's new work needing its own certificate, and time the client didn't ask for. But where you find something immediately dangerous (a C1), act without delay: tell the person responsible straight away, and confirm it in writing (an email with a photo is ideal), recommending the action needed. Make it safe where you reasonably can, such as isolating the one circuit with a smashed socket, with their agreement. Don't cut off a home's whole supply: that takes away heating and lighting, and switching off the main switch doesn't make the supply side safe anyway.</p>
+    <p><strong>A scenario to think about.</strong> It's the Friday before Christmas, freezing, and a landlord needs an urgent report. In the flat, a toddler is running about, and the consumer unit in the low shoe cupboard has no cover: live parts anyone can touch. It's a clear C1, but you can't buy a replacement cover, a home-made one of wood or card would be a fire risk, and isolating the whole flat in December isn't acceptable. It isn't your fault and it isn't yours to fix: tell the tenant and the landlord immediately, put it in writing with a photo, recommend the remedy (a new consumer unit, which would be new work with its own certificate), and record it as C1. Every job is different; what doesn't change is reporting it at once.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Filling in the report</h2>
+    <p>The <abbr title="Electrical Installation Condition Report">EICR</abbr> (GN3 Chapter 5 has a completed example) comes with a <strong>schedule of inspections</strong>, schedules of circuit details and test results, and the observations in <strong>section K</strong>. Amendment 4's form splits section K into one box for C1 and C2 observations and another for C3 and FI.</p>
+    <p>Each line of the schedule of inspections gets one of these:</p>
+    <ul>
+      <li><strong>✓</strong> acceptable</li>
+      <li><strong>C1</strong> or <strong>C2</strong> unacceptable</li>
+      <li><strong>C3</strong> improvement recommended</li>
+      <li><strong>FI</strong> further investigation</li>
+      <li><strong>NV</strong> not verified, such as an item outside the sample</li>
+      <li><strong>LIM</strong> limitation, where an agreed or operational limitation stopped you</li>
+      <li><strong>N/A</strong> not applicable</li>
+    </ul>
+    <p>Its sections follow the installation: 1 intake equipment (visual only), 2 microgenerators and other sources, 3 earthing and bonding, 4 consumer units and distribution boards, 5 final circuits, 6 locations containing a bath or shower, 7 other special locations, 8 prosumer installations (Chapter 82). Each item gives its <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> regulation number in brackets.</p>
+    <p>Every code in section K must be backed by an entry: a fault you <em>saw</em> on the schedule of inspections, a fault you <em>measured</em> on the schedule of test results (or the supply polarity box on the report). Then describe it in section K clearly enough that someone else could find and fix it. Use the right terms, and if you're unsure which schedule item fits, put the code against both: the description is what matters. Inspect against the current edition of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>, whatever edition it was installed to. The original report goes to the client; you keep a copy.</p>
+  </section>
+
+  <section class="prose">
+    <h2><abbr title="Electrical Installation Condition Report">EICR</abbr> codes</h2>
+    <p>Older installations will always have something to report. GN3 Table 3.5 gives the codes. A useful way to tell C1 from C2: C1 is dangerous now; C2 is like driving without a seatbelt, fine until something goes wrong.</p>
+  </section>
+  <div class="codes">
+    <div class="code"><span class="n" style="color:var(--bad)">C1</span><strong>Danger present</strong><span>Risk of injury now. Immediate remedial action: tell the person responsible at once, and make it safe where you can.</span></div>
+    <div class="code"><span class="n" style="color:var(--note)">C2</span><strong>Potentially dangerous</strong><span>Not dangerous this minute, but would become so if a fault or another event happened. Urgent remedial action.</span></div>
+    <div class="code"><span class="n" style="color:var(--info)">C3</span><strong>Improvement recommended</strong><span>Not a source of danger, but improving it would make the installation safer. Often an older installation that met the rules of its day.</span></div>
+    <div class="code"><span class="n">FI</span><strong>Further investigation</strong><span>Something needs investigating without delay, but the inspection couldn't establish what. Rarely needed in a house.</span></div>
+  </div>
+  <section class="prose">
+    <p>The overall result is <strong>unsatisfactory</strong> if there's any C1 or C2. With only C3s, it can be satisfactory. Amendment 4 of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> (2026) changed two things in Chapter 65: an FI code no longer makes the report unsatisfactory on its own, and the inspector must take account of the notes in Appendix 6 and include guidance for the person receiving the report. Photos and thermal images can be attached as evidence.</p>
+    <p>Examples: a missing blank or broken socket with live parts exposed is C1; a circuit with no <abbr title="circuit protective conductor">CPC</abbr> is C2 (it still works, but there's no automatic disconnection if it develops an earth fault); missing labels are C3; a circuit you can't trace is FI, because you can't say how safe it is. A broken conductor found by ring test step 1 is a clearly defined fault, C2, not FI. You report that it's there, not where: fault-finding is for whoever repairs it.</p>
+    <p>Know the difference between a <strong>defect</strong> (damage or something wrong that could give rise to danger) and a <strong>non-compliance</strong> (the rules have moved on since it was installed, such as red and black cables, 6 mm² bonding, or no <abbr title="residual current device">RCD</abbr>). Either can be coded, but a non-compliance often needs no code at all.</p>
+    <p>Electrical Safety First's <strong>Best Practice Guide 4</strong> (a free download) gives typical codes for common findings, and is allowed into the periodic inspection practical. It also busts myths: rewirable fuses are still recognised by <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>, and smoke alarms are only an observation, not part of the electrical report. <abbr title="National Association of Professional Inspectors and Testers">NAPIT</abbr>'s <em>Codebreakers</em> is another useful guide. The coding is still the inspector's judgement, and GN3 itself says little beyond Table 3.5, so study the guides.</p>
+  </section>
+
+  <section class="widget" aria-labelledby="w1">
+    <div class="widget-title">
+      <span class="eyebrow">Try it</span>
+      <h3 id="w1">Code the observation</h3>
+    </div>
+    <label for="obs" class="label" style="font-size:0.85rem;font-weight:600">What you found</label>
+    <select id="obs" class="wide"></select>
+    <div class="verdict" id="obsV" aria-live="polite"><strong></strong><span></span><span class="item"></span></div>
+    <p class="caption">Typical codes, following Electrical Safety First Best Practice Guide 4, with the schedule item where each is recorded. The inspector decides in each case.</p>
+  </section>
+
+  <section class="prose">
+    <h2>How often?</h2>
+    <p>Guidance Note 3 recommends maximum intervals between inspections. They're recommendations, not law (except the rented-home rule). The inspector sets the actual date on the report, depending on the installation's condition and use. Some examples:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Installation</th><th>Recommended maximum interval</th></tr></thead>
+        <tbody>
+          <tr><td>Home (owner-occupied)</td><td>10 years, and on change of occupancy</td></tr>
+          <tr><td>Rented home</td><td>5 years, and on change of occupancy. In England's private rented sector, a 5-yearly inspection is a legal requirement.</td></tr>
+          <tr><td>Commercial premises, such as shops and offices</td><td>5 years</td></tr>
+          <tr><td>Industrial premises</td><td>3 years</td></tr>
+          <tr><td>Swimming pools</td><td>1 year</td></tr>
+          <tr><td>Construction site installations</td><td>3 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="qz">
+    <h2 id="qz" style="margin-bottom: 14px">Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+</main>
+<nav class="pager" id="pager"></nav>
+<script src="../assets/course.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  // [finding, code, why]
+  // [finding, code, why, where it's recorded] (codes follow Best Practice Guide 4; item numbers are the
+  // schedule of inspections items the course tutor gave)
+  var OBS = [
+    ["A blank missing from the consumer unit, so live parts can be reached", "C1", "Danger present: a finger can reach live parts. The enclosure's IP2X protection is lost.", "Schedule of inspections 4.3 (enclosure IP rating)"],
+    ["A broken socket-outlet with live parts you can touch", "C1", "Danger present: someone could touch a live part right now. Make it safe immediately.", "Schedule of inspections 5.18 (accessories)"],
+    ["Damaged insulation leaving a live conductor exposed", "C1", "Danger present: live parts accessible to touch.", "Schedule of inspections 5.3 (insulation of live parts)"],
+    ["Line and neutral reversed at the origin (supply polarity)", "C1", "Danger present: everything 'switched off' is still live. Found by testing, not by looking.", "Supply polarity on the report and the schedule of test results"],
+    ["A circuit with no CPC connected", "C2", "It still works, but there's no automatic disconnection if it develops an earth fault.", "Schedule of inspections 5.8 (CPCs), and the continuity result"],
+    ["No main protective bonding to the incoming gas and water pipes", "C2", "Not dangerous until there's a fault, but then touchable metal could sit at a dangerous voltage.", "Schedule of inspections section 3 (bonding)"],
+    ["Main bonding smaller than 6 mm², or damaged", "C2", "It may not carry fault current safely. (6 mm² where 10 mm² is now required is usually C3.)", "Schedule of inspections 3.6 (size) or 3.7 (thermal damage)"],
+    ["A circuit breaker too big for the cable it protects", "C2", "The cable isn't protected against overload: potentially dangerous.", "Schedule of inspections 5.7 (protective devices)"],
+    ["A ring final with a broken conductor (step 1 open circuit)", "C2", "A clearly defined fault, so not FI. Report it; you don't have to find where it is.", "Schedule of test results (and 5.17 only if you actually saw it)"],
+    ["Another make of breaker forced into a consumer unit, with signs of heat", "C2", "Unverified mixed components with thermal damage, a modified enclosure or poor fit are potentially dangerous.", "Schedule of inspections 4.13 (compatibility of devices)"],
+    ["Meter tails with their sheath stripped back, outside a lockable cupboard", "C2", "Basic insulation only, where ordinary people can reach it.", "Schedule of inspections 1.1 or 1.3 (intake equipment)"],
+    ["Charring around a consumer unit connection", "C2", "Evidence of excessive heat means a potential fire risk.", "Schedule of inspections section 4"],
+    ["Line and neutral reversed at a socket-outlet", "C2", "Incorrect polarity is potentially dangerous: things switched 'off' can stay live.", "Schedule of test results (polarity)"],
+    ["Sockets with no RCD that could supply equipment outdoors", "C2", "Missing additional protection where portable equipment is likely to be used outdoors is potentially dangerous.", "Schedule of inspections section 5"],
+    ["A Type AC RCD where a Type A is now required", "C3", "A non-compliance: DC from modern equipment can stop a Type AC working. Improvement recommended.", "Schedule of inspections 5.7 (protective devices)"],
+    ["A consumer unit with a locked lid, but a blank missing behind it", "C3", "The lock prevents access, so it's improvement recommended rather than C1.", "Schedule of inspections 4.3 (enclosure IP rating)"],
+    ["A plastic consumer unit under a wooden staircase", "C3", "Only coded where it's under a wooden staircase or on the only escape route.", "Schedule of inspections 4.4 (fire rating of enclosure)"],
+    ["A plastic consumer unit in a garage, away from any escape route", "none", "Plastic boards installed before the rule changed aren't coded unless they're under a wooden staircase or on the only escape route.", "Nothing to record"],
+    ["The 'Safety electrical connection, do not remove' label missing at a bonding clamp", "C3", "Labels improve safety but their absence isn't dangerous.", "Schedule of inspections 3.3 (earthing and bonding labels)"],
+    ["A sheathed cable's sheath ending outside a junction box in a loft", "C3", "Out of normal reach in a loft, so C3; somewhere accessible it would be C2.", "Schedule of inspections 5.17 (terminations)"],
+    ["A circuit in the board you can't trace", "FI", "You can't say how safe it is until it's investigated.", "Schedule of inspections section 4 (circuit identification)"],
+    ["Unsheathed flex used for a pendant light", "C3", "Improvement recommended.", "Schedule of inspections section 5"],
+    ["Old red and black cable colours in an otherwise sound installation", "none", "Older colours met the rules when installed. On their own they don't need a code.", "Nothing to record"],
+    ["No supplementary bonding in a bathroom where every circuit has a 30 mA RCD and main bonding is present", "none", "Supplementary bonding can be omitted when those conditions are met, so there's nothing to code.", "Nothing to record"]
+  ];
+  var LABEL = { C1: "C1: danger present", C2: "C2: potentially dangerous", C3: "C3: improvement recommended", FI: "FI: further investigation", none: "No code needed" };
+  var CLS = { C1: "c1", C2: "c2", C3: "c3", FI: "fi", none: "nc" };
+  OBS.forEach(function (o, k) { var e = document.createElement("option"); e.value = k; e.textContent = o[0]; $("obs").appendChild(e); });
+  function obs() {
+    var o = OBS[+$("obs").value], v = $("obsV");
+    v.className = "verdict " + CLS[o[1]];
+    v.querySelector("strong").textContent = LABEL[o[1]];
+    v.querySelector("span").textContent = o[2];
+    v.querySelector(".item").textContent = o[3];
+  }
+  $("obs").addEventListener("change", obs); obs();
+
+  Course.quiz("#quiz", [
+    { q: "What's the main purpose of periodic inspection and testing?",
+      options: ["To report whether an existing installation is safe for continued use", "To certify new work before it's switched on", "To repair any faults found in the installation", "To bring the installation up to the current edition"], answer: 0,
+      why: "It reports on condition (GN3 3.1). Repairs are separate work, and older editions aren't faults in themselves." },
+    { q: "Who decides the extent of a periodic inspection?",
+      options: ["The client, and it's recorded on the report", "The inspector, on the day", "The network operator", "Building control"], answer: 0,
+      why: "The client agrees what's covered and any limitations; the inspector records them, with who agreed." },
+    { q: "Which of these is an operational limitation the inspector records?",
+      options: ["A ceiling suspected of containing asbestos", "The client won't allow any circuits to be switched off", "The client wants only the top floor inspected", "The client asks for no testing in the kitchen"], answer: 0,
+      why: "Operational limitations arise on the day. The others are agreed with the client." },
+    { q: "Sampled results come back poor. What should the inspector do?",
+      options: ["Increase the sample size", "Record a satisfactory result anyway", "Stop the inspection", "Test only the circuits that passed"], answer: 0,
+      why: "Poor or borderline results mean the same faults may be elsewhere, so GN3's flowchart says sample more." },
+    { q: "A 2010 house has no RCD on its lighting circuits, and Z<sub>s</sub> readings are well within limits. What's a sound view?",
+      options: ["It departs from the current edition, but isn't unsafe in itself", "It must be coded C1", "The report must be unsatisfactory", "The lighting circuits must be rewired"], answer: 0,
+      why: "Disconnection is still achieved, so fault protection is there; an RCD would be an improvement." },
+    { q: "What does code C2 mean on an EICR?",
+      options: ["Potentially dangerous: urgent remedial action", "Danger present: immediate remedial action", "Improvement recommended, but not dangerous", "Further investigation required without delay"], answer: 0,
+      why: "C1 danger present, C2 potentially dangerous, C3 improvement recommended, FI further investigation." },
+    { q: "An EICR has three C3 observations and nothing else. What's the overall outcome?",
+      options: ["It can be satisfactory", "It must be unsatisfactory", "It must be marked FI", "It can't be completed"], answer: 0,
+      why: "Only C1 or C2 observations force an unsatisfactory result." },
+    { q: "Under Amendment 4, what changed about FI codes?",
+      options: ["An FI no longer makes the report unsatisfactory on its own", "FI codes can no longer be used in domestic installations", "Every FI must now be upgraded to a C2 straight away", "FI was renamed C4 to match the European codes"], answer: 0,
+      why: "Amendment 4 removed the automatic link between an FI and an unsatisfactory report." },
+    { q: "During periodic inspection you find a fault. What's your job?",
+      options: ["Record and code it in the report", "Find and fix it before finishing", "Ignore it if the client didn't ask", "Issue an EIC for the repair"], answer: 0,
+      why: "Periodic inspection reports on condition. Fault-finding and repairs are separate work (but a C1 must be made safe)." },
+    { q: "What's the recommended maximum interval between inspections for a rented home?",
+      options: ["1 year", "3 years", "5 years", "10 years"], answer: 2,
+      why: "5 years, and on change of occupancy. In England's private rented sector it's a legal requirement." }
+  ]);
+})();
+</script>
+</body>
+</html>

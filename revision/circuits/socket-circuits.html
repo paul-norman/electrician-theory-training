@@ -111,7 +111,7 @@
         <text class="small" x="188" y="186">radial: its own RCBO,</text><text class="small" x="188" y="198">stops at the last socket</text>
       </svg>
     </div>
-    <p class="caption">Each circuit's line and neutral go to its own protective device in the consumer unit (an RCBO here; an MCB with a separate RCD does the same job), and every earth goes to the shared earth bar (E). Each cable is twin and earth: brown line, green-and-yellow <abbr title="circuit protective conductor">CPC</abbr> (bare in the cable, sleeved where it's terminated) and blue neutral.</p>
+    <p class="caption">Each circuit's line and neutral go to its own protective device in the consumer unit (an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> here; an <abbr title="miniature circuit breaker">MCB</abbr> with a separate <abbr title="residual current device">RCD</abbr> does the same job), and every earth goes to the shared earth bar (E). Each cable is twin and earth: brown line, green-and-yellow <abbr title="circuit protective conductor">CPC</abbr> (bare in the cable, sleeved where it's terminated) and blue neutral.</p>
   </figure>
 
   <section class="prose">
@@ -151,6 +151,19 @@
     <select id="sp" class="wide"></select>
     <div class="verdict" id="spV" aria-live="polite"><strong></strong><span></span></div>
     <p class="caption">Based on the standard ring final circuit arrangements in <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 15 and the On-Site Guide.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Adding sockets to a ring</h2>
+    <p>A client wants two more sockets on a wall for a television. Before touching anything, check the installation can take the work (see <a href="../testing/inspection-and-certification.html">Inspection and certification</a>, adding to an existing installation), then <strong>test the ring</strong> you'll be working on: if it's already faulty, you'd be adding to a problem. Two cables at a socket, or two lines in one circuit breaker, don't prove it's a ring; only the end-to-end test does. A useful check is to take the end-to-end readings at a socket and again at the board: they should match.</p>
+    <p>Three sound ways to do it:</p>
+    <ul>
+      <li><strong>Extend the ring</strong> through the new sockets: one leg goes in and on to the next socket, so they become part of the ring. Each of them can then have a spur of its own.</li>
+      <li><strong>A non-fused spur</strong> from one socket on the ring, to one single or double socket.</li>
+      <li><strong>A fused spur</strong>: a spur to a fused connection unit, then on from its load side to as many sockets as needed. A switched <abbr title="fused connection unit">FCU</abbr> also lets the television be isolated.</li>
+    </ul>
+    <p><strong>The trap:</strong> taking one leg of the ring to the new socket and leaving it there splits the ring into two radials on a 32 A device. Every socket still works, so nobody notices, but 2.5 mm² cable is now protected at 32 A as a radial and can be overloaded. Keep the ring intact.</p>
+    <p>Retest afterwards. Sockets on the ring should all read about the same in steps 2 and 3; the spur sockets read a little higher (the further along, the higher), and the highest R<sub>1</sub> + R<sub>2</sub> is the one recorded. The ±0.05 Ω tolerance applies to the ring, not the spurs. Adding to a circuit in a home isn't notifiable unless it's in a special location's zones (see <a href="../regulations/part-p-and-notification.html">Part P and notification</a>), and it gets a minor works certificate.</p>
   </section>
 
   <section class="prose">

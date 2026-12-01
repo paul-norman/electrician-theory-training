@@ -89,6 +89,7 @@
     <h2>Voltage drop</h2>
     <p>Long, thin cables lose voltage along their length, and equipment at the far end gets less than it needs, just as a long hosepipe delivers less pressure than a short one. <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 4 gives a voltage drop for each cable size in <strong>millivolts per amp per metre (mV/A/m)</strong>. It already counts both the line and neutral, so use the cable's route length:</p>
     <p><span class="formula">V<sub>drop</sub> = <span class="frac"><span>mV/A/m × I<sub>b</sub> × L</span><span>1,000</span></span></span></p>
+    <p>Voltage drop can also be checked from a test reading (GN3 2.6.20): the combined resistance of line and neutral, R<sub>1</sub> + R<sub>n</sub>, times the load current, times 1.2 to allow for the conductors at working temperature. For R<sub>1</sub> + R<sub>n</sub> = 0.3 Ω and a 5 kW load (<span class="frac"><span>5,000</span><span>230</span></span> = 21.74 A): 0.3 × 21.74 × 1.2 = 7.83 V, within 11.5 V.</p>
     <p>Use the design current I<sub>b</sub> here, not the device rating. For an installation fed from the public supply, the limits from the origin to the load are <strong>3% for lighting</strong> (6.9 V at 230 V) and <strong>5% for other uses</strong> (11.5 V). If the drop is too high, use a bigger cable or a shorter route. For a final circuit fed from a sub-board, add the sub-main's drop to the final circuit's.</p>
   </section>
 
@@ -151,6 +152,50 @@
     </div>
   </div>
 
+  <section class="callout info">
+    <h3>Two more checks to finish a design</h3>
+    <p>A cable that passes on current and voltage drop still has to pass on <strong>fault protection</strong>: Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub> + R<sub>2</sub>) must be low enough for the device to disconnect in time (see <a href="../earthing/automatic-disconnection.html">Automatic disconnection</a>). And the <abbr title="circuit protective conductor">CPC</abbr> must be big enough to carry the fault current until then without overheating, which <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> checks with the <strong>adiabatic equation</strong>, S = <span class="frac"><span>√(I² × t)</span><span>k</span></span>, in regulation 543.1.3. The live conductors get a similar check, the time they can survive a short circuit (try it in <a href="../regulations/protection-for-safety.html">Part 4: protection for safety</a>). Twin and earth with the standard <abbr title="circuit protective conductor">CPC</abbr> usually passes in ordinary domestic circuits, but it has to be checked.</p>
+  </section>
+
+  <section class="prose">
+    <h2>A complete design, start to finish</h2>
+    <p>A full design carries on past voltage drop to check fault protection: R<sub>1</sub> + R<sub>2</sub>, then Z<sub>s</sub>, then the fault current, then whether the <abbr title="circuit protective conductor">CPC</abbr> can survive it (thermal constraint). Here's one for a 2.5 kW water heater on a <abbr title="TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation">TN-C-S</abbr> supply with Z<sub>e</sub> 0.28 Ω: 20 m of twin and earth in an insulated stud wall (method 102), ambient 35 °C.</p>
+    <ol>
+      <li><strong>Design current</strong>: I<sub>b</sub> = <span class="frac"><span>2,500</span><span>230</span></span> = 10.87 A.</li>
+      <li><strong>Device</strong>: the cable is in a wall, so it needs 30 mA <abbr title="residual current device">RCD</abbr> protection: a 16 A Type B <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>, <abbr title="residual current device">RCD</abbr> type A.</li>
+      <li><strong>Correction</strong>: I<sub>t</sub> ≥ <span class="frac"><span>16</span><span>0.94</span></span> = 17.02 A (C<sub>a</sub> 0.94 for 35 °C).</li>
+      <li><strong>Cable</strong>: 2.5 mm² is rated 21 A for method 102.</li>
+      <li><strong>Voltage drop</strong>: <span class="frac"><span>18 × 10.87 × 20</span><span>1,000</span></span> = 3.91 V, under 11.5 V.</li>
+      <li><strong>R<sub>1</sub> + R<sub>2</sub></strong> = <span class="frac"><span>19.51 × 20 × 1.2</span><span>1,000</span></span> = 0.47 Ω. The 19.51 mΩ/m for 2.5/1.5 mm² is at 20 °C (GN3 Table B1), so it's multiplied by <strong>1.2</strong> (GN3 Table B3, 1.28 for 90 °C cable) to allow for the conductor at its working temperature.</li>
+      <li><strong>Z<sub>s</sub></strong> = Z<sub>e</sub> + (R<sub>1</sub> + R<sub>2</sub>) = 0.28 + 0.47 = 0.75 Ω, under the 2.73 Ω maximum for a B16 in Table 41.3. (At the design stage you compare with the table value; a test result is compared with 80% of it.)</li>
+      <li><strong>Fault current</strong>: I = <span class="frac"><span>230 × 0.95</span><span>0.75</span></span> = 291 A. A B16 needs 5 × 16 = 80 A to trip in 0.1 s, so t = 0.1 s.</li>
+      <li><strong>Thermal constraint</strong>: S = <span class="frac"><span>√(291² × 0.1)</span><span>115</span></span> = 0.8 mm² (k = 115 from Table 54.3), so the 1.5 mm² <abbr title="circuit protective conductor">CPC</abbr> is big enough.</li>
+    </ol>
+    <p>The 0.95 (C<sub>min</sub>, <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Appendix 3) allows for the supply voltage being lower than 230 V, which makes the fault current smaller and the disconnection slower. Its opposite, C<sub>max</sub> = 1.1 (253 V, listed with the symbols in <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Part 2), is rarely needed for these checks. If any step fails, go up a cable size and work through again.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Upgrading a shower: not a straight swap</h2>
+    <p>A client has bought a 9 kW shower to replace a 7 kW one, and the plumber has already fitted it. The existing circuit: 43 m of 6 mm² twin and earth (method 100, in loft insulation), ambient 35 °C, on a 32 A Type B circuit breaker with no <abbr title="residual current device">RCD</abbr>, Z<sub>e</sub> 0.4 Ω. Working both through:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Old: 7 kW</th><th>New: 9 kW</th></tr></thead>
+        <tbody>
+          <tr><td>I<sub>b</sub></td><td class="mono">30.43 A</td><td class="mono">39.13 A</td></tr>
+          <tr><td>Device</td><td>B32</td><td>B40 <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> (a shower in a bathroom zone needs 30 mA <abbr title="residual current device">RCD</abbr> protection)</td></tr>
+          <tr><td>I<sub>t</sub> ≥ <span class="frac"><span>I<sub>n</sub></span><span>0.94</span></span></td><td class="mono">34.0 A</td><td class="mono">42.6 A</td></tr>
+          <tr><td>Cable (method 100)</td><td>6 mm²: 34 A</td><td>10 mm²: 45 A</td></tr>
+          <tr><td>Voltage drop (limit 11.5 V)</td><td class="mono">9.55 V</td><td class="mono">7.40 V</td></tr>
+          <tr><td>R<sub>1</sub> + R<sub>2</sub> (× 1.2)</td><td class="mono">0.54 Ω</td><td class="mono">0.33 Ω</td></tr>
+          <tr><td>Z<sub>s</sub> (limit from Table 41.3)</td><td class="mono">0.94 Ω (1.37 Ω)</td><td class="mono">0.73 Ω (1.09 Ω)</td></tr>
+          <tr><td>Fault current <span class="frac"><span>230 × 0.95</span><span>Z<sub>s</sub></span></span></td><td class="mono">232 A</td><td class="mono">299 A</td></tr>
+          <tr><td>Thermal constraint (t = 0.1 s, k = 115)</td><td>0.64 mm² needed; 2.5 mm² <abbr title="circuit protective conductor">CPC</abbr> fine</td><td>0.82 mm² needed; 4 mm² <abbr title="circuit protective conductor">CPC</abbr> fine</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The new shower needs a new 10 mm² cable and an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>: the old cable can't carry 40 A in that insulation, and the old circuit had no <abbr title="residual current device">RCD</abbr> anyway. Always check what's there before connecting new equipment to an existing circuit. Both fault currents are well over 5 × I<sub>n</sub> (160 A and 200 A), so the breakers trip in the instantaneous part of their curves, which is why t = 0.1 s. Notice that the Z<sub>s</sub> limits come from the same idea: <span class="frac"><span>230 × 0.95</span><span>160</span></span> = 1.36 Ω, Table 41.3's 1.37 Ω for a B32.</p>
+  </section>
+
   <section class="prose">
     <h2>Designing a ring final</h2>
     <p>A ring final (see <a href="../circuits/socket-circuits.html">Socket circuits: rings and radials</a>) follows the same design steps as the circuits above, with three twists:</p>
@@ -175,11 +220,6 @@
     <h3>Ready-made tables</h3>
     <p>For everyday circuits you don't always need to work it all out. The On-Site Guide and the Electrician's Guide to the Building Regulations have tables of standard final circuits: for a given load, device and reference method, they give the cable size and the maximum circuit length. For example, a 7.2 kW shower on a 32 A Type B device can use 6 mm² for methods A, B, C, 100 and 102 up to a set maximum length, or 10 mm² for method 101. They only hold within their assumptions (device type, conditions, no grouping and so on), so if the job doesn't match, do the full calculation.</p>
     <p>In the exams you won't be asked to design a whole circuit, but you will be asked to do single steps: look up a factor, find a rating in a table, or work out a voltage drop. Practise with your own made-up jobs by changing one thing at a time: the load, the length, the temperature, the grouping or the reference method.</p>
-  </section>
-
-  <section class="callout info">
-    <h3>Two more checks to finish a design</h3>
-    <p>A cable that passes on current and voltage drop still has to pass on <strong>fault protection</strong>: Z<sub>s</sub> = Z<sub>e</sub> + (R<sub>1</sub> + R<sub>2</sub>) must be low enough for the device to disconnect in time (see <a href="../earthing/automatic-disconnection.html">Automatic disconnection</a>). And the <abbr title="circuit protective conductor">CPC</abbr> must be big enough to carry the fault current until then without overheating, which <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> checks with the <strong>adiabatic equation</strong>, S = <span class="frac"><span>√(I² × t)</span><span>k</span></span>, in regulation 543.1.3. The live conductors get a similar check, the time they can survive a short circuit (try it in <a href="../regulations/protection-for-safety.html">Part 4: protection for safety</a>). Twin and earth with the standard <abbr title="circuit protective conductor">CPC</abbr> usually passes in ordinary domestic circuits, but it has to be checked.</p>
   </section>
 
   <section aria-labelledby="qz">

@@ -111,6 +111,27 @@
   </section>
 
   <section class="prose">
+    <h2>Same circuit, three earthing systems</h2>
+    <p>Take one circuit, a 16 A Type B circuit breaker with R<sub>1</sub> + R<sub>2</sub> = 1.02 Ω, and put it on each earthing system at its usual maximum Z<sub>e</sub>. The maximum measured Z<sub>s</sub> for a B16 is 2.19 Ω (GN3 Table A6, 80% of the 2.73 Ω table value). The fault current is <span class="frac"><span>U<sub>0</sub> × C<sub>min</sub></span><span>Z<sub>s</sub></span></span>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>System</th><th>Z<sub>e</sub></th><th>Z<sub>s</sub></th><th>Fault current</th><th>Disconnects?</th></tr></thead>
+        <tbody>
+          <tr><td><abbr title="TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation">TN-C-S</abbr> (<abbr title="protective multiple earthing">PME</abbr> or <abbr title="protective neutral bonding">PNB</abbr>)</td><td class="mono">0.35 Ω</td><td class="mono">1.37 Ω</td><td class="mono">160 A</td><td>Yes</td></tr>
+          <tr><td><abbr title="TN-S earthing: separate (S) neutral and protective conductors all the way from the transformer">TN-S</abbr></td><td class="mono">0.8 Ω</td><td class="mono">1.82 Ω</td><td class="mono">120 A</td><td>Yes, with less margin</td></tr>
+          <tr><td><abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr> (electrode 110 Ω)</td><td class="mono">110 Ω</td><td class="mono">111 Ω</td><td class="mono">1.97 A</td><td>No: far too little current</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr> the circuit breaker still protects the cable against overload and short circuit, but it can't clear an earth fault. An <abbr title="residual current device">RCD</abbr> does, because it trips on the imbalance between line and neutral, not on the size of the current. So an <abbr title="residual current device">RCD</abbr> can do three different jobs:</p>
+    <ul>
+      <li><strong>Fault protection</strong>, on <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>: its rating is chosen so R<sub>A</sub> × I<sub>Δn</sub> ≤ 50 V, so it may be 100 mA or more at the origin.</li>
+      <li><strong>Additional protection</strong>: 30 mA or less, for sockets, outdoor equipment, cables in walls and domestic lighting (Appendix 6 item 8.18).</li>
+      <li><strong>Fire protection</strong>: 300 mA or less.</li>
+    </ul>
+  </section>
+
+  <section class="prose">
     <h2>When Z<sub>s</sub> is too high</h2>
     <p>If Z<sub>s</sub> is too high for the device, you have options: a lower rating or a different type of device, a bigger cable (lower R<sub>1</sub> + R<sub>2</sub>), or an <abbr title="residual current device">RCD</abbr>. An <abbr title="residual current device">RCD</abbr> trips on a few milliamps of imbalance, so it can provide the disconnection even when the fault current is small.</p>
     <p>That's exactly the situation on a <strong><abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr></strong> system, where Z<sub>s</sub> includes the earth electrode and the ground, and is often tens or hundreds of ohms. There, the rule is that the electrode resistance R<sub>A</sub> times the <abbr title="residual current device">RCD</abbr>'s rated residual current I<sub>Δn</sub> must not be more than 50 V: R<sub>A</sub> × I<sub>Δn</sub> ≤ 50 V. For a 30 mA <abbr title="residual current device">RCD</abbr> that allows up to about 1,667 Ω, but in practice you'd want far lower, because above about 200 Ω an electrode may not be stable.</p>

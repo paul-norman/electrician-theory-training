@@ -61,7 +61,7 @@
       questions: 35, minutes: 60, book: "IET Guidance Note 3: Inspection & Testing", bank: "BANK_PERIODIC",
       covers: ["The purpose of periodic inspection, and agreeing the extent and limitations", "Sampling and frequency of inspection",
         "Coding observations: C1, C2, C3 and FI", "Completing an Electrical Installation Condition Report", "Testing an existing installation safely"],
-      lessons: [["../testing/inspection-and-certification.html", "Inspection and certification"], ["../testing/live-tests.html", "Live tests"]],
+      lessons: [["../testing/periodic-inspection.html", "Periodic inspection"], ["../testing/inspection-and-certification.html", "Inspection and certification"], ["../testing/live-tests.html", "Live tests"]],
       tips: ["The practical also allows BS 7671, the On-Site Guide and Electrical Safety First's Best Practice Guide 4.",
         "Learners who haven't passed the Level 3 Initial Verification award take an extra exam (QCRB3001) as well.",
         "Under Amendment 4 an FI code alone doesn't make a report unsatisfactory."]
@@ -74,6 +74,7 @@
         "Interpreting results against BS 7671 limits", "Electrical Installation Certificates and their schedules"],
       lessons: [["../testing/inspection-and-certification.html", "Inspection and certification"], ["../testing/dead-tests.html", "Dead tests"], ["../testing/live-tests.html", "Live tests"]],
       tips: ["There's also a practical, where BS 7671 and the On-Site Guide are allowed alongside Guidance Note 3.",
+        "Initial Verification and Periodic Inspection together are EAL's equivalent of City & Guilds 2391: you don't need to take 2391 as well.",
         "Expect calculations: ring final readings, insulation resistance in parallel, Z<sub>s</sub> and fault current.",
         "Check the units in every answer: Ω, MΩ, mA and kA all appear."]
     }
