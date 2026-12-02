@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<title>Parts 6 to 8 and the Appendices</title>
+<title>Part 8 and the Appendices</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/course.css">
 <style>
@@ -23,62 +23,18 @@
   .finder-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 </style>
 </head>
-<body data-lesson="part678">
+<body data-lesson="part8">
 <nav class="topbar" id="topbar"></nav>
 <main class="page">
   <header class="lesson-head">
-    <h1>Parts 6 to 8 and the appendices</h1>
-    <p class="lead">The rest of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>: inspection and testing, the 21 special locations, prosumer installations, and the appendices you'll keep coming back to.</p>
+    <h1>Part 8 and the appendices</h1>
+    <p class="lead">The end of <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>: energy efficiency and prosumer installations in Part 8, the appendices you'll keep coming back to, and how to revise the whole book.</p>
   </header>
 
   <aside class="callout takeaway" aria-label="Key takeaways">
     <h3>Key takeaways</h3>
-    <p><strong>Part 6</strong> is inspection and testing: initial verification of new work (<abbr title="Electrical Installation Certificate">EIC</abbr> or <abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr>) and periodic inspection of existing installations (<abbr title="Electrical Installation Condition Report">EICR</abbr>), inspecting before testing. <strong>Part 7</strong> has 21 special-location sections; a Part 7 number is the section number in front of the general regulation it changes, and when a question names a location, look there first. <strong>Part 8</strong> covers energy efficiency (Chapter 81, new in Amendment 4) and prosumer installations (Chapter 82). The <strong>appendices</strong> are information, not regulations: 1 standards, 2 statutory regulations and supply voltages, 3 time/current curves, 4 cable ratings and correction factors, 5 external influences, 6 model forms and the inspection checklist, 11 warning labels, 13 escape routes, 14 prospective fault current, 15 rings and radials, 16 surge protection. At the back are a table of figures, a table of tables and the index.</p>
+    <p><strong>Part 8</strong> covers energy efficiency (Chapter 81, new in Amendment 4) and prosumer installations (Chapter 82). The <strong>appendices</strong> are information, not regulations: 1 standards, 2 statutory regulations and supply voltages, 3 time/current curves, 4 cable ratings and correction factors, 5 external influences, 6 model forms and the inspection checklist, 11 warning labels, 13 escape routes, 14 prospective fault current, 15 rings and radials, 16 surge protection. At the back are a table of figures, a table of tables and the index.</p>
   </aside>
-
-  <section class="prose">
-    <h2>Part 6: inspection and testing</h2>
-    <p>Every installation must be inspected and tested before it's put into service. There are only two kinds of inspection and testing:</p>
-    <ul>
-      <li><strong>Initial verification</strong>, for new work: an Electrical Installation Certificate (<abbr title="Electrical Installation Certificate">EIC</abbr>) for a new circuit or installation, or a Minor Electrical Installation Works Certificate (<abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr>) for an alteration or addition that doesn't add a circuit.</li>
-      <li><strong>Periodic inspection and testing</strong> of an existing installation, recorded on an Electrical Installation Condition Report (<abbr title="Electrical Installation Condition Report">EICR</abbr>), with codes saying whether it's safe to stay in service.</li>
-    </ul>
-    <p>Inspection always comes first, then the tests in order: continuity, insulation resistance, protection by <abbr title="separated extra-low voltage">SELV</abbr>, <abbr title="protective extra-low voltage">PELV</abbr> or separation, polarity, earth fault loop impedance, prospective fault current, <abbr title="residual current device">RCD</abbr> tests, phase sequence and functional checks. See <a href="../testing/inspection-and-certification.html">Inspection and certification</a>, <a href="../testing/dead-tests.html">Dead tests</a> and <a href="../testing/live-tests.html">Live tests</a>.</p>
-  </section>
-
-  <section class="prose">
-    <h2>Part 7: special installations or locations</h2>
-    <p>Part 7 adds to or changes the general rules where the risk is higher. 701.411.3.3, for example, is the bathroom version of 411.3.3. Amendment 4 has 21 sections. The figures below are the ones that tend to come up; check each in your copy, and highlight them.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Section</th><th>Location</th><th>Worth remembering</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">701</td><td>Bath or shower</td><td>Zones 0, 1 and 2; 30 mA <abbr title="residual current device">RCD</abbr> on every circuit; sockets at least 2.5 m from zone 1. See <a href="bathrooms.html">Bathrooms and special locations</a>.</td></tr>
-          <tr><td class="mono">702</td><td>Swimming pools and other basins</td><td>Zones 0, 1 and 2, and 2.5 m above a diving board. IPX8 in zone 0; IPX4 in zone 1 (IPX5 where jets are used for cleaning); zone 2 IPX2 indoors, IPX4 outdoors. Obstacles, placing out of reach and non-conducting locations aren't allowed. Equipment in zones 0 and 1 is guarded against impact (AG2), with grids removable only with a tool.</td></tr>
-          <tr><td class="mono">703</td><td>Saunas</td><td>Zones round the heater; equipment and cables rated for high temperatures (the tutor quoted 125 °C for equipment and 170 °C for cables).</td></tr>
-          <tr><td class="mono">704</td><td>Construction and demolition sites</td><td>Sockets and hand-held equipment up to 32 A: reduced low voltage (110 V centre-tapped), or <abbr title="automatic disconnection of supply">ADS</abbr> with a 30 mA <abbr title="residual current device">RCD</abbr>, or electrical separation with a transformer winding per item, or <abbr title="separated extra-low voltage">SELV</abbr>/<abbr title="protective extra-low voltage">PELV</abbr>. Don't use a <abbr title="protective multiple earthing">PME</abbr> earth unless all extraneous parts are bonded. Inspected far more often than other installations, typically every 3 months.</td></tr>
-          <tr><td class="mono">705</td><td>Agricultural and horticultural premises</td><td>The farm buildings, not the farmhouse. Supplementary bonding of everything livestock can touch, including a metal grid in the floor; at least IP44; a plan of the installation and concealed cables.</td></tr>
-          <tr><td class="mono">706</td><td>Conducting locations with restricted movement</td><td>Working inside metal tanks, ducts and the like.</td></tr>
-          <tr><td class="mono">708</td><td>Caravan and camping parks</td><td>The park's supplies and pitch points: every socket individually protected by its own 30 mA <abbr title="residual current device">RCD</abbr> that disconnects all live conductors.</td></tr>
-          <tr><td class="mono">709</td><td>Marinas</td><td>Supplies to pleasure craft and houseboats (not houseboats supplied directly from the network).</td></tr>
-          <tr><td class="mono">710</td><td>Medical locations</td><td>Groups 0, 1 and 2 and medical <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr> systems. Amendment 4 prohibits <abbr title="arc fault detection device">AFDDs</abbr> in these groups and medical <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr> circuits.</td></tr>
-          <tr><td class="mono">711</td><td>Exhibitions, shows and stands</td><td>Each cable feeding a stand protected at its source by an <abbr title="residual current device">RCD</abbr> of no more than 300 mA, time-delayed (Type S) so the stand's own <abbr title="residual current device">RCD</abbr> trips first.</td></tr>
-          <tr><td class="mono">712</td><td>Solar <abbr title="photovoltaic">PV</abbr></td><td>The <abbr title="direct current">DC</abbr> side is live in daylight even when the <abbr title="alternating current">AC</abbr> side is switched off. The mains counts as the source and the <abbr title="photovoltaic">PV</abbr> as the load.</td></tr>
-          <tr><td class="mono">714</td><td>Outdoor lighting</td><td>Roads, car parks, gardens, monuments, bus shelters, signs. Not festoon lighting, lights on a building fed from inside it, or traffic signals.</td></tr>
-          <tr><td class="mono">715</td><td>Extra-low voltage lighting</td><td>Up to 50 V <abbr title="alternating current">AC</abbr> or 120 V <abbr title="direct current">DC</abbr>.</td></tr>
-          <tr><td class="mono">716</td><td>Power over Ethernet</td><td>New in Amendment 4: <abbr title="extra-low voltage: not more than 50 V AC or 120 V ripple-free DC">ELV</abbr> power over data cables, with a limit on current per conductor.</td></tr>
-          <tr><td class="mono">717</td><td>Mobile or transportable units</td><td>Vehicles and containers fed by a plug, such as site cabins.</td></tr>
-          <tr><td class="mono">721</td><td>Caravans and motor caravans</td><td>The wiring inside the van: structural metalwork bonded; devices disconnect all live conductors.</td></tr>
-          <tr><td class="mono">722</td><td><abbr title="electric vehicle">EV</abbr> charging</td><td>Each charge point on its own final circuit, with a device that disconnects all live conductors. <abbr title="residual current device">RCD</abbr> at least Type A (never <abbr title="alternating current">AC</abbr>), or Type F or B where the manufacturer says.</td></tr>
-          <tr><td class="mono">729</td><td>Operating and maintenance gangways</td><td>Space round switchgear, for skilled and instructed people.</td></tr>
-          <tr><td class="mono">730</td><td>Shore connections for inland navigation vessels</td><td>Onshore supplies for boats; at least IP44.</td></tr>
-          <tr><td class="mono">740</td><td>Fairgrounds, amusement parks, circuses</td><td>Temporary installations put up and taken down repeatedly.</td></tr>
-          <tr><td class="mono">753</td><td>Heating cables and embedded heating</td><td>Underfloor heating mats and cables, including in bathrooms (with an earthed screen or mesh).</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Two pairs are easy to mix up: <strong>708</strong> is the caravan <em>park</em> and <strong>721</strong> the caravan itself; <strong>702</strong> is swimming pools and <strong>703</strong> saunas.</p>
-  </section>
 
   <section class="prose">
     <h2>Part 8: functional requirements</h2>
@@ -193,21 +149,6 @@
   next();
 
   Course.quiz("#quiz", [
-    { q: "Which section covers the wiring inside a touring caravan?",
-      options: ["Section 708", "Section 721", "Section 717", "Section 740"], answer: 1, fixed: true,
-      why: "721 is the caravan or motor caravan itself; 708 is the caravan park's supplies." },
-    { q: "How must each socket-outlet on a caravan park supply point be protected?",
-      options: ["By its own 30 mA RCD disconnecting all live conductors", "By one 100 mA RCD for the whole park", "By a 300 mA time-delayed RCD per row", "By the caravan's own consumer unit"], answer: 0,
-      why: "Section 708: individually, by a 30 mA RCD that disconnects all live conductors." },
-    { q: "What IP rating does equipment in zone 0 of a swimming pool need?",
-      options: ["IPX4", "IPX5", "IPX7", "IPX8"], answer: 3, fixed: true,
-      why: "IPX8 in zone 0 of a pool (compare IPX7 in zone 0 of a bathroom)." },
-    { q: "A cable feeding an exhibition stand should be protected at its source by:",
-      options: ["A time-delayed RCD of no more than 300 mA", "A 30 mA RCD with no time delay", "A 10 mA RCD at the stand only", "Overcurrent protection alone"], answer: 0,
-      why: "Section 711: no more than 300 mA, Type S (time-delayed) for selectivity with the stand's own RCD." },
-    { q: "Which RCD type must NOT be used for an EV charge point?",
-      options: ["Type AC", "Type A", "Type F", "Type B"], answer: 0,
-      why: "Section 722: at least Type A, or Type F or B where the manufacturer requires. Type AC can be blinded by DC." },
     { q: "Which appendix holds the time/current curves for protective devices?",
       options: ["Appendix 3", "Appendix 4", "Appendix 5", "Appendix 6"], answer: 0, fixed: true,
       why: "Appendix 3. Appendix 4 is cable ratings, 5 external influences, 6 model forms." },
@@ -216,7 +157,13 @@
       why: "Chapter 82: with the grid cut off, the PEI needs its own means of earthing." },
     { q: "Where did energy efficiency move to in Amendment 4?",
       options: ["Chapter 81", "Appendix 17", "Chapter 57", "Section 716"], answer: 0,
-      why: "Appendix 17 was deleted; Chapter 81 now covers energy efficiency." }
+      why: "Appendix 17 was deleted; Chapter 81 now covers energy efficiency." },
+    { q: "Where would you find the current rating of 2.5 mm² twin and earth?",
+      options: ["Appendix 4", "Appendix 3", "Chapter 43", "Appendix 15"], answer: 0,
+      why: "Appendix 4 holds the cable ratings (Table 4D5 for twin and earth) and the correction factors." },
+    { q: "Are the appendices regulations you must comply with?",
+      options: ["No: they're information to help you meet the regulations", "Yes, every appendix is mandatory", "Only Appendix 6", "Only in Part 7 locations"], answer: 0,
+      why: "The appendices are information, such as tables, curves and model forms, that help you meet the regulations in Parts 1 to 8." }
   ]);
 })();
 </script>

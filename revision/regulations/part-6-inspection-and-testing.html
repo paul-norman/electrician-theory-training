@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Part 6: Inspection and Testing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="part6">
+<nav class="topbar" id="topbar"></nav>
+<main class="page">
+  <header class="lesson-head">
+    <h1>Part 6: inspection and testing</h1>
+    <p class="lead">How <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> says new and existing installations are checked and certified. The Testing module covers the tests themselves in depth.</p>
+  </header>
+
+  <aside class="callout takeaway" aria-label="Key takeaways">
+    <h3>Key takeaways</h3>
+    <p>Every installation must be inspected and tested before it's put into service. There are two kinds: <strong>initial verification</strong> of new work (Chapter 64), certified on an <abbr title="Electrical Installation Certificate">EIC</abbr>, or an <abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr> for work that doesn't add a circuit; and <strong>periodic inspection and testing</strong> of an existing installation (Chapter 65), reported on an <abbr title="Electrical Installation Condition Report">EICR</abbr>. Inspection always comes before testing. The model forms are in Appendix 6.</p>
+  </aside>
+
+  <section class="prose">
+    <h2>Two kinds of inspection and testing</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Chapter</th><th>Covers</th><th>Paperwork</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">64</td><td>Initial verification, for new work: inspection (642), then testing (643), then certification</td><td>An Electrical Installation Certificate (<abbr title="Electrical Installation Certificate">EIC</abbr>) for a new circuit or installation, or a Minor Electrical Installation Works Certificate (<abbr title="Minor Electrical Installation Works Certificate">MEIWC</abbr>) for an alteration or addition that doesn't add a circuit</td></tr>
+          <tr><td class="mono">65</td><td>Periodic inspection and testing of an existing installation</td><td>An Electrical Installation Condition Report (<abbr title="Electrical Installation Condition Report">EICR</abbr>), with codes saying whether it's safe to stay in service</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Inspection always comes first, then the tests in order: continuity, insulation resistance, protection by <abbr title="separated extra-low voltage">SELV</abbr>, <abbr title="protective extra-low voltage">PELV</abbr> or separation, polarity, earth fault loop impedance, prospective fault current, <abbr title="residual current device">RCD</abbr> tests, phase sequence and functional checks. The dead tests come before the live ones, so you know the installation is safe to energise.</p>
+    <p>About 4 of the 60 questions in the 18th Edition exam come from Part 6. The inspection and testing qualifications go much deeper, using Guidance Note 3. In this course, see <a href="../testing/inspection-and-certification.html">Inspection and certification</a>, <a href="../testing/dead-tests.html">Dead tests</a> and <a href="../testing/live-tests.html">Live tests</a>.</p>
+  </section>
+
+  <section aria-labelledby="qz">
+    <h2 id="qz" style="margin-bottom: 14px">Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+</main>
+<nav class="pager" id="pager"></nav>
+<script src="../assets/course.js"></script>
+<script>
+(function () {
+  "use strict";
+  Course.quiz("#quiz", [
+    { q: "You add a new circuit for a garden office. Which certificate do you issue?",
+      options: ["An Electrical Installation Certificate", "A Minor Electrical Installation Works Certificate", "An Electrical Installation Condition Report", "No certificate is needed"], answer: 0,
+      why: "A new circuit needs an EIC. An MEIWC is for an alteration or addition that doesn't add a circuit." },
+    { q: "Which document records the periodic inspection of an existing installation?",
+      options: ["EIC", "MEIWC", "EICR", "Building control completion certificate"], answer: 2,
+      why: "An Electrical Installation Condition Report, with codes saying whether it's safe to stay in service." },
+    { q: "On a new installation, what comes first?",
+      options: ["Insulation resistance testing", "Inspection", "Earth fault loop impedance testing", "RCD testing"], answer: 1, fixed: true,
+      why: "Inspection always comes before testing, and the dead tests before the live ones." },
+    { q: "Which test comes first in the sequence?",
+      options: ["Polarity", "Continuity of protective conductors", "Earth fault loop impedance", "Insulation resistance"], answer: 1,
+      why: "Continuity first, then insulation resistance, then polarity, before any live tests." }
+  ]);
+})();
+</script>
+</body>
+</html>

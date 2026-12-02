@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<title>BS 7671 and Its Definitions</title>
+<title>BS 7671 and Part 1</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/course.css">
 <style>
@@ -14,32 +14,25 @@
   .decode .part .l { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .decode .part .d { font-size: 0.9rem; }
   #regIn { font-family: var(--font-mono); font-size: 1.1rem; width: 12ch; }
-  .gloss { display: flex; flex-direction: column; gap: 0; }
-  .gloss dt { font-weight: 600; padding-top: 10px; border-top: 1px solid var(--rule); margin-top: 10px; }
-  .gloss dt:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
-  .gloss dd { margin: 2px 0 0; color: var(--fg); }
-  .gloss dd .site { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-  #gq { font: inherit; font-size: 1rem; width: 100%; max-width: 420px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface-2); color: var(--fg); }
-  .prot rect.pb { fill: var(--surface); stroke: var(--rule); }
 </style>
 </head>
 <body data-lesson="bs7671">
 <nav class="topbar" id="topbar"></nav>
 <main class="page">
   <header class="lesson-head">
-    <h1><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> and its definitions</h1>
-    <p class="lead">The Wiring Regulations: what they are, how they're organised, how to find your way round them, and the precise meanings they give to everyday words.</p>
+    <h1><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> and Part 1</h1>
+    <p class="lead">The Wiring Regulations: what they are, how they're organised, how to find your way round them, and Part 1, which sets out what the book covers and the principles behind everything else.</p>
   </header>
 
   <aside class="callout takeaway" aria-label="Key takeaways">
     <h3>Key takeaways</h3>
-    <p><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> (the <abbr title="Institution of Engineering and Technology">IET</abbr> Wiring Regulations, 18th Edition; current version <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>:2018+A4:2026) is the national standard for electrical installations. It's non-statutory, but meeting it is the normal way to meet the law. It has eight Parts plus appendices, and a regulation number tells you where you are: in 411.3.3, the first digit is the Part, the first two the Chapter, the first three the Section. Part 2 defines its terms precisely, and they often differ from site slang: a "fused spur" is a fused connection unit, the "earth wire" is a circuit protective conductor, and a "light fitting" is a luminaire. <strong>Basic protection</strong> stops shock in normal, fault-free conditions (insulation, enclosures). <strong>Fault protection</strong> stops shock when a single fault occurs (earthing, bonding and automatic disconnection). An <abbr title="residual current device">RCD</abbr> of 30 mA or less adds <strong>additional protection</strong>.</p>
+    <p><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> (the <abbr title="Institution of Engineering and Technology">IET</abbr> Wiring Regulations, 18th Edition; current version <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>:2018+A4:2026) is the national standard for electrical installations. It's non-statutory, but meeting it is the normal way to meet the law. It has eight Parts plus appendices, and a regulation number tells you where you are: in 411.3.3, the first digit is the Part, the first two the Chapter, the first three the Section. "Shall" is a requirement; "should" is a recommendation. <strong>Part 1</strong> covers installations up to 1,000 V <abbr title="alternating current">AC</abbr> or 1,500 V <abbr title="direct current">DC</abbr> (Regulation 110.2 lists what's excluded), and Chapter 13 sets out the fundamental principles every installation must meet. Before any addition or alteration, Regulation 132.16 says you must check the existing equipment can take it, and that the earthing and bonding are adequate.</p>
   </aside>
 
   <section class="prose">
     <h2>What <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> is</h2>
     <p><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>, <em>Requirements for Electrical Installations</em>, is the British Standard for designing, installing, inspecting and testing electrical installations. It's published jointly by the <abbr title="Institution of Engineering and Technology">IET</abbr> and the British Standards Institution, and everyone calls it "the Regs" or the 18th Edition. It's updated by <strong>amendments</strong>; the current version is <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>:2018+A4:2026, which means the 2018 edition with its fourth amendment, from 2026.</p>
-    <p>For the 18th Edition exam, <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> itself is normally the only book you're allowed to take in, so it pays to know your way round it. Learn where things are rather than trying to memorise every value.</p>
+    <p>For the 18th Edition exam, <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> itself is normally the only book you're allowed to take in, so it pays to know your way round it. Learn where things are rather than trying to memorise every value. The lessons that follow take the book a Part at a time, in order.</p>
   </section>
 
   <section class="prose">
@@ -48,14 +41,14 @@
       <table>
         <thead><tr><th>Part</th><th>Title</th><th>In short</th></tr></thead>
         <tbody>
-          <tr><td class="mono">1</td><td>Scope, object and fundamental principles</td><td>What the standard covers, and the basic safety principles behind everything else.</td></tr>
-          <tr><td class="mono">2</td><td>Definitions</td><td>The exact meaning of every term used.</td></tr>
-          <tr><td class="mono">3</td><td>Assessment of general characteristics</td><td>Working out what you're dealing with first: the supply, the earthing system, the loads.</td></tr>
-          <tr><td class="mono">4</td><td>Protection for safety</td><td>Protection against shock, fire, overcurrent and voltage problems.</td></tr>
-          <tr><td class="mono">5</td><td>Selection and erection of equipment</td><td>Choosing and installing cables, devices, earthing and bonding.</td></tr>
-          <tr><td class="mono">6</td><td>Inspection and testing</td><td>Checking an installation and certifying it.</td></tr>
-          <tr><td class="mono">7</td><td>Special installations or locations</td><td>Extra rules for higher-risk places: bathrooms, swimming pools, construction sites, solar panels, car chargers…</td></tr>
-          <tr><td class="mono">8</td><td>Functional requirements</td><td>Installations that also generate or store energy (for example solar panels with batteries).</td></tr>
+          <tr><td class="mono">1</td><td>Scope, object and fundamental principles</td><td>What the standard covers, and the basic safety principles behind everything else. Covered below.</td></tr>
+          <tr><td class="mono">2</td><td><a href="part-2-definitions.html">Definitions</a></td><td>The exact meaning of every term used.</td></tr>
+          <tr><td class="mono">3</td><td><a href="part-3-general-characteristics.html">Assessment of general characteristics</a></td><td>Working out what you're dealing with first: the supply, the earthing system, the loads.</td></tr>
+          <tr><td class="mono">4</td><td><a href="protection-for-safety.html">Protection for safety</a></td><td>Protection against shock, fire, overcurrent and voltage problems.</td></tr>
+          <tr><td class="mono">5</td><td><a href="selection-and-erection.html">Selection and erection of equipment</a></td><td>Choosing and installing cables, devices, earthing and bonding.</td></tr>
+          <tr><td class="mono">6</td><td><a href="part-6-inspection-and-testing.html">Inspection and testing</a></td><td>Checking an installation and certifying it.</td></tr>
+          <tr><td class="mono">7</td><td><a href="part-7-special-locations.html">Special installations or locations</a></td><td>Extra rules for higher-risk places: bathrooms, swimming pools, construction sites, solar panels, car chargers…</td></tr>
+          <tr><td class="mono">8</td><td><a href="part-8-and-appendices.html">Functional requirements</a></td><td>Energy efficiency, and installations that also generate or store energy (for example solar panels with batteries).</td></tr>
         </tbody>
       </table>
     </div>
@@ -76,21 +69,6 @@
     </ul>
     <p>Small words matter in the same way. Regulation 411.3.3 requires a 30 mA <abbr title="residual current device">RCD</abbr> for <em>socket-outlets</em>, while 411.3.4 talks about <em>circuits</em> supplying luminaires in homes. That difference is explained in <a href="../design/design-current.html">Design current and diversity</a>.</p>
     <p><strong>Lines in the margin</strong> mark text that changed in the latest amendment.</p>
-    <p><strong>Part 2 is more than a word list.</strong> As well as the definitions, it has a figure showing every kind of protective conductor (the same one as in the On-Site Guide: <abbr title="circuit protective conductor">CPC</abbr>, main and supplementary bonding, earthing conductor, <abbr title="main earthing terminal">MET</abbr>), two pages of graphical symbols, and a list of abbreviations. If you meet a symbol or abbreviation you don't know, look there first.</p>
-  </section>
-
-  <section class="prose">
-    <h2>Parts 1, 3 and 4 in outline</h2>
-    <p><strong>Part 1: what the book covers.</strong> Homes, commercial, industrial and public buildings, agricultural premises, prefabricated buildings, caravans and caravan parks, marinas, construction sites, medical locations and more, at up to 1,000 V <abbr title="alternating current">AC</abbr> or 1,500 V <abbr title="direct current">DC</abbr>. It doesn't cover, among others, equipment on aircraft or ships, offshore installations, railway traction, the electrical equipment of vehicles (caravans aside), electric fences, lightning protection systems for buildings, aspects of mines covered by their own statutory regulations, radio interference suppression equipment (except where it affects safety), lift installations covered by their own standards, machinery covered by BS EN 60204, the <abbr title="direct current">DC</abbr> side of cathodic protection systems, and the public distribution network. That last one has a twist: a <em>prosumer's</em> installation, one that generates or stores energy as well as using it (solar panels, batteries), is covered, by Chapter 82. Regulation 110.2 has the full list. Excluded doesn't mean you can't work on it: it means a different standard applies, and that standard may ask for its own training.</p>
-    <p><strong>Fundamental principles versus general characteristics.</strong> Chapter 13 lists what <em>every</em> installation must have, whether it's a bedsit or a football stadium: protection against electric shock, thermal effects, overcurrent, fault current and voltage disturbances, plus sound design, selection, erection and verification. Think of it as what makes every installation an installation. Part 3 is about how <em>this</em> installation differs from the next one:</p>
-    <ul>
-      <li><strong>the supply</strong>: <abbr title="alternating current">AC</abbr> or <abbr title="direct current">DC</abbr>, the number of phases and wires (single-phase two-wire, three-phase four-wire and so on), voltage, frequency, Z<sub>e</sub> and prospective fault current</li>
-      <li><strong>the earthing arrangement</strong>: <abbr title="TN-S earthing: separate (S) neutral and protective conductors all the way from the transformer">TN-S</abbr>, <abbr title="TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation">TN-C-S</abbr> (including the <abbr title="protective neutral bonding">PNB</abbr> version), <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr> and <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr> (see <a href="../earthing/earthing-systems.html">Earthing systems</a>)</li>
-      <li><strong>division into circuits</strong> (Regulation 314.1): to avoid danger and keep inconvenience down when there's a fault, to allow safe inspection, testing and maintenance, to allow for the danger if a single circuit such as the lighting fails, to reduce unwanted <abbr title="residual current device">RCD</abbr> tripping from normal protective conductor currents, to reduce electromagnetic interference, and to stop a circuit that's been isolated being fed from another one</li>
-      <li><strong>compatibility</strong>: equipment mustn't upset other equipment or the supply. One example is a <strong>transient overvoltage</strong>, a very short voltage spike from a lightning strike nearby or from switching on the network, such as the operator changing a transformer tap. Protection against it is in Chapter 44.</li>
-      <li><strong>safety services and continuity of service</strong>: fire alarms and emergency lighting that must keep working in a power cut, usually with batteries, and loads such as life-support equipment that mustn't simply trip off</li>
-    </ul>
-    <p><strong>Part 4: protection for safety.</strong> Each chapter protects against one thing: Chapter 41 electric shock, 42 thermal effects (fire and burns), 43 overcurrent, 44 voltage and electromagnetic disturbances, and 46 isolation and switching. There's no Chapter 45: the number is no longer used. Part 4 carries the most exam questions, and most of those come from Chapter 41. <a href="protection-for-safety.html">Part 4: protection for safety</a> goes through it section by section.</p>
   </section>
 
   <section class="widget" aria-labelledby="w1">
@@ -111,164 +89,16 @@
       </div>
     </div>
     <div class="decode" id="decode" aria-live="polite"></div>
-    <p class="caption">Numbers work like an address, getting more specific from left to right. The first digit is the <strong>Part</strong>, the first two digits the <strong>Chapter</strong>, and the first three the <strong>Section</strong>. Numbers after the first dot narrow it down to a regulation group, then an individual regulation. In Part 7, each special location has its own section: 701 is bathrooms, 702 swimming pools, 722 car charging.</p>
+    <p class="caption">Numbers work like an address, getting more specific from left to right. The first digit is the <strong>Part</strong>, the first two digits the <strong>Chapter</strong>, and the first three the <strong>Section</strong>. Numbers after the first dot narrow it down to a regulation group, then an individual regulation. Part 7 works slightly differently: each special location has its own section (701 is bathrooms, 722 car charging), and its regulation numbers borrow the general regulation they change, so 701.411.3.3 is the bathroom version of 411.3.3.</p>
   </section>
 
   <section class="prose">
-    <h2>Special locations in Part 7</h2>
-    <p>Part 7 adds to, or changes, the general rules for places where the risk is higher. A few you'll meet early on:</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Section</th><th>Location</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">701</td><td>Locations containing a bath or shower (see <a href="bathrooms.html">Bathrooms and special locations</a>)</td></tr>
-          <tr><td class="mono">702</td><td>Swimming pools and other basins</td></tr>
-          <tr><td class="mono">703</td><td>Rooms and cabins containing sauna heaters</td></tr>
-          <tr><td class="mono">704</td><td>Construction and demolition sites</td></tr>
-          <tr><td class="mono">705</td><td>Agricultural and horticultural premises</td></tr>
-          <tr><td class="mono">712</td><td>Solar photovoltaic (<abbr title="photovoltaic">PV</abbr>) power supply systems</td></tr>
-          <tr><td class="mono">722</td><td>Electric vehicle charging installations</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Amendment 4 has 21 sections in Part 7, including a new one for power over Ethernet. All 21 are listed in <a href="parts-6-to-8-and-appendices.html">Parts 6 to 8 and the appendices</a>. A Part 7 regulation number is the section number put in front of the general regulation it changes. Regulation 411.3.3 is additional protection by <abbr title="residual current device">RCD</abbr>s in general; regulation <strong>701.411.3.3</strong> is the bathroom version, which extends it to every circuit serving the location or passing through zones 1 and 2. So when you're working in a special location, check Part 7 as well as Parts 4 and 5.</p>
-    <p>Part 2 also defines two <strong>voltage bands</strong> (look under "voltage" in the definitions, not "band"):</p>
-    <ul>
-      <li><strong>Band I</strong>: installations where the voltage is limited, for safety or for how the system works, such as telecoms, signalling, bell, control and alarm circuits. Extra-low voltage (<abbr title="extra-low voltage: not more than 50 V AC or 120 V ripple-free DC">ELV</abbr>, up to 50 V <abbr title="alternating current">AC</abbr>) is normally band I.</li>
-      <li><strong>Band II</strong>: the voltages that supply homes, businesses and industry, above band I up to 1,000 V <abbr title="alternating current">AC</abbr> or 1,500 V <abbr title="direct current">DC</abbr>. Low voltage (230 V and 400 V) is band II.</li>
-    </ul>
-  </section>
-
-  <section class="prose">
-    <h2>Basic, fault and additional protection</h2>
-    <p><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> builds protection against electric shock in layers:</p>
-    <ul>
-      <li><strong>Basic protection</strong> stops you touching live parts in <em>normal, fault-free</em> conditions. Examples: insulation, enclosures, barriers.</li>
-      <li><strong>Fault protection</strong> protects you when a <em>single fault</em> occurs, such as a line conductor touching a metal case. The usual method is earthing and bonding together with a protective device that disconnects the supply quickly, called automatic disconnection of supply. See the <a href="../../earthing/earth-fault-loop.html">earth fault loop explorer</a>.</li>
-      <li><strong>Additional protection</strong> is a backup in case the other two fail, or someone is careless: usually an <abbr title="residual current device">RCD</abbr> that trips at 30 mA or less.</li>
-    </ul>
-    <p>Regulation 410.3.3 says you get basic and fault protection in one of two ways: <strong>a provision for each</strong> (insulation or an enclosure for basic protection, plus something separate for fault protection), or <strong>one enhanced provision</strong> that does both at once, such as reinforced insulation. Chapter 41 then gives four protective measures:</p>
-    <ul>
-      <li><strong>Automatic disconnection of supply</strong> (Section 411): earthing, bonding and a device that switches off fast. Nearly every circuit you'll ever wire relies on this.</li>
-      <li><strong>Double or reinforced insulation</strong> (Section 412): Class II equipment, marked with a square inside a square. A desk fan with a two-core flex is a typical example: two layers of insulation between you and the live parts, so it needs no <abbr title="circuit protective conductor">CPC</abbr>.</li>
-      <li><strong>Electrical separation</strong> (Section 413): the equipment is fed from an isolating transformer, so the output has no connection to earth. A bathroom shaver supply unit works this way, which is why it has no earth pin.</li>
-      <li><strong>Extra-low voltage</strong> by <abbr title="separated extra-low voltage">SELV</abbr> or <abbr title="protective extra-low voltage">PELV</abbr> (Section 414): no more than 50 V <abbr title="alternating current">AC</abbr>.</li>
-    </ul>
-    <p>One circuit can use several at once: a home lighting circuit relies on automatic disconnection, but a Class II fan on it uses double insulation, and an <abbr title="extra-low voltage: not more than 50 V AC or 120 V ripple-free DC">ELV</abbr> transformer on it uses <abbr title="separated extra-low voltage">SELV</abbr>.</p>
-  </section>
-
-  <section class="widget" aria-labelledby="w2">
-    <div class="widget-title">
-      <span class="eyebrow">Diagram</span>
-      <h3 id="w2">Three layers of protection</h3>
-    </div>
-    <div class="stage">
-      <svg class="wide prot only-wide" viewBox="0 0 720 250" role="img" aria-labelledby="w2d">
-        <title id="w2d">Three panels. Basic protection: insulation around a live conductor. Fault protection: a metal case connected by a circuit protective conductor to earth, with a circuit breaker that disconnects the supply. Additional protection: a 30 milliamp RCD.</title>
-        <rect class="pb" x="10" y="10" width="220" height="230" rx="10"/>
-        <rect class="pb" x="250" y="10" width="220" height="230" rx="10"/>
-        <rect class="pb" x="490" y="10" width="220" height="230" rx="10"/>
-        <text x="120" y="36" text-anchor="middle" font-weight="600">Basic protection</text>
-        <text x="360" y="36" text-anchor="middle" font-weight="600">Fault protection</text>
-        <text x="600" y="36" text-anchor="middle" font-weight="600">Additional protection</text>
-        <!-- basic: cable cross-section -->
-        <circle cx="120" cy="120" r="46" fill="var(--line)"/>
-        <circle cx="120" cy="120" r="24" fill="#c8794a" stroke="#8a4d2b"/>
-        <text x="120" y="190" text-anchor="middle" class="small">Insulation keeps the live</text>
-        <text x="120" y="205" text-anchor="middle" class="small">conductor out of reach</text>
-        <text x="120" y="222" text-anchor="middle" class="small">when nothing's wrong</text>
-        <!-- fault: appliance case + cpc + breaker -->
-        <rect x="290" y="62" width="90" height="76" rx="6" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="3"/>
-        <text x="335" y="104" text-anchor="middle" class="small">metal case</text>
-        <path d="M380,120 H420 V160" class="wire w-cpc-g" style="stroke-width:3"/><path d="M380,120 H420 V160" class="wire w-cpc-y" style="stroke-width:3"/>
-        <path d="M408,160 H432 M412,166 H428 M417,172 H423" stroke="var(--cpc-g)" stroke-width="2.5"/>
-        <text x="426" y="114" class="small">CPC</text>
-        <rect x="296" y="150" width="50" height="22" rx="3" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
-        <text x="321" y="166" text-anchor="middle" class="tag" style="font-size:11px">MCB</text>
-        <text x="360" y="198" text-anchor="middle" class="small">If a fault makes the case live,</text>
-        <text x="360" y="213" text-anchor="middle" class="small">earthing lets enough current flow</text>
-        <text x="360" y="228" text-anchor="middle" class="small">to trip the breaker fast</text>
-        <!-- additional: RCD -->
-        <rect x="560" y="70" width="80" height="70" rx="6" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="2"/>
-        <text x="600" y="100" text-anchor="middle" class="tag">RCD</text>
-        <text x="600" y="120" text-anchor="middle" class="tag" fill="var(--flow)">30 mA</text>
-        <text x="600" y="190" text-anchor="middle" class="small">Trips on a small leakage,</text>
-        <text x="600" y="205" text-anchor="middle" class="small">a backup if basic or fault</text>
-        <text x="600" y="220" text-anchor="middle" class="small">protection fails</text>
-      </svg>
-      <svg class="prot only-narrow" viewBox="0 0 360 478" role="img" aria-labelledby="w2n">
-        <title id="w2n">Three panels. Basic protection: insulation around a live conductor. Fault protection: a metal case connected by a circuit protective conductor to earth, with a circuit breaker that disconnects the supply. Additional protection: a 30 milliamp RCD.</title>
-        <rect class="pb" x="6" y="6" width="348" height="150" rx="10"/>
-        <text x="186" y="40" font-weight="600">Basic protection</text>
-        <g transform="translate(-30,-29)"><circle cx="120" cy="120" r="46" fill="var(--line)"/>
-        <circle cx="120" cy="120" r="24" fill="#c8794a" stroke="#8a4d2b"/></g>
-        <text x="186" y="66" class="small">Insulation keeps the</text>
-        <text x="186" y="83" class="small">live conductor out of</text>
-        <text x="186" y="100" class="small">reach when nothing's</text>
-        <text x="186" y="117" class="small">wrong</text>
-        <rect class="pb" x="6" y="164" width="348" height="150" rx="10"/>
-        <text x="186" y="198" font-weight="600">Fault protection</text>
-        <g transform="translate(-272,118)"><rect x="290" y="62" width="90" height="76" rx="6" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="3"/>
-        <text x="335" y="104" text-anchor="middle" class="small">metal case</text>
-        <path d="M380,120 H420 V160" class="wire w-cpc-g" style="stroke-width:3"/><path d="M380,120 H420 V160" class="wire w-cpc-y" style="stroke-width:3"/>
-        <path d="M408,160 H432 M412,166 H428 M417,172 H423" stroke="var(--cpc-g)" stroke-width="2.5"/>
-        <text x="426" y="114" class="small">CPC</text>
-        <rect x="296" y="150" width="50" height="22" rx="3" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
-        <text x="321" y="166" text-anchor="middle" class="tag" style="font-size:11px">MCB</text></g>
-        <text x="186" y="224" class="small">If a fault makes the</text>
-        <text x="186" y="241" class="small">case live, earthing lets</text>
-        <text x="186" y="258" class="small">enough current flow to</text>
-        <text x="186" y="275" class="small">trip the breaker fast</text>
-        <rect class="pb" x="6" y="322" width="348" height="150" rx="10"/>
-        <text x="186" y="356" font-weight="600">Additional protection</text>
-        <g transform="translate(-510,297)"><rect x="560" y="70" width="80" height="70" rx="6" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="2"/>
-        <text x="600" y="100" text-anchor="middle" class="tag">RCD</text>
-        <text x="600" y="120" text-anchor="middle" class="tag" fill="var(--flow)">30 mA</text></g>
-        <text x="186" y="382" class="small">Trips on a small</text>
-        <text x="186" y="399" class="small">leakage: a backup if</text>
-        <text x="186" y="416" class="small">basic or fault</text>
-        <text x="186" y="433" class="small">protection fails</text>
-      </svg>
-    </div>
-  </section>
-
-  <section class="prose">
-    <h2>Two rules behind every job</h2>
-    <p><strong>Additions and alterations (Regulation 132.16).</strong> Before you add to or alter an installation, even with a single circuit, you must check that the existing equipment can take it: the rating and condition of the supplier's equipment, the main fuse, the consumer unit and anything else that will carry the extra load. You must also check that the <strong>earthing and bonding</strong> are adequate. If they aren't, you can't do the work as it stands: either decline, or quote to put it right first. A customer asking for an <abbr title="electric vehicle">EV</abbr> charger in a house with no main bonding needs the bonding fitted too, even if another electrician's cheaper quote missed it. Bonding is like a seat belt: it does nothing most of the time, and you'd never drive without it.</p>
-    <p><strong>Materials to the right standard (Chapter 51).</strong> Every product you install must meet an appropriate British or harmonised standard. Appendix 1 lists them, so you can check that a socket-outlet, for example, is made to BS 1363. Look for the marks: <abbr title="UK Conformity Assessed">UKCA</abbr> for products sold in Great Britain, <abbr title="Conformité Européenne: the European conformity mark">CE</abbr> for the European Union (still widely accepted here), and <abbr title="British Approvals Service for Cables">BASEC</abbr> on cables. Buy from reputable wholesalers. Fake circuit breakers and cable are common online, and you're the one who signs the certificate saying the work meets <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>. If a customer supplies their own materials and you're not happy with them, don't fit them.</p>
-  </section>
-
-  <section class="prose">
-    <h2>Site words and <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> words</h2>
-    <p>Part 2 gives every term a precise meaning, and the exam uses those terms, not the slang you'll hear on site:</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>You'll hear</th><th><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> calls it</th></tr></thead>
-        <tbody>
-          <tr><td>Fused spur, switched fused spur</td><td>Fused connection unit (<abbr title="fused connection unit">FCU</abbr>), switched if it has a switch</td></tr>
-          <tr><td>Earth wire, earth</td><td>Circuit protective conductor (<abbr title="circuit protective conductor">CPC</abbr>)</td></tr>
-          <tr><td>Light fitting</td><td>Luminaire</td></tr>
-          <tr><td>Fuse board, consumer unit</td><td>Consumer unit (a type of distribution board)</td></tr>
-          <tr><td>Main earth bonding, main bonds</td><td>Main protective bonding conductors</td></tr>
-          <tr><td>Live (meaning the brown conductor)</td><td>Line conductor. In <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>, "live" covers line <em>and</em> neutral</td></tr>
-          <tr><td>Socket, plug socket</td><td>Socket-outlet</td></tr>
-          <tr><td>Appliance</td><td>Current-using equipment</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>A ceiling rose is a different thing from a luminaire: it's the accessory a pendant light hangs from. The luminaire is the complete light fitting, including everything that holds and connects the lamp.</p>
-  </section>
-
-  <section class="widget" aria-labelledby="w3">
-    <div class="widget-title">
-      <span class="eyebrow">Look it up</span>
-      <h3 id="w3">Key definitions</h3>
-    </div>
-    <label for="gq" class="label" style="font-size:0.85rem;font-weight:600">Search the definitions</label>
-    <input type="search" id="gq" placeholder="e.g. bonding, overcurrent, luminaire" autocomplete="off">
-    <dl class="gloss" id="gloss"></dl>
-    <p class="caption" id="gCount"></p>
-    <p class="caption">These are plain-English summaries. <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Part 2 has the exact wording, so check it there before an exam.</p>
+    <h2>Part 1: scope, object and fundamental principles</h2>
+    <p><strong>What the book covers (Chapter 11).</strong> Homes, commercial, industrial and public buildings, agricultural premises, prefabricated buildings, caravans and caravan parks, marinas, construction sites, medical locations and more, at up to 1,000 V <abbr title="alternating current">AC</abbr> or 1,500 V <abbr title="direct current">DC</abbr>. It doesn't cover, among others, equipment on aircraft or ships, offshore installations, railway traction, the electrical equipment of vehicles (caravans aside), electric fences, lightning protection systems for buildings, aspects of mines covered by their own statutory regulations, radio interference suppression equipment (except where it affects safety), lift installations covered by their own standards, machinery covered by BS EN 60204, the <abbr title="direct current">DC</abbr> side of cathodic protection systems, and the public distribution network. That last one has a twist: a <em>prosumer's</em> installation, one that generates or stores energy as well as using it (solar panels, batteries), is covered, by Chapter 82. Regulation 110.2 has the full list. Excluded doesn't mean you can't work on it: it means a different standard applies, and that standard may ask for its own training.</p>
+    <p><strong>What it's for (Chapter 12).</strong> The aim is an installation that's safe for people and livestock, protects property, and works properly for what it's meant to do.</p>
+    <p><strong>Fundamental principles (Chapter 13).</strong> Chapter 13 lists what <em>every</em> installation must have, whether it's a bedsit or a football stadium: protection against electric shock, thermal effects, overcurrent, fault current and voltage disturbances, plus sound design, selection, erection and verification. Think of it as what makes every installation an installation. The rest of the book fills in the detail: Part 3 assesses how <em>this</em> installation differs from the next one, Part 4 says what protection is needed, Part 5 how to install it and Part 6 how to check it.</p>
+    <h3>Additions and alterations (Regulation 132.16)</h3>
+    <p>One fundamental principle comes up on almost every job. Before you add to or alter an installation, even with a single circuit, you must check that the existing equipment can take it: the rating and condition of the supplier's equipment, the main fuse, the consumer unit and anything else that will carry the extra load. You must also check that the <strong>earthing and bonding</strong> are adequate. If they aren't, you can't do the work as it stands: either decline, or quote to put it right first. A customer asking for an <abbr title="electric vehicle">EV</abbr> charger in a house with no main bonding needs the bonding fitted too, even if another electrician's cheaper quote missed it. Bonding is like a seat belt: it does nothing most of the time, and you'd never drive without it.</p>
   </section>
 
   <section aria-labelledby="qz">
@@ -286,10 +116,10 @@
   // ---- Regulation number decoder ----
   var PARTS = { 1: "Scope, object and fundamental principles", 2: "Definitions", 3: "Assessment of general characteristics", 4: "Protection for safety", 5: "Selection and erection of equipment", 6: "Inspection and testing", 7: "Special installations or locations", 8: "Functional requirements" };
   var KNOWN = {
-    "13": "Fundamental principles", "70": "Part 7 is organised by section: one section per special location", "41": "Protection against electric shock", "42": "Protection against thermal effects", "43": "Protection against overcurrent", "44": "Protection against voltage and electromagnetic disturbances", "46": "Isolation and switching", "45": "Not used: there's no Chapter 45",
+    "11": "Scope", "12": "Object and effects", "13": "Fundamental principles", "70": "Part 7 is organised by section: one section per special location", "41": "Protection against electric shock", "42": "Protection against thermal effects", "43": "Protection against overcurrent", "44": "Protection against voltage and electromagnetic disturbances", "46": "Isolation and switching", "45": "Not used: there's no Chapter 45",
     "31": "Purposes, supplies and structure", "32": "Classification of external influences", "33": "Compatibility", "34": "Maintainability", "35": "Safety services", "36": "Continuity of service", "314": "Division of installation",
     "51": "Common rules", "52": "Wiring systems", "53": "Protection, isolation, switching, control and monitoring", "54": "Earthing arrangements and protective conductors", "55": "Other equipment",
-    "64": "Initial verification", "65": "Periodic inspection and testing",
+    "64": "Initial verification", "65": "Periodic inspection and testing", "81": "Energy efficiency", "82": "Prosumer's electrical installations",
     "411": "Automatic disconnection of supply", "522": "Selection and erection in relation to external influences", "701": "Locations containing a bath or shower", "702": "Swimming pools and other basins", "703": "Sauna heaters", "704": "Construction and demolition sites", "705": "Agricultural and horticultural premises", "712": "Solar PV systems", "722": "Electric vehicle charging", "132": "Design", "643": "Testing", "642": "Inspection"
   };
   function decode() {
@@ -309,69 +139,25 @@
   $("regEx").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; $("regIn").value = b.textContent; decode(); });
   decode();
 
-  // ---- Glossary (plain-English summaries, not BS 7671's wording) ----
-  var G = [
-    ["Arm's reach", "The zone a person can reach with a hand, without help: 2.5 m upwards from the surface they're standing on, and 1.25 m out to the sides and downwards. Used to judge which parts can be touched at the same time.", ""],
-    ["Additional protection", "Extra protection against shock as a backup in case basic and fault protection fail, or a user is careless. Usually an RCD with a rated residual operating current of 30 mA or less.", ""],
-    ["Automatic disconnection of supply (ADS)", "The main method of fault protection: earthing and bonding, plus a protective device that switches off the supply automatically and quickly when a fault occurs.", ""],
-    ["Basic protection", "Protection against electric shock under fault-free conditions, by stopping contact with live parts. Examples: insulation, barriers, enclosures.", ""],
-    ["Circuit breaker", "A device that can switch on (make), carry and switch off (break) current in normal conditions, and can also carry for a set time and break current in abnormal conditions such as a short circuit.", "Usually means an MCB (miniature circuit breaker) in a consumer unit."],
-    ["Circuit protective conductor (CPC)", "A protective conductor connecting the exposed-conductive-parts of equipment to the main earthing terminal.", "Called \"the earth\" or \"earth wire\" on site."],
-    ["Consumer unit", "A distribution board for a single consumer's installation, usually in a home, containing the main switch and the circuits' protective devices.", "Also called a fuse board."],
-    ["Current-using equipment", "Equipment that turns electrical energy into another form, such as light, heat or movement.", "An appliance or load."],
-    ["Distribution circuit", "A circuit that feeds a distribution board, rather than feeding equipment directly.", "Sometimes called a sub-main."],
-    ["Earthing conductor", "The protective conductor connecting the main earthing terminal to the means of earthing (the supply's earth terminal or an earth electrode).", ""],
-    ["Exposed-conductive-part", "A conductive part of equipment that can be touched, isn't normally live, but could become live if there's a fault.", "For example the metal case of a Class I appliance."],
-    ["Extraneous-conductive-part", "A conductive part that isn't part of the electrical installation but could introduce a potential, usually earth potential.", "For example metal water or gas pipes entering a building."],
-    ["Fault protection", "Protection against electric shock when a single fault occurs. Usually earthing, bonding and automatic disconnection of supply.", ""],
-    ["Final circuit", "A circuit connected directly to current-using equipment, or to socket-outlets or other points for connecting such equipment.", "For example a lighting circuit or a socket circuit."],
-    ["Fused connection unit (FCU)", "An accessory with a fuse, for connecting fixed equipment to a circuit. It may also have a switch.", "Called a fused spur, or switched fused spur."],
-    ["Live part", "A conductor or conductive part intended to be energised in normal use, including the neutral conductor (but not a PEN conductor).", "So \"live\" includes neutral in BS 7671."],
-    ["Luminaire", "A complete light fitting: it distributes, filters or transforms the light from its lamps, and includes the parts that hold, protect and connect them.", "Called a light fitting on site."],
-    ["Main earthing terminal (MET)", "The terminal or bar where the earthing conductor, circuit protective conductors and main protective bonding conductors all connect.", ""],
-    ["Main protective bonding conductor", "A protective conductor connecting extraneous-conductive-parts, such as incoming water and gas pipes, to the main earthing terminal.", "Called main bonding or main bonds."],
-    ["Overcurrent", "Any current greater than the rated value: either an overload or a fault current.", ""],
-    ["Overload current", "An overcurrent in a circuit that's electrically sound, caused by too much load.", "For example too many heaters on one circuit."],
-    ["Residual current device (RCD)", "A device that disconnects the supply when the current flowing out on line and back on neutral differ by more than a set amount.", ""],
-    ["Short-circuit current", "An overcurrent caused by a fault of negligible impedance between live conductors at different potentials.", "For example line touching neutral."],
-    ["Socket-outlet", "A device with contacts for connecting a plug to the fixed wiring.", "Called a socket or plug socket."],
-    ["Special location", "A location with increased risk where Part 7 adds to, or changes, the general requirements.", "For example a room containing a bath or shower."],
-    ["Skilled person (electrically)", "Someone with the education and experience to recognise electrical risks and avoid the dangers.", ""]
-  ];
-  function renderGloss() {
-    var q = $("gq").value.trim().toLowerCase(), n = 0;
-    $("gloss").innerHTML = G.filter(function (g) { return !q || (g[0] + " " + g[1] + " " + g[2]).toLowerCase().indexOf(q) !== -1; })
-      .map(function (g) { n++; return "<dt>" + g[0] + "</dt><dd>" + g[1] + (g[2] ? '<span class="site">' + g[2] + "</span>" : "") + "</dd>"; }).join("");
-    $("gCount").textContent = q ? n + " of " + G.length + " definitions match" : G.length + " definitions";
-  }
-  $("gq").addEventListener("input", renderGloss);
-  renderGloss();
-
   Course.quiz("#quiz", [
     { q: "Which Part of BS 7671 contains the definitions?",
       options: ["Part 1", "Part 2", "Part 4", "Part 7"], answer: 1, fixed: true,
       why: "Part 2 is Definitions. Part 7 is special installations or locations." },
-    { q: "Insulation around a live conductor is an example of:",
-      options: ["Basic protection", "Fault protection", "Additional protection", "Overload protection"], answer: 0,
-      why: "Basic protection stops contact with live parts under fault-free conditions." },
-    { q: "Earthing, bonding and a breaker that trips quickly when a line touches a metal case is:",
-      options: ["Basic protection", "Fault protection", "Additional protection", "Isolation"], answer: 1,
-      why: "Fault protection protects against shock when a single fault occurs. Automatic disconnection of supply is the usual method." },
     { q: "In regulation 701.512.3, what does \"701\" tell you?",
       options: ["It's on page 701 of the book", "Part 7, Section 701: rooms with a bath or shower", "It's the 701st regulation in the book", "The year and number of the latest amendment"], answer: 1,
       why: "First digit = Part, first two = Chapter, first three = Section. Section 701 covers bathrooms and shower rooms." },
-    { q: "What does BS 7671 call a \"fused spur\"?",
-      options: ["A miniature circuit breaker", "A fused connection unit", "A switched socket-outlet", "A fused junction box"], answer: 1,
-      why: "A fused connection unit (FCU), or a switched FCU if it has a switch." },
-    { q: "Which of these is an extraneous-conductive-part?",
-      options: ["The metal case of a washing machine", "A metal water pipe entering the building", "The line conductor", "A plastic light switch"], answer: 1,
-      why: "It isn't part of the electrical installation but can introduce earth potential. The washing machine case is an exposed-conductive-part." },
-    { q: "In BS 7671, does \"live part\" include the neutral?",
-      options: ["Yes", "No", "Only on three-phase", "Only in bathrooms"], answer: 0,
-      why: "A live part is anything intended to be energised in normal use, and that includes the neutral." },
-    { q: "Which rating of RCD gives additional protection?",
-      options: ["300 mA or less", "100 mA or less", "30 mA or less", "Any rating, if it's Type B"], answer: 2, fixed: true,
-      why: "Additional protection needs an RCD with a rated residual operating current of 30 mA or less." }
+    { q: "In BS 7671, what does \"should\" mean?",
+      options: ["A requirement", "A recommendation", "A permission", "A description"], answer: 1,
+      why: "\"Shall\" is a requirement; \"should\" is a recommendation; \"may\" is a permission." },
+    { q: "Which of these is excluded from the scope of BS 7671?",
+      options: ["Railway traction equipment", "A caravan park", "A construction site", "An EV charge point"], answer: 0,
+      why: "Railway traction is excluded (Regulation 110.2). The others are all covered, each with its own Part 7 section." },
+    { q: "Which chapter lists the fundamental principles every installation must meet?",
+      options: ["Chapter 13", "Chapter 31", "Chapter 41", "Chapter 64"], answer: 0, fixed: true,
+      why: "Chapter 13, in Part 1. Chapter 31 is Part 3's assessment of the supply and structure." },
+    { q: "A customer wants an EV charger, but the house has no main bonding. Under Regulation 132.16 you should:",
+      options: ["Fit the charger; bonding is a separate job", "Fit the charger and note it on the certificate", "Put the bonding right first, or decline the job", "Fit a bigger RCD instead"], answer: 2,
+      why: "Before an addition or alteration you must check the earthing and bonding are adequate. If they aren't, the work can't go ahead as it stands." }
   ]);
 })();
 </script>

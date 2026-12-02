@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Part 3: Assessment of General Characteristics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body data-lesson="part3">
+<nav class="topbar" id="topbar"></nav>
+<main class="page">
+  <header class="lesson-head">
+    <h1>Part 3: assessment of general characteristics</h1>
+    <p class="lead">Before you design anything, work out what you're dealing with: the supply, the earthing, the loads, the surroundings, and what has to keep working.</p>
+  </header>
+
+  <aside class="callout takeaway" aria-label="Key takeaways">
+    <h3>Key takeaways</h3>
+    <p>Chapter 13 says what <em>every</em> installation needs; Part 3 is about how <em>this</em> installation differs from the next one. You assess the <strong>supply</strong> (<abbr title="alternating current">AC</abbr> or <abbr title="direct current">DC</abbr>, phases and wires, voltage, frequency, Z<sub>e</sub> and prospective fault current), the <strong>earthing arrangement</strong> (TN-S, TN-C-S, <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>, <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr>), the maximum demand, how to <strong>divide it into circuits</strong> (Regulation 314.1), external influences, compatibility, maintainability, safety services and continuity of service. About 6 of the 60 exam questions come from here.</p>
+  </aside>
+
+  <section class="prose">
+    <h2>Every installation versus this installation</h2>
+    <p>Chapter 13, in Part 1, lists what every installation must have, from a bedsit to a football stadium. Part 3 is the survey you do first, so you know what makes <em>this</em> one different: what the supply gives you, what the building's used for, and what it'll be like to look after. The answers feed straight into the design choices in Parts 4 and 5.</p>
+  </section>
+
+  <section class="prose">
+    <h2>How Part 3 is laid out</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Chapter</th><th>Covers</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">31</td><td>Purposes, supplies and structure: maximum demand and diversity, the supply and its earthing arrangement, and division into circuits</td></tr>
+          <tr><td class="mono">32</td><td>Classification of external influences (the codes are in Appendix 5)</td></tr>
+          <tr><td class="mono">33</td><td>Compatibility</td></tr>
+          <tr><td class="mono">34</td><td>Maintainability</td></tr>
+          <tr><td class="mono">35</td><td>Safety services</td></tr>
+          <tr><td class="mono">36</td><td>Continuity of service</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2>What you assess</h2>
+    <ul>
+      <li><strong>Maximum demand</strong>: how much current the installation will draw, allowing for diversity (not everything is on at once). See <a href="../design/design-current.html">Design current and diversity</a>.</li>
+      <li><strong>The supply</strong>: <abbr title="alternating current">AC</abbr> or <abbr title="direct current">DC</abbr>, the number of phases and wires (single-phase two-wire, three-phase four-wire and so on), voltage, frequency, Z<sub>e</sub> and prospective fault current. See <a href="../supply/your-supply.html">Your supply</a>.</li>
+      <li><strong>The earthing arrangement</strong>: <abbr title="TN-S earthing: separate (S) neutral and protective conductors all the way from the transformer">TN-S</abbr>, <abbr title="TN-C-S earthing: supply neutral and earth combined (C) in the supply cable, separate (S) in the installation">TN-C-S</abbr> (including the <abbr title="protective neutral bonding">PNB</abbr> version), <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr> and <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr>. See <a href="../earthing/earthing-systems.html">Earthing systems</a>.</li>
+      <li><strong>Division into circuits</strong> (Regulation 314.1): to avoid danger and keep inconvenience down when there's a fault, to allow safe inspection, testing and maintenance, to allow for the danger if a single circuit such as the lighting fails, to reduce unwanted <abbr title="residual current device">RCD</abbr> tripping from normal protective conductor currents, to reduce electromagnetic interference, and to stop a circuit that's been isolated being fed from another one.</li>
+      <li><strong>External influences</strong>: water, dust, heat, impact, and the people using the place. Part 5 says what to install for each (see <a href="selection-and-erection.html">Part 5: selection and erection</a>).</li>
+      <li><strong>Compatibility</strong>: equipment mustn't upset other equipment or the supply. One example is a <strong>transient overvoltage</strong>, a very short voltage spike from a lightning strike nearby or from switching on the network, such as the operator changing a transformer tap. Protection against it is in Chapter 44.</li>
+      <li><strong>Maintainability</strong>: how often, and by whom, the installation will be maintained, so the design lets that be done safely.</li>
+      <li><strong>Safety services and continuity of service</strong>: fire alarms and emergency lighting that must keep working in a power cut, usually with batteries, and loads such as life-support equipment that mustn't simply trip off.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="qz">
+    <h2 id="qz" style="margin-bottom: 14px">Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+</main>
+<nav class="pager" id="pager"></nav>
+<script src="../assets/course.js"></script>
+<script>
+(function () {
+  "use strict";
+  Course.quiz("#quiz", [
+    { q: "Which Part of BS 7671 has you assess the supply and the earthing arrangement before you design?",
+      options: ["Part 1", "Part 3", "Part 4", "Part 6"], answer: 1, fixed: true,
+      why: "Part 3, assessment of general characteristics. Chapter 31 covers the supply and its earthing." },
+    { q: "Which regulation gives the reasons for dividing an installation into circuits?",
+      options: ["132.16", "314.1", "411.3.3", "514.12"], answer: 1,
+      why: "Regulation 314.1: avoiding danger and inconvenience, safe maintenance, unwanted RCD tripping, interference and back-feeding." },
+    { q: "Which of these is a reason to divide an installation into circuits?",
+      options: ["To use fewer protective devices", "To reduce unwanted RCD tripping from normal protective conductor currents", "To raise the maximum demand", "To avoid needing a CPC"], answer: 1,
+      why: "Spreading the load over several circuits keeps the normal leakage on each RCD down." },
+    { q: "Emergency lighting that must keep working in a power cut is an example of:",
+      options: ["A safety service", "Continuity of service", "Compatibility", "Maintainability"], answer: 0,
+      why: "Safety services (Chapter 35) such as fire alarms and emergency lighting must keep working when the supply fails." }
+  ]);
+})();
+</script>
+</body>
+</html>

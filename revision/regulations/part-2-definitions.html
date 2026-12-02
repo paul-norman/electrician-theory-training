@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Part 2: Definitions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .gloss { display: flex; flex-direction: column; gap: 0; }
+  .gloss dt { font-weight: 600; padding-top: 10px; border-top: 1px solid var(--rule); margin-top: 10px; }
+  .gloss dt:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .gloss dd { margin: 2px 0 0; color: var(--fg); }
+  .gloss dd .site { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+  #gq { font: inherit; font-size: 1rem; width: 100%; max-width: 420px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface-2); color: var(--fg); }
+</style>
+</head>
+<body data-lesson="part2">
+<nav class="topbar" id="topbar"></nav>
+<main class="page">
+  <header class="lesson-head">
+    <h1>Part 2: definitions</h1>
+    <p class="lead">The precise meanings <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> gives to everyday words, how they differ from site slang, and what else is tucked into Part 2.</p>
+  </header>
+
+  <aside class="callout takeaway" aria-label="Key takeaways">
+    <h3>Key takeaways</h3>
+    <p>Part 2 defines every term precisely, and the exam uses those terms, not site slang: a "fused spur" is a fused connection unit, the "earth wire" is a circuit protective conductor, and a "light fitting" is a luminaire. "Live" includes the neutral. An <strong>exposed-conductive-part</strong> is part of the equipment (a metal case); an <strong>extraneous-conductive-part</strong> isn't part of the installation but can bring in earth potential (a metal water pipe). <strong>Band I</strong> covers limited-voltage circuits such as bells, alarms and telecoms; <strong>band II</strong> is ordinary low voltage, up to 1,000 V <abbr title="alternating current">AC</abbr>. Part 2 also holds the protective conductor figure, the graphical symbols and the list of abbreviations.</p>
+  </aside>
+
+  <section class="prose">
+    <h2>More than a word list</h2>
+    <p>As well as the definitions, Part 2 has a figure showing every kind of protective conductor (the same one as in the On-Site Guide: <abbr title="circuit protective conductor">CPC</abbr>, main and supplementary bonding, earthing conductor, <abbr title="main earthing terminal">MET</abbr>), two pages of graphical symbols, and a list of abbreviations and symbols such as U<sub>0</sub> and I<sub>n</sub>. If you meet a symbol or abbreviation you don't know, look there first.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Site words and <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> words</h2>
+    <p>Part 2 gives every term a precise meaning, and the exam uses those terms, not the slang you'll hear on site:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>You'll hear</th><th><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> calls it</th></tr></thead>
+        <tbody>
+          <tr><td>Fused spur, switched fused spur</td><td>Fused connection unit (<abbr title="fused connection unit">FCU</abbr>), switched if it has a switch</td></tr>
+          <tr><td>Earth wire, earth</td><td>Circuit protective conductor (<abbr title="circuit protective conductor">CPC</abbr>)</td></tr>
+          <tr><td>Light fitting</td><td>Luminaire</td></tr>
+          <tr><td>Fuse board, consumer unit</td><td>Consumer unit (a type of distribution board)</td></tr>
+          <tr><td>Main earth bonding, main bonds</td><td>Main protective bonding conductors</td></tr>
+          <tr><td>Live (meaning the brown conductor)</td><td>Line conductor. In <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>, "live" covers line <em>and</em> neutral</td></tr>
+          <tr><td>Socket, plug socket</td><td>Socket-outlet</td></tr>
+          <tr><td>Appliance</td><td>Current-using equipment</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A ceiling rose is a different thing from a luminaire: it's the accessory a pendant light hangs from. The luminaire is the complete light fitting, including everything that holds and connects the lamp.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Voltage bands</h2>
+    <p>Part 2 also defines two <strong>voltage bands</strong> (look under "voltage" in the definitions, not "band"):</p>
+    <ul>
+      <li><strong>Band I</strong>: installations where the voltage is limited, for safety or for how the system works, such as telecoms, signalling, bell, control and alarm circuits. Extra-low voltage (<abbr title="extra-low voltage: not more than 50 V AC or 120 V ripple-free DC">ELV</abbr>, up to 50 V <abbr title="alternating current">AC</abbr>) is normally band I.</li>
+      <li><strong>Band II</strong>: the voltages that supply homes, businesses and industry, above band I up to 1,000 V <abbr title="alternating current">AC</abbr> or 1,500 V <abbr title="direct current">DC</abbr>. Low voltage (230 V and 400 V) is band II.</li>
+    </ul>
+  </section>
+
+  <section class="widget" aria-labelledby="w1">
+    <div class="widget-title">
+      <span class="eyebrow">Look it up</span>
+      <h3 id="w1">Key definitions</h3>
+    </div>
+    <label for="gq" class="label" style="font-size:0.85rem;font-weight:600">Search the definitions</label>
+    <input type="search" id="gq" placeholder="e.g. bonding, overcurrent, luminaire" autocomplete="off">
+    <dl class="gloss" id="gloss"></dl>
+    <p class="caption" id="gCount"></p>
+    <p class="caption">These are plain-English summaries. <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> Part 2 has the exact wording, so check it there before an exam.</p>
+  </section>
+
+  <section aria-labelledby="qz">
+    <h2 id="qz" style="margin-bottom: 14px">Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+</main>
+<nav class="pager" id="pager"></nav>
+<script src="../assets/course.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- Glossary (plain-English summaries, not BS 7671's wording) ----
+  var G = [
+    ["Arm's reach", "The zone a person can reach with a hand, without help: 2.5 m upwards from the surface they're standing on, and 1.25 m out to the sides and downwards. Used to judge which parts can be touched at the same time.", ""],
+    ["Additional protection", "Extra protection against shock as a backup in case basic and fault protection fail, or a user is careless. Usually an RCD with a rated residual operating current of 30 mA or less.", ""],
+    ["Automatic disconnection of supply (ADS)", "The main method of fault protection: earthing and bonding, plus a protective device that switches off the supply automatically and quickly when a fault occurs.", ""],
+    ["Basic protection", "Protection against electric shock under fault-free conditions, by stopping contact with live parts. Examples: insulation, barriers, enclosures.", ""],
+    ["Circuit breaker", "A device that can switch on (make), carry and switch off (break) current in normal conditions, and can also carry for a set time and break current in abnormal conditions such as a short circuit.", "Usually means an MCB (miniature circuit breaker) in a consumer unit."],
+    ["Circuit protective conductor (CPC)", "A protective conductor connecting the exposed-conductive-parts of equipment to the main earthing terminal.", "Called \"the earth\" or \"earth wire\" on site."],
+    ["Consumer unit", "A distribution board for a single consumer's installation, usually in a home, containing the main switch and the circuits' protective devices.", "Also called a fuse board."],
+    ["Current-using equipment", "Equipment that turns electrical energy into another form, such as light, heat or movement.", "An appliance or load."],
+    ["Distribution circuit", "A circuit that feeds a distribution board, rather than feeding equipment directly.", "Sometimes called a sub-main."],
+    ["Earthing conductor", "The protective conductor connecting the main earthing terminal to the means of earthing (the supply's earth terminal or an earth electrode).", ""],
+    ["Exposed-conductive-part", "A conductive part of equipment that can be touched, isn't normally live, but could become live if there's a fault.", "For example the metal case of a Class I appliance."],
+    ["Extraneous-conductive-part", "A conductive part that isn't part of the electrical installation but could introduce a potential, usually earth potential.", "For example metal water or gas pipes entering a building."],
+    ["Fault protection", "Protection against electric shock when a single fault occurs. Usually earthing, bonding and automatic disconnection of supply.", ""],
+    ["Final circuit", "A circuit connected directly to current-using equipment, or to socket-outlets or other points for connecting such equipment.", "For example a lighting circuit or a socket circuit."],
+    ["Fused connection unit (FCU)", "An accessory with a fuse, for connecting fixed equipment to a circuit. It may also have a switch.", "Called a fused spur, or switched fused spur."],
+    ["Live part", "A conductor or conductive part intended to be energised in normal use, including the neutral conductor (but not a PEN conductor).", "So \"live\" includes neutral in BS 7671."],
+    ["Luminaire", "A complete light fitting: it distributes, filters or transforms the light from its lamps, and includes the parts that hold, protect and connect them.", "Called a light fitting on site."],
+    ["Main earthing terminal (MET)", "The terminal or bar where the earthing conductor, circuit protective conductors and main protective bonding conductors all connect.", ""],
+    ["Main protective bonding conductor", "A protective conductor connecting extraneous-conductive-parts, such as incoming water and gas pipes, to the main earthing terminal.", "Called main bonding or main bonds."],
+    ["Overcurrent", "Any current greater than the rated value: either an overload or a fault current.", ""],
+    ["Overload current", "An overcurrent in a circuit that's electrically sound, caused by too much load.", "For example too many heaters on one circuit."],
+    ["Residual current device (RCD)", "A device that disconnects the supply when the current flowing out on line and back on neutral differ by more than a set amount.", ""],
+    ["Short-circuit current", "An overcurrent caused by a fault of negligible impedance between live conductors at different potentials.", "For example line touching neutral."],
+    ["Socket-outlet", "A device with contacts for connecting a plug to the fixed wiring.", "Called a socket or plug socket."],
+    ["Special location", "A location with increased risk where Part 7 adds to, or changes, the general requirements.", "For example a room containing a bath or shower."],
+    ["Skilled person (electrically)", "Someone with the education and experience to recognise electrical risks and avoid the dangers.", ""]
+  ];
+  function renderGloss() {
+    var q = $("gq").value.trim().toLowerCase(), n = 0;
+    $("gloss").innerHTML = G.filter(function (g) { return !q || (g[0] + " " + g[1] + " " + g[2]).toLowerCase().indexOf(q) !== -1; })
+      .map(function (g) { n++; return "<dt>" + g[0] + "</dt><dd>" + g[1] + (g[2] ? '<span class="site">' + g[2] + "</span>" : "") + "</dd>"; }).join("");
+    $("gCount").textContent = q ? n + " of " + G.length + " definitions match" : G.length + " definitions";
+  }
+  $("gq").addEventListener("input", renderGloss);
+  renderGloss();
+
+  Course.quiz("#quiz", [
+    { q: "What does BS 7671 call a \"fused spur\"?",
+      options: ["A miniature circuit breaker", "A fused connection unit", "A switched socket-outlet", "A fused junction box"], answer: 1,
+      why: "A fused connection unit (FCU), or a switched FCU if it has a switch." },
+    { q: "What does BS 7671 call a \"light fitting\"?",
+      options: ["A lampholder", "A ceiling rose", "A luminaire", "Current-using equipment"], answer: 2,
+      why: "A luminaire is the complete light fitting. A ceiling rose is the accessory a pendant hangs from." },
+    { q: "Which of these is an extraneous-conductive-part?",
+      options: ["The metal case of a washing machine", "A metal water pipe entering the building", "The line conductor", "A plastic light switch"], answer: 1,
+      why: "It isn't part of the electrical installation but can introduce earth potential. The washing machine case is an exposed-conductive-part." },
+    { q: "In BS 7671, does \"live part\" include the neutral?",
+      options: ["Yes", "No", "Only on three-phase", "Only in bathrooms"], answer: 0,
+      why: "A live part is anything intended to be energised in normal use, and that includes the neutral." },
+    { q: "A doorbell circuit running at extra-low voltage falls in which voltage band?",
+      options: ["Band I", "Band II", "Band III", "It isn't in a band"], answer: 0, fixed: true,
+      why: "Band I covers circuits where the voltage is limited, such as bells, alarms and telecoms. Band II is ordinary low voltage." }
+  ]);
+})();
+</script>
+</body>
+</html>

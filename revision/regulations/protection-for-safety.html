@@ -23,6 +23,7 @@
   .finder-opts button .mono { font-weight: 600; margin-right: 6px; }
   .finder-opts button.right { border-color: var(--ok); background: var(--ok-bg); }
   .finder-opts button.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .prot rect.pb { fill: var(--surface); stroke: var(--rule); }
   .finder-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 </style>
 </head>
@@ -36,7 +37,7 @@
 
   <aside class="callout takeaway" aria-label="Key takeaways">
     <h3>Key takeaways</h3>
-    <p>Part 4 has a chapter per danger: <strong>41</strong> electric shock, <strong>42</strong> thermal effects (fire and burns), <strong>43</strong> overcurrent, <strong>44</strong> voltage and electromagnetic disturbances, <strong>46</strong> isolation and switching (there's no 45). Chapter 41's sections are the protective measures: 411 automatic disconnection (with TN, <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>, <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr>, <abbr title="functional extra-low voltage">FELV</abbr> and <abbr title="reduced low voltage">RLV</abbr> inside it), 412 double or reinforced insulation, 413 electrical separation, 414 <abbr title="separated extra-low voltage">SELV</abbr> and <abbr title="protective extra-low voltage">PELV</abbr>, 415 additional protection (30 mA <abbr title="residual current device">RCDs</abbr> and supplementary bonding), 416 basic protection, 417 obstacles and placing out of reach, 418 measures for skilled supervision only, 419 when automatic disconnection isn't feasible. Chapter 43 holds I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> and I<sub>2</sub> ≤ 1.45 × I<sub>z</sub>, and the equation for how long a cable survives a fault: t = <span class="frac"><span>k<sup>2</sup> S<sup>2</sup></span><span>I<sup>2</sup></span></span>. The maximum <abbr title="residual current device">RCD</abbr> rating for fire protection is 300 mA.</p>
+    <p>Protection against shock comes in layers. <strong>Basic protection</strong> stops shock in normal, fault-free conditions (insulation, enclosures). <strong>Fault protection</strong> stops shock when a single fault occurs (earthing, bonding and automatic disconnection). An <abbr title="residual current device">RCD</abbr> of 30 mA or less adds <strong>additional protection</strong>. Part 4 has a chapter per danger: <strong>41</strong> electric shock, <strong>42</strong> thermal effects (fire and burns), <strong>43</strong> overcurrent, <strong>44</strong> voltage and electromagnetic disturbances, <strong>46</strong> isolation and switching (there's no 45). Chapter 41's sections are the protective measures: 411 automatic disconnection (with TN, <abbr title="TT earthing: the installation has its own earth electrode, with no earth from the supply">TT</abbr>, <abbr title="IT earthing: the supply is isolated from earth (I) or earthed through a high impedance; the installation has its own earth electrode (T)">IT</abbr>, <abbr title="functional extra-low voltage">FELV</abbr> and <abbr title="reduced low voltage">RLV</abbr> inside it), 412 double or reinforced insulation, 413 electrical separation, 414 <abbr title="separated extra-low voltage">SELV</abbr> and <abbr title="protective extra-low voltage">PELV</abbr>, 415 additional protection (30 mA <abbr title="residual current device">RCDs</abbr> and supplementary bonding), 416 basic protection, 417 obstacles and placing out of reach, 418 measures for skilled supervision only, 419 when automatic disconnection isn't feasible. Chapter 43 holds I<sub>b</sub> ≤ I<sub>n</sub> ≤ I<sub>z</sub> and I<sub>2</sub> ≤ 1.45 × I<sub>z</sub>, and the equation for how long a cable survives a fault: t = <span class="frac"><span>k<sup>2</sup> S<sup>2</sup></span><span>I<sup>2</sup></span></span>. The maximum <abbr title="residual current device">RCD</abbr> rating for fire protection is 300 mA.</p>
   </aside>
 
   <section class="prose">
@@ -57,14 +58,100 @@
   </section>
 
   <section class="prose">
+    <h2>Basic, fault and additional protection</h2>
+    <p><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> builds protection against electric shock in layers:</p>
+    <ul>
+      <li><strong>Basic protection</strong> stops you touching live parts in <em>normal, fault-free</em> conditions. Examples: insulation, enclosures, barriers.</li>
+      <li><strong>Fault protection</strong> protects you when a <em>single fault</em> occurs, such as a line conductor touching a metal case. The usual method is earthing and bonding together with a protective device that disconnects the supply quickly, called automatic disconnection of supply. See the <a href="../earthing/earth-fault-loop.html">earth fault loop explorer</a>.</li>
+      <li><strong>Additional protection</strong> is a backup in case the other two fail, or someone is careless: usually an <abbr title="residual current device">RCD</abbr> that trips at 30 mA or less.</li>
+    </ul>
+    <p>Regulation 410.3.3 says you get basic and fault protection in one of two ways: <strong>a provision for each</strong> (insulation or an enclosure for basic protection, plus something separate for fault protection), or <strong>one enhanced provision</strong> that does both at once, such as reinforced insulation. The sections of Chapter 41, below, are the protective measures that do this.</p>
+  </section>
+
+  <section class="widget" aria-labelledby="w0">
+    <div class="widget-title">
+      <span class="eyebrow">Diagram</span>
+      <h3 id="w0">Three layers of protection</h3>
+    </div>
+    <div class="stage">
+      <svg class="wide prot only-wide" viewBox="0 0 720 250" role="img" aria-labelledby="w0d">
+        <title id="w0d">Three panels. Basic protection: insulation around a live conductor. Fault protection: a metal case connected by a circuit protective conductor to earth, with a circuit breaker that disconnects the supply. Additional protection: a 30 milliamp RCD.</title>
+        <rect class="pb" x="10" y="10" width="220" height="230" rx="10"/>
+        <rect class="pb" x="250" y="10" width="220" height="230" rx="10"/>
+        <rect class="pb" x="490" y="10" width="220" height="230" rx="10"/>
+        <text x="120" y="36" text-anchor="middle" font-weight="600">Basic protection</text>
+        <text x="360" y="36" text-anchor="middle" font-weight="600">Fault protection</text>
+        <text x="600" y="36" text-anchor="middle" font-weight="600">Additional protection</text>
+        <!-- basic: cable cross-section -->
+        <circle cx="120" cy="120" r="46" fill="var(--line)"/>
+        <circle cx="120" cy="120" r="24" fill="#c8794a" stroke="#8a4d2b"/>
+        <text x="120" y="190" text-anchor="middle" class="small">Insulation keeps the live</text>
+        <text x="120" y="205" text-anchor="middle" class="small">conductor out of reach</text>
+        <text x="120" y="222" text-anchor="middle" class="small">when nothing's wrong</text>
+        <!-- fault: appliance case + cpc + breaker -->
+        <rect x="290" y="62" width="90" height="76" rx="6" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="3"/>
+        <text x="335" y="104" text-anchor="middle" class="small">metal case</text>
+        <path d="M380,120 H420 V160" class="wire w-cpc-g" style="stroke-width:3"/><path d="M380,120 H420 V160" class="wire w-cpc-y" style="stroke-width:3"/>
+        <path d="M408,160 H432 M412,166 H428 M417,172 H423" stroke="var(--cpc-g)" stroke-width="2.5"/>
+        <text x="426" y="114" class="small">CPC</text>
+        <rect x="296" y="150" width="50" height="22" rx="3" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
+        <text x="321" y="166" text-anchor="middle" class="tag" style="font-size:11px">MCB</text>
+        <text x="360" y="198" text-anchor="middle" class="small">If a fault makes the case live,</text>
+        <text x="360" y="213" text-anchor="middle" class="small">earthing lets enough current flow</text>
+        <text x="360" y="228" text-anchor="middle" class="small">to trip the breaker fast</text>
+        <!-- additional: RCD -->
+        <rect x="560" y="70" width="80" height="70" rx="6" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="2"/>
+        <text x="600" y="100" text-anchor="middle" class="tag">RCD</text>
+        <text x="600" y="120" text-anchor="middle" class="tag" fill="var(--flow)">30 mA</text>
+        <text x="600" y="190" text-anchor="middle" class="small">Trips on a small leakage,</text>
+        <text x="600" y="205" text-anchor="middle" class="small">a backup if basic or fault</text>
+        <text x="600" y="220" text-anchor="middle" class="small">protection fails</text>
+      </svg>
+      <svg class="prot only-narrow" viewBox="0 0 360 478" role="img" aria-labelledby="w0n">
+        <title id="w0n">Three panels. Basic protection: insulation around a live conductor. Fault protection: a metal case connected by a circuit protective conductor to earth, with a circuit breaker that disconnects the supply. Additional protection: a 30 milliamp RCD.</title>
+        <rect class="pb" x="6" y="6" width="348" height="150" rx="10"/>
+        <text x="186" y="40" font-weight="600">Basic protection</text>
+        <g transform="translate(-30,-29)"><circle cx="120" cy="120" r="46" fill="var(--line)"/>
+        <circle cx="120" cy="120" r="24" fill="#c8794a" stroke="#8a4d2b"/></g>
+        <text x="186" y="66" class="small">Insulation keeps the</text>
+        <text x="186" y="83" class="small">live conductor out of</text>
+        <text x="186" y="100" class="small">reach when nothing's</text>
+        <text x="186" y="117" class="small">wrong</text>
+        <rect class="pb" x="6" y="164" width="348" height="150" rx="10"/>
+        <text x="186" y="198" font-weight="600">Fault protection</text>
+        <g transform="translate(-272,118)"><rect x="290" y="62" width="90" height="76" rx="6" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="3"/>
+        <text x="335" y="104" text-anchor="middle" class="small">metal case</text>
+        <path d="M380,120 H420 V160" class="wire w-cpc-g" style="stroke-width:3"/><path d="M380,120 H420 V160" class="wire w-cpc-y" style="stroke-width:3"/>
+        <path d="M408,160 H432 M412,166 H428 M417,172 H423" stroke="var(--cpc-g)" stroke-width="2.5"/>
+        <text x="426" y="114" class="small">CPC</text>
+        <rect x="296" y="150" width="50" height="22" rx="3" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
+        <text x="321" y="166" text-anchor="middle" class="tag" style="font-size:11px">MCB</text></g>
+        <text x="186" y="224" class="small">If a fault makes the</text>
+        <text x="186" y="241" class="small">case live, earthing lets</text>
+        <text x="186" y="258" class="small">enough current flow to</text>
+        <text x="186" y="275" class="small">trip the breaker fast</text>
+        <rect class="pb" x="6" y="322" width="348" height="150" rx="10"/>
+        <text x="186" y="356" font-weight="600">Additional protection</text>
+        <g transform="translate(-510,297)"><rect x="560" y="70" width="80" height="70" rx="6" fill="var(--surface-2)" stroke="var(--fg)" stroke-width="2"/>
+        <text x="600" y="100" text-anchor="middle" class="tag">RCD</text>
+        <text x="600" y="120" text-anchor="middle" class="tag" fill="var(--flow)">30 mA</text></g>
+        <text x="186" y="382" class="small">Trips on a small</text>
+        <text x="186" y="399" class="small">leakage: a backup if</text>
+        <text x="186" y="416" class="small">basic or fault</text>
+        <text x="186" y="433" class="small">protection fails</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="prose">
     <h2>Chapter 41: electric shock</h2>
-    <p>The sections of Chapter 41 are the protective measures you can choose from. Most circuits use only 411, but the rest exist for particular situations (see <a href="bs-7671.html"><abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr> and its definitions</a> for basic, fault and additional protection).</p>
+    <p>The sections of Chapter 41 are the protective measures you can choose from. Most circuits use only 411, but the rest exist for particular situations.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Section</th><th>Measure</th><th>In short</th></tr></thead>
         <tbody>
           <tr><td class="mono">411</td><td>Automatic disconnection of supply</td><td>Earthing, bonding and a device that switches off in time. Used for nearly everything. See <a href="../earthing/automatic-disconnection.html">Automatic disconnection</a>.</td></tr>
-          <tr><td class="mono">412</td><td>Double or reinforced insulation</td><td>Class II equipment, marked with a square inside a square. Two layers of insulation, or one reinforced layer, between you and live parts.</td></tr>
+          <tr><td class="mono">412</td><td>Double or reinforced insulation</td><td>Class II equipment, marked with a square inside a square. Two layers of insulation, or one reinforced layer, between you and live parts, so it needs no <abbr title="circuit protective conductor">CPC</abbr>. A desk fan with a two-core flex is a typical example.</td></tr>
           <tr><td class="mono">413</td><td>Electrical separation</td><td>One item fed from an isolating transformer, with no connection to earth. The bathroom shaver supply unit.</td></tr>
           <tr><td class="mono">414</td><td><abbr title="separated extra-low voltage">SELV</abbr> and <abbr title="protective extra-low voltage">PELV</abbr></td><td>Extra-low voltage from a safety source. <abbr title="separated extra-low voltage">SELV</abbr> has no connection to earth on its output; <abbr title="protective extra-low voltage">PELV</abbr> is earthed.</td></tr>
           <tr><td class="mono">415</td><td>Additional protection</td><td>On top of the other measures: 30 mA <abbr title="residual current device">RCDs</abbr> and supplementary bonding.</td></tr>
@@ -75,6 +162,7 @@
         </tbody>
       </table>
     </div>
+    <p>One circuit can use several measures at once: a home lighting circuit relies on automatic disconnection, but a Class II fan on it uses double insulation, and an <abbr title="extra-low voltage: not more than 50 V AC or 120 V ripple-free DC">ELV</abbr> transformer on it uses <abbr title="separated extra-low voltage">SELV</abbr>.</p>
 
     <h3>Inside Section 411</h3>
     <p>Section 411 is twelve pages long because it covers automatic disconnection on every kind of system. Learn the order and you can find anything in it:</p>
@@ -93,7 +181,7 @@
       <li><strong>Barriers and enclosures</strong> must be at least <strong>IP2X or IPXXB</strong>: a finger (12.5 mm) can't get in. The exception is where a larger opening is unavoidable, either while a part is being replaced (some lampholders and fuse carriers) or because the equipment needs it to work properly under its own standard. The <strong>top</strong> of an enclosure that's easy to reach must be at least <strong>IP4X or IPXXD</strong>: nothing over 1 mm gets in. Things dropped on top, and dust, are the worry.</li>
       <li>You must only be able to open an enclosure or remove a barrier with a key or tool, or after the supply has been disconnected, or if an inner barrier of at least IPXXB, itself needing a tool to remove, stays in place.</li>
     </ul>
-    <p>See the <a href="bathrooms.html"><abbr title="ingress protection">IP</abbr> code decoder</a> for what the digits mean.</p>
+    <p>See the <a href="part-7-special-locations.html#ip"><abbr title="ingress protection">IP</abbr> code decoder</a> for what the digits mean.</p>
 
     <h3>Obstacles and placing out of reach (Section 417)</h3>
     <p>Bare live parts are allowed if an obstacle stops you touching them by accident, or they're beyond arm's reach (2.5 m up). Think of crane rails, the live ceiling grid of fairground dodgems, or a conductor rail feeding a robot along a factory line. Power lines and the Underground's live rail work the same way, though they're outside <abbr title="British Standard 7671: the IET Wiring Regulations">BS 7671</abbr>. These measures are only for areas controlled or supervised by skilled or instructed people, never a home.</p>
@@ -273,6 +361,15 @@
   next();
 
   Course.quiz("#quiz", [
+    { q: "Insulation around a live conductor is an example of:",
+      options: ["Basic protection", "Fault protection", "Additional protection", "Overload protection"], answer: 0,
+      why: "Basic protection stops contact with live parts under fault-free conditions." },
+    { q: "Earthing, bonding and a breaker that trips quickly when a line touches a metal case is:",
+      options: ["Basic protection", "Fault protection", "Additional protection", "Isolation"], answer: 1,
+      why: "Fault protection protects against shock when a single fault occurs. Automatic disconnection of supply is the usual method." },
+    { q: "Which rating of RCD gives additional protection?",
+      options: ["300 mA or less", "100 mA or less", "30 mA or less", "Any rating, if it's Type B"], answer: 2, fixed: true,
+      why: "Additional protection needs an RCD with a rated residual operating current of 30 mA or less." },
     { q: "Which chapter of BS 7671 covers protection against thermal effects?",
       options: ["Chapter 41", "Chapter 42", "Chapter 43", "Chapter 44"], answer: 1, fixed: true,
       why: "41 shock, 42 thermal effects, 43 overcurrent, 44 voltage disturbances, 46 isolation and switching." },

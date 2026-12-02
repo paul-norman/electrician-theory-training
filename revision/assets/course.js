@@ -48,15 +48,18 @@
     },
     {
       id: "regulations", dir: "regulations", title: "Regulations and compliance",
-      desc: "The laws and standards behind the work, what must be notified, and the rules for bathrooms.",
+      desc: "The laws behind the work, what must be notified, and BS 7671 a Part at a time.",
       lessons: [
         { id: "laws", file: "laws-and-guidance.html", title: "Laws and guidance", desc: "Statutory and non-statutory, and the Building Regulations." },
-        { id: "bs7671", file: "bs-7671.html", title: "BS 7671 and its definitions", desc: "How the Wiring Regulations are organised, and what their terms mean." },
-        { id: "part4", file: "protection-for-safety.html", title: "Part 4: protection for safety", desc: "Chapters 41 to 46: where to find shock, fire, overcurrent and switching rules." },
-        { id: "part5", file: "selection-and-erection.html", title: "Part 5: selection and erection", desc: "Chapters 51 to 57: identification, wiring, devices, earthing, other equipment." },
-        { id: "part678", file: "parts-6-to-8-and-appendices.html", title: "Parts 6 to 8 and the appendices", desc: "Testing, the 21 special locations, prosumer installations, and what each appendix holds." },
         { id: "part-p", file: "part-p-and-notification.html", title: "Part P and notification", desc: "Where Part P applies, notifiable work, and certificates." },
-        { id: "bathrooms", file: "bathrooms.html", title: "Bathrooms and special locations", desc: "Zones, IP ratings and socket distances." }
+        { id: "bs7671", file: "bs-7671.html", title: "BS 7671 and Part 1", desc: "How the Wiring Regulations are organised, how to read them, and what they cover." },
+        { id: "part2", file: "part-2-definitions.html", title: "Part 2: definitions", desc: "Site words and BS 7671 words, voltage bands, and the key definitions." },
+        { id: "part3", file: "part-3-general-characteristics.html", title: "Part 3: assessment of general characteristics", desc: "The supply, earthing, division into circuits and the rest you assess first." },
+        { id: "part4", file: "protection-for-safety.html", title: "Part 4: protection for safety", desc: "Basic, fault and additional protection, and Chapters 41 to 46." },
+        { id: "part5", file: "selection-and-erection.html", title: "Part 5: selection and erection", desc: "Chapters 51 to 57: standards, identification, wiring, devices, earthing, other equipment." },
+        { id: "part6", file: "part-6-inspection-and-testing.html", title: "Part 6: inspection and testing", desc: "Initial verification, periodic inspection, and the certificates." },
+        { id: "part7", file: "part-7-special-locations.html", title: "Part 7: special locations", desc: "The 21 special locations, and bathroom zones, IP ratings and socket distances." },
+        { id: "part8", file: "part-8-and-appendices.html", title: "Part 8 and the appendices", desc: "Energy efficiency, prosumer installations, and what each appendix holds." }
       ]
     },
     {
@@ -107,7 +110,7 @@
   function sset(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   function score(id) { var s = sget("rev:quiz:" + id); return s ? JSON.parse(s) : null; }
   // One-off: carry quiz scores over from the old video-based lesson ids.
-  [["v01-1", "atoms"], ["v01-2", "vir"], ["v01-3", "ohms-law"], ["v01-4", "power"], ["v01-5", "grid"], ["v01-6", "your-supply"], ["ac", "three-phase"]].forEach(function (p) {
+  [["v01-1", "atoms"], ["v01-2", "vir"], ["v01-3", "ohms-law"], ["v01-4", "power"], ["v01-5", "grid"], ["v01-6", "your-supply"], ["ac", "three-phase"], ["bathrooms", "part7"], ["part678", "part8"]].forEach(function (p) {
     var old = sget("rev:quiz:" + p[0]);
     if (old && !sget("rev:quiz:" + p[1])) sset("rev:quiz:" + p[1], old);
   });
