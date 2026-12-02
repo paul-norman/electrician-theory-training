@@ -50,6 +50,7 @@
   .p3 { background: var(--info-bg); color: var(--info); }
   .p4, .p5 { background: var(--surface-2); color: var(--muted); }
   td.pick { background: var(--surface-2); }
+  tr.item.linked td.tool { box-shadow: inset 4px 0 0 var(--flow); }
   td.pick + td.pick { border-left: 1px solid var(--rule); }
   /* The hidden detail rows come last in the table, so the last visible tool row would otherwise keep its
      bottom border and double up with the table's own border. */
@@ -86,6 +87,8 @@
     table.tools thead { display: none; }
     table.tools tr.item { padding: 16px var(--gutter-r) 10px var(--gutter-l); border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
     table.tools tbody tr.item:first-child { border-top: 0; }
+    table.tools tr.item.linked { box-shadow: inset 4px 0 0 var(--flow); }
+    table.tools tr.item.linked td.tool { box-shadow: none; }
     table.tools tr.item td { border: 0; padding: 0; }
     table.tools tr.item td.tool { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     table.tools td.pri { grid-column: 1 / -1; order: 2; }
@@ -169,7 +172,11 @@
     fTags.appendChild(l);
   });
 
+  // Each tool row has a stable id from its name (#tool-multifunction-tester), so lessons can link to it.
+  var slug = function (n) { return "tool-" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+  var target = function () { return decodeURIComponent(location.hash.slice(1)); };
   var shown = function (t) {
+    if (slug(t.name) === target()) return true; // a linked tool shows whatever the filters say
     if (t.pri > state.maxPri) return false;
     if (!t.tags.length) return true;
     return t.tags.some(function (k) { return state.tags[k]; });
@@ -222,7 +229,7 @@
         if (b != null) best += b; if (a != null) budget += a;
         if (b == null && a == null) unpriced++;
         var id = "t" + (uid++);
-        html += '<tr class="item"><td class="tool"><span class="tool-main"><span class="tname">' + esc(t.name) + "</span>" + (t.sug ? '<span class="sug">Suggested</span>' : "") + (t.hint ? '<span class="hint">' + esc(t.hint) + "</span>" : "") + "</span>" +
+        html += '<tr class="item" id="' + slug(t.name) + '"><td class="tool"><span class="tool-main"><span class="tname">' + esc(t.name) + "</span>" + (t.sug ? '<span class="sug">Suggested</span>' : "") + (t.hint ? '<span class="hint">' + esc(t.hint) + "</span>" : "") + "</span>" +
           '<span class="tbtns">' + (t.look ? '<button type="button" class="ibtn why" aria-expanded="false" aria-controls="' + id + 'w" aria-label="Advice: ' + esc(t.name) + '">Advice</button>' : "") +
           '<button type="button" class="ibtn" aria-expanded="false" aria-controls="' + id + 'd" aria-label="What is it for: ' + esc(t.name) + '">i</button></span></td>' +
           '<td class="pri"><span class="prow p' + t.pri + '">' + t.pri + " · " + esc(TOOL_PRIORITIES[t.pri]) + "</span></td>" +
@@ -251,7 +258,18 @@
     b.setAttribute("aria-expanded", String(open));
     row.toggleAttribute("hidden", !open);
   });
+  // Arriving from a link to one tool: show it, open its description and scroll to it.
+  function goTo() {
+    var row = target() && document.getElementById(target());
+    if (!row || !row.classList.contains("item")) return;
+    row.classList.add("linked");
+    var b = row.querySelector('.ibtn:not(.why)');
+    if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+    row.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", function () { render(); goTo(); });
   render();
+  goTo();
 })();
 </script>
 </body>
