@@ -58,37 +58,36 @@
       <svg class="board" viewBox="0 0 520 380" role="img" aria-label="Board layout. Supply on the left: flex into Henley blocks, tails to the isolator, then to the consumer unit in the middle. Three lamps along the top fed from the consumer unit, a switch drop to a column of two two-way switches with an intermediate between them on the right, and the ring to two double sockets below the consumer unit.">
         <rect class="box" x="4" y="4" width="512" height="372" rx="8"/>
         <!-- Cables first, each running a little way into its box, so the boxes sit on top of them -->
-        <!-- flex in -->
         <!-- flex: the sheath stops, and its three cores fan out to the blocks -->
-        <path class="wire w-neutral" d="M14,197 H24 V162 H50"/>
-        <path class="wire w-line" d="M14,197 H50"/>
-        <path class="wire w-cpc-g" d="M14,197 H24 V232 H50"/><path class="wire w-cpc-y" d="M14,197 H24 V232 H50"/>
-        <line class="flex" x1="4" y1="197" x2="18" y2="197"/>
-        <!-- tails to isolator: N outside L, no crossing -->
-        <path class="wire w-neutral" d="M74,162 H100 V128 H180 V172"/>
-        <path class="wire w-line" d="M74,197 H115 V145 H148 V172"/>
+        <path class="wire w-line" d="M14,215 H24 V190 H50"/>
+        <path class="wire w-neutral" d="M14,215 H50"/>
+        <path class="wire w-cpc-g" d="M14,215 H24 V240 H50"/><path class="wire w-cpc-y" d="M14,215 H24 V240 H50"/>
+        <line class="flex" x1="4" y1="215" x2="18" y2="215"/>
+        <!-- tails into the side of the isolator, level with the blocks -->
+        <path class="wire w-line" d="M74,190 H146"/>
+        <path class="wire w-neutral" d="M74,215 H146"/>
         <!-- tails isolator to CU -->
         <path class="wire w-line" d="M182,190 H232"/>
         <path class="wire w-neutral" d="M182,215 H232"/>
         <!-- earthing conductors from the earth block -->
-        <path class="wire w-cpc-g" d="M74,232 H95 V275 H232"/><path class="wire w-cpc-y" d="M74,232 H95 V275 H232"/>
+        <path class="wire w-cpc-g" d="M74,240 H95 V275 H232"/><path class="wire w-cpc-y" d="M74,240 H95 V275 H232"/>
         <path class="wire w-cpc-g" d="M164,275 V238"/><path class="wire w-cpc-y" d="M164,275 V238"/>
         <!-- lighting: CU to lamp 1, lamp 1 to 2 to 3, switch drop from lamp 1 -->
         <path class="cab" d="M250,152 V62"/>
         <path class="cab" d="M260,62 H430"/>
-        <path class="cab" d="M270,62 V108 H465 V134"/>
-        <!-- 3C&amp;E down the column of switches -->
-        <path class="cab cab3" d="M465,160 V194"/>
-        <path class="cab cab3" d="M465,220 V254"/>
+        <path class="cab" d="M270,62 V108 H465 V130"/>
+        <!-- 3C&amp;E down the column of switches: drawn only in the gaps, 4 + 3 × 7 long, so the dashes start and end on a box -->
+        <path class="cab cab3" d="M465,162 V187"/>
+        <path class="cab cab3" d="M465,231 V256"/>
         <!-- ring -->
-        <path class="cab" d="M245,278 V330"/>
+        <path class="cab" d="M260,278 V330"/>
         <path class="cab" d="M296,343 H330"/>
-        <path class="cab" d="M385,330 V278"/>
+        <path class="cab" d="M360,330 V278"/>
         <!-- Boxes and labels on top -->
         <text class="small" x="12" y="322" style="text-anchor:start">flex from 13 A plug</text>
-        <rect class="acc" x="40" y="150" width="44" height="24" rx="3"/><text class="tag" x="62" y="167">N</text>
-        <rect class="acc" x="40" y="185" width="44" height="24" rx="3"/><text class="tag" x="62" y="202">L</text>
-        <rect class="acc" x="40" y="220" width="44" height="24" rx="3"/><text class="tag" x="62" y="237">E</text>
+        <rect class="acc" x="40" y="180" width="44" height="20" rx="3"/><text class="tag" x="62" y="195">L</text>
+        <rect class="acc" x="40" y="205" width="44" height="20" rx="3"/><text class="tag" x="62" y="220">N</text>
+        <rect class="acc" x="40" y="230" width="44" height="20" rx="3"/><text class="tag" x="62" y="245">E</text>
         <text class="small" x="12" y="302" style="text-anchor:start">Henley blocks ("meter")</text>
         <rect class="acc" x="134" y="160" width="60" height="90" rx="4"/>
         <text x="164" y="200">Isolator</text><text class="small" x="164" y="217">100 A DP</text>
@@ -103,10 +102,10 @@
           <circle class="lamp" cx="430" cy="62" r="22"/><path d="M414,46 L446,78 M446,46 L414,78" stroke="var(--fg)" stroke-width="1.5"/>
           <text class="small" x="260" y="26">lamp 1 (loop-in)</text><text class="small" x="345" y="26">lamp 2</text><text class="small" x="430" y="26">lamp 3</text>
         </g>
-        <rect class="acc" x="438" y="122" width="54" height="44" rx="4"/><text class="small" x="465" y="148">2-way</text>
-        <rect class="acc" x="438" y="182" width="54" height="44" rx="4"/><text class="small" x="465" y="208">int.</text>
-        <rect class="acc" x="438" y="242" width="54" height="44" rx="4"/><text class="small" x="465" y="268">2-way</text>
-        <text class="small" x="465" y="304">switches</text>
+        <rect class="acc" x="438" y="118" width="54" height="44" rx="4"/><text class="small" x="465" y="144">2-way</text>
+        <rect class="acc" x="438" y="187" width="54" height="44" rx="4"/><text class="small" x="465" y="213">int.</text>
+        <rect class="acc" x="438" y="256" width="54" height="44" rx="4"/><text class="small" x="465" y="282">2-way</text>
+        <text class="small" x="465" y="316">switches</text>
         <rect class="acc" x="218" y="318" width="90" height="50" rx="4"/><text class="small" x="263" y="347">double socket</text>
         <rect class="acc" x="318" y="318" width="90" height="50" rx="4"/><text class="small" x="363" y="347">double socket</text>
         <text class="small" x="416" y="347" style="text-anchor:start">ring final</text>
