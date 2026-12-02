@@ -94,6 +94,13 @@
       ]
     },
     {
+      id: "practical", dir: "practical", title: "Practical skills",
+      desc: "Building and testing real circuits, away from site.",
+      lessons: [
+        { id: "practice-board", file: "practice-board.html", title: "Build a practice board", desc: "A consumer unit, ring and three-way lighting on a board: parts, build, tests and faults to find." }
+      ]
+    },
+    {
       id: "pat", dir: "pat", title: "In-service inspection and testing",
       desc: "Checking electrical equipment in use (PAT), to the IET Code of Practice.",
       lessons: [

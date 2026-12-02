@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>Build a Practice Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
+  .board .lamp { fill: var(--surface); stroke: var(--fg); stroke-width: 2; }
+  .board .acc { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+  .board .cab { fill: none; stroke: var(--muted); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .board .cab3 { stroke-dasharray: 10 6; }
+  .board .flex { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: round; }
+  .board text { text-anchor: middle; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
+  .key span::before { content: ""; display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--sw, var(--muted)); vertical-align: middle; margin-right: 6px; }
+  .key .k3::before { border-top-style: dashed; }
+  .key .kl { --sw: var(--line); } .key .kn { --sw: var(--neutral); } .key .ke { --sw: var(--cpc-g); }
+</style>
+</head>
+<body data-lesson="practice-board">
+<nav class="topbar" id="topbar"></nav>
+<main class="page">
+  <header class="lesson-head">
+    <h1>Build a practice board</h1>
+    <p class="lead">A small installation on a sheet of plywood: a supply you can't switch off, a main isolator, a consumer unit, a ring final and a lighting circuit with three-way switching. Building it practises terminations and cable work, and testing it turns the testing lessons into something you've done with your own hands.</p>
+  </header>
+
+  <aside class="callout takeaway" aria-label="Key takeaways">
+    <h3>Key takeaways</h3>
+    <p>The board is powered through a <strong>13 A plug on a flex</strong> wired permanently into the "meter" terminals, never through a socket on the board, because that needs a lead with a plug on each end and the spare plug's pins would be live. Plug it into an RCD-protected socket. <strong>Do the inspection and every dead test before it's plugged in for the first time</strong>, in the same order as on a real job: continuity of protective conductors, ring final continuity, insulation resistance (with the <abbr title="surge protective device">SPD</abbr> and lamps out), then polarity. Live tests follow. Because the supply comes from a socket, what reads as Z<sub>e</sub> at the board is really the Z<sub>s</sub> of that socket plus the flex, and an <abbr title="residual current device">RCD</abbr> test on the board may trip the house <abbr title="residual current device">RCD</abbr> as well. Once it passes, get someone to put faults in for you to find, as in the AM2.</p>
+  </aside>
+
+  <section class="prose">
+    <h2>What you're building</h2>
+    <p>Everything fits on one 1220 × 606 mm sheet of 18 mm plywood:</p>
+    <ul>
+      <li><strong>Supply.</strong> A flex from a 13 A plug feeds a set of Henley blocks (line, neutral and earth). They stand in for the meter: on this board, as in a real house, you can't switch them off.</li>
+      <li><strong>Main isolator and tails.</strong> 25 mm² meter tails run from the Henley blocks to a 100 A double-pole meter isolator, then on to the consumer unit's main switch. The earth block acts as the main earthing terminal (<abbr title="main earthing terminal">MET</abbr>), with 16 mm² earthing conductors to the consumer unit and to the metal isolator.</li>
+      <li><strong>Consumer unit.</strong> A small <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> board with a surge protective device (<abbr title="surge protective device">SPD</abbr>): a 32 A Type B <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> for the ring and a 6 A one for the lights.</li>
+      <li><strong>Ring final.</strong> 2.5 mm² twin and earth to two double sockets and back.</li>
+      <li><strong>Lighting.</strong> 1.5 mm² twin and earth to three batten lampholders, all switched from three places: two two-way switches with an intermediate between them, joined in 1.5 mm² three-core and earth.</li>
+    </ul>
+  </section>
+
+  <figure class="widget" aria-labelledby="wl">
+    <div class="widget-title">
+      <span class="eyebrow">Layout</span>
+      <h3 id="wl">One way to lay out the board</h3>
+    </div>
+    <div class="stage">
+      <svg class="board wide" viewBox="0 0 760 380" role="img" aria-label="Board layout. Supply on the left: flex into Henley blocks, tails to the isolator, then to the consumer unit in the middle. Three lamps along the top fed from the consumer unit, a switch drop to two two-way switches and an intermediate on the right, and the ring to two double sockets along the bottom.">
+        <rect class="box" x="4" y="4" width="752" height="372" rx="8"/>
+        <!-- flex in -->
+        <line class="flex" x1="4" y1="202" x2="30" y2="202"/>
+        <text class="small" x="12" y="322" style="text-anchor:start">flex from 13 A plug</text>
+        <!-- Henley blocks: N, L, E -->
+        <rect class="acc" x="30" y="180" width="26" height="44" rx="3"/><text class="tag" x="43" y="207">N</text>
+        <rect class="acc" x="62" y="180" width="26" height="44" rx="3"/><text class="tag" x="75" y="207">L</text>
+        <rect class="acc" x="94" y="180" width="26" height="44" rx="3"/><text class="tag" x="107" y="207">E</text>
+        <text class="small" x="12" y="302" style="text-anchor:start">Henley blocks ("meter")</text>
+        <!-- tails to isolator: N outside L, no crossing -->
+        <path class="wire w-neutral" d="M43,180 V128 H195 V160"/>
+        <path class="wire w-line" d="M75,180 V145 H165 V160"/>
+        <rect class="acc" x="150" y="160" width="60" height="90" rx="4"/>
+        <text x="180" y="200">Isolator</text><text class="small" x="180" y="216">100 A DP</text>
+        <!-- tails isolator to CU -->
+        <path class="wire w-line" d="M210,190 H250"/>
+        <path class="wire w-neutral" d="M210,215 H250"/>
+        <!-- earthing conductors from the earth block -->
+        <path class="wire w-cpc-g" d="M107,224 V275 H250"/><path class="wire w-cpc-y" d="M107,224 V275 H250"/>
+        <path class="wire w-cpc-g" d="M180,275 V250"/><path class="wire w-cpc-y" d="M180,275 V250"/>
+        <!-- consumer unit -->
+        <rect class="acc" x="250" y="140" width="200" height="150" rx="6"/>
+        <text x="350" y="185">Consumer unit</text>
+        <text class="small" x="350" y="206">main switch · SPD</text>
+        <text class="small" x="350" y="224">6 A RCBO: lights</text>
+        <text class="small" x="350" y="242">32 A RCBO: ring</text>
+        <!-- lighting: CU to B1, B1 to B2 to B3, switch drop from B1 -->
+        <path class="cab" d="M290,140 V86"/>
+        <path class="cab" d="M324,62 H396"/>
+        <path class="cab" d="M444,62 H516"/>
+        <path class="cab" d="M310,86 V110 H535 V150"/>
+        <g>
+          <circle class="lamp" cx="300" cy="62" r="24"/><path d="M283,45 L317,79 M317,45 L283,79" stroke="var(--fg)" stroke-width="1.5"/>
+          <circle class="lamp" cx="420" cy="62" r="24"/><path d="M403,45 L437,79 M437,45 L403,79" stroke="var(--fg)" stroke-width="1.5"/>
+          <circle class="lamp" cx="540" cy="62" r="24"/><path d="M523,45 L557,79 M557,45 L523,79" stroke="var(--fg)" stroke-width="1.5"/>
+          <text class="small" x="300" y="22">lamp 1 (loop-in)</text><text class="small" x="420" y="22">lamp 2</text><text class="small" x="540" y="22">lamp 3</text>
+        </g>
+        <!-- switches, 3C&E between them -->
+        <path class="cab cab3" d="M560,175 H590"/>
+        <path class="cab cab3" d="M640,175 H670"/>
+        <rect class="acc" x="510" y="150" width="50" height="50" rx="4"/><text class="small" x="535" y="179">2-way</text>
+        <rect class="acc" x="590" y="150" width="50" height="50" rx="4"/><text class="small" x="615" y="179">int.</text>
+        <rect class="acc" x="670" y="150" width="50" height="50" rx="4"/><text class="small" x="695" y="179">2-way</text>
+        <text class="small" x="615" y="222">switches</text>
+        <!-- ring -->
+        <path class="cab" d="M300,290 V318"/>
+        <path class="cab" d="M360,343 H520"/>
+        <path class="cab" d="M565,318 V305 H420 V290"/>
+        <rect class="acc" x="270" y="318" width="90" height="50" rx="4"/><text class="small" x="315" y="347">double socket</text>
+        <rect class="acc" x="520" y="318" width="90" height="50" rx="4"/><text class="small" x="565" y="347">double socket</text>
+        <text class="small" x="440" y="360">ring final</text>
+      </svg>
+    </div>
+    <div class="key"><span class="kl">25 mm² line tail</span><span class="kn">25 mm² neutral tail</span><span class="ke">16 mm² earthing conductor</span><span>twin and earth</span><span class="k3">three-core and earth</span></div>
+    <figcaption class="caption">The supply runs across the middle so the tails stay short and straight. Lighting goes up from the consumer unit and the ring goes down, so neither crosses the tails. Leave about 100 mm clear around the consumer unit and the isolator for your hands and a screwdriver. If you buy two Henley blocks of each colour, the second set is spare for later exercises, such as splitting the supply for a second board.</figcaption>
+  </figure>
+  <!-- Photo to add: the board laid out on the floor before fixing, with pencil cable routes -->
+
+  <section class="prose">
+    <h2>Parts list</h2>
+    <p>At December 2026 prices this came to about £265 from two suppliers, an electrical wholesaler and a DIY shop. The consumer unit is about a quarter of that. You can reuse every part: strip the board and wire it a different way as often as you like.</p>
+  </section>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Part</th><th>Qty</th><th>What to look for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Plywood, 18 × 606 × 1220 mm</strong></td><td class="mono">1</td><td>Plywood holds screws better than MDF and weighs less. Sand the edges, and add a handle or hand-hole and rubber feet if you'll carry it about.</td></tr>
+        <tr><td><strong>Consumer unit</strong></td><td class="mono">1</td><td>A small metal <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> board with an <abbr title="surge protective device">SPD</abbr>. Buy <abbr title="residual current breaker with overcurrent protection">RCBOs</abbr> of the same make: devices from another make aren't tested with that board.</td></tr>
+        <tr><td><strong><abbr title="residual current breaker with overcurrent protection">RCBOs</abbr></strong>, 30 mA Type A, Type B curve</td><td class="mono">2</td><td>32 A for the ring, 6 A for the lights.</td></tr>
+        <tr><td><strong>Meter tails pack</strong>, 25 mm²</td><td class="mono">1 m</td><td>Brown and blue, often with 16 mm² green-and-yellow in the pack. Each colour is cut into two lengths: Henley to isolator, isolator to consumer unit.</td></tr>
+        <tr><td><strong>Henley blocks</strong> (100 A single-pole terminal blocks)</td><td class="mono">L, N, E</td><td>One of each colour is enough; a second line and neutral pair gives you room for later exercises.</td></tr>
+        <tr><td><strong>Meter isolator</strong>, 100 A double-pole</td><td class="mono">1</td><td>Search for "meter isolator" or "100A DP isolator enclosed": "main switch" finds the part that goes inside a consumer unit. Terminals for 25 mm² (ideally 35 mm²) and an earth terminal. A metal one gives you knockouts, glands and earthing to practise.</td></tr>
+        <tr><td><strong>Meter tail glands</strong></td><td class="mono">3</td><td>For the cable entries into the isolator and consumer unit.</td></tr>
+        <tr><td><strong>16 mm² earth cable</strong></td><td class="mono">1 m</td><td>Earth block to consumer unit, and to the isolator's earth terminal. A spare length lets you redo a termination.</td></tr>
+        <tr><td><strong>Twin and earth</strong>, 2.5 mm² and 1.5 mm²</td><td class="mono">5 m each</td><td>Ring and lighting. Buy a little more than you need: practice uses it up.</td></tr>
+        <tr><td><strong>Three-core and earth</strong>, 1.5 mm²</td><td class="mono">7.5 m</td><td>For the strappers. It's sold at lighting sizes; 2.5 mm² three-core is rare because nothing domestic needs it.</td></tr>
+        <tr><td><strong>Surface boxes</strong></td><td class="mono">2 + 3</td><td>Two double boxes for the sockets, three single boxes for the switches. Plastic boxes don't need grommets: trim the break-outs so there are no rough edges.</td></tr>
+        <tr><td><strong>Double switched sockets</strong></td><td class="mono">2</td><td>Any standard make.</td></tr>
+        <tr><td><strong>Switches</strong>: two-way, intermediate</td><td class="mono">2 + 1</td><td>An intermediate is a different switch from a two-way: four terminals and no COM.</td></tr>
+        <tr><td><strong>Connectors</strong> for the switch boxes</td><td class="mono">2–3</td><td>The switched line is joined in the first switch box and passed through the intermediate's box. Lever connectors are easiest. A 28 mm box is tight with three-core, twin and earth and a connector; use a deeper box for switch 1 if it won't fit.</td></tr>
+        <tr><td><strong>Batten lampholders</strong> with loop-in terminals</td><td class="mono">3</td><td>Bayonet cap (B22). They sit flat on the board, so nothing dangles when you move it. Check for an earth terminal: plastic ones are often Class II and may not have one, and the <abbr title="circuit protective conductor">CPC</abbr> still has to be terminated.</td></tr>
+        <tr><td><strong><abbr title="light-emitting diode">LED</abbr> lamps</strong>, B22</td><td class="mono">3</td><td>Small and light. Plastic bodies survive a knock better than glass.</td></tr>
+        <tr><td><strong>Sleeving</strong></td><td class="mono">reels</td><td>3 mm green-and-yellow for the bare <abbr title="circuit protective conductor">CPCs</abbr>, 4 mm brown for the insulated cores used as line conductors.</td></tr>
+        <tr><td><strong>Power lead</strong>: 13 A plug and 1.5 mm² three-core flex</td><td class="mono">1 + 2 m</td><td>A rubber plug survives being dropped. Keep spare 13 A fuses.</td></tr>
+        <tr><td><strong>Cable clips</strong></td><td class="mono">packs</td><td>Flat clips sized for 1.5 mm² and 2.5 mm² twin and earth and for 1.5 mm² three-core and earth; round clips about 7–10 mm for the 16 mm² earth and 8–12 mm for the tails.</td></tr>
+        <tr><td><strong>Wood screws</strong>, 4.0 mm, mixed lengths</td><td class="mono">1 pack</td><td>Short enough not to come out of the back of the board: 16–20 mm for most parts, longer for the Henley blocks. Pan heads won't crack plastic boxes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>Powering it safely</h2>
+    <ul>
+      <li><strong>Plug, not socket.</strong> Wire a flex permanently into the Henley blocks, with a 13 A plug on the other end. Never feed the board through a socket on it: that needs a lead with a plug on each end, and the free plug's pins are live while you hold it.</li>
+      <li><strong>RCD-protected socket.</strong> The board's <abbr title="residual current breaker with overcurrent protection">RCBOs</abbr> protect its circuits, but not the flex, Henley blocks, tails and isolator in front of them. Plug into a socket with 30 mA <abbr title="residual current device">RCD</abbr> protection, or use a plug-in <abbr title="residual current device">RCD</abbr> adaptor.</li>
+      <li><strong>Tested before it's ever plugged in.</strong> Finish the inspection and every dead test first (below). The plug's 13 A fuse and the house's own protection are upstream of everything, so the board can only ever draw 13 A. That's plenty for lamps and a test instrument.</li>
+      <li><strong>Work on it dead.</strong> Unplugging is your means of isolation for building work. Get into the habit of following the full <a href="../testing/safe-isolation.html">safe isolation</a> procedure anyway: with the board plugged in, switch off and lock off an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> or the isolator, prove your voltage indicator, test dead, and re-prove it. On this board you can practise that for real.</li>
+      <li><strong>Covers on when it's live.</strong> Never leave a terminal exposed with the plug in.</li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2>Building it</h2>
+    <p>Lay all the parts out on the board first and pencil in the cable routes. Planning a layout before you fix anything is a skill in itself, and moving a pencil line costs nothing.</p>
+    <ol class="steps">
+      <li><strong>Fix the enclosures.</strong> Take the consumer unit's cover and chassis out so you can reach its fixing holes. Drill 2 mm pilot holes, especially near the edges, and don't overtighten into plastic boxes. Use every fixing point.</li>
+      <li><strong>The supply side.</strong> Terminate the flex in the Henley blocks and the earth block. Run the tails from the blocks to the isolator and on to the consumer unit's main switch, with a gland at each entry. In a steel enclosure, take line and neutral through the <strong>same</strong> entry: through separate holes, eddy currents can heat the metal between them. Keep bends gentle, cut each tail to length only once its route is set, and tighten every terminal to the setting printed on the device.</li>
+      <li><strong>Earthing.</strong> The earth block is your <abbr title="main earthing terminal">MET</abbr>. Run 16 mm² from it to the consumer unit's earth bar and to the isolator's earth terminal: a metal isolator is an exposed-conductive-part.</li>
+      <li><strong>The ring final.</strong> From the 32 A <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> to the first double socket, on to the second, and back to the same <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>. Both ends of each conductor go into the same terminal at the board: line ends together, neutral ends together, <abbr title="circuit protective conductor">CPC</abbr> ends together.</li>
+      <li><strong>The lighting circuit.</strong> Follow the cable plan below. Sleeve the <abbr title="circuit protective conductor">CPCs</abbr> green and yellow, and sleeve brown every blue, black or grey core that's used as a line conductor.</li>
+      <li><strong>Dress and clip.</strong> Run cables straight and parallel to the board edges. The On-Site Guide gives maximum clip spacings for cables like these of 250 mm horizontally and 400 mm vertically; on a board, fit one either side of each entry too.</li>
+      <li><strong>Label the circuits</strong> in the consumer unit, refit the covers, and you're ready to inspect and test.</li>
+    </ol>
+  </section>
+  <!-- Photo to add: tails into the isolator, showing the glands and the line and neutral sharing one entry -->
+
+  <section class="prose">
+    <h2>The lighting cable plan</h2>
+    <p>Lamp 1 is the loop-in point: it has the permanent line, and the switch drop starts there. Lamps 2 and 3 are fed from its switched line, so all three come on together. The switching works as described in <a href="../circuits/lighting-circuits.html">Lighting circuits</a>.</p>
+  </section>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Run</th><th>Cable</th><th>What the cores do</th></tr></thead>
+      <tbody>
+        <tr><td>Consumer unit → lamp 1</td><td>1.5 mm² twin and earth</td><td>Permanent line, neutral and <abbr title="circuit protective conductor">CPC</abbr>, into lamp 1's loop terminals.</td></tr>
+        <tr><td>Lamp 1 → switch 1 (two-way)</td><td>1.5 mm² twin and earth</td><td>Brown takes the permanent line down to COM. Blue, <strong>sleeved brown</strong>, brings the switched line back up to lamp 1's switch-line terminal.</td></tr>
+        <tr><td>Switch 1 → intermediate → switch 2</td><td>1.5 mm² three-core and earth</td><td>Black and grey are the strappers, <strong>sleeved brown</strong>. Brown carries the switched line back from switch 2's COM, through a connector in the intermediate's box, to a connector in switch 1's box joined to the twin and earth's blue.</td></tr>
+        <tr><td>Lamp 1 → lamp 2 → lamp 3</td><td>1.5 mm² twin and earth</td><td>Brown is the switched line, from lamp 1's switch-line terminal. Blue is the neutral.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>Workmanship habits</h2>
+    <p>The AM2 and every assessor look at these, and the board is the place to make them automatic:</p>
+    <ul>
+      <li>The cable sheath goes inside the box or enclosure, with no bare insulation showing outside it.</li>
+      <li>No bare copper outside a terminal, and no insulation trapped under the screw. Strip only what the terminal needs.</li>
+      <li>Every conductor goes fully home, and passes a firm tug test.</li>
+      <li>Every bare <abbr title="circuit protective conductor">CPC</abbr> sleeved, and every core used as a line conductor identified brown at both ends.</li>
+      <li>Conductors folded neatly into the box, so nothing is strained when the accessory goes back.</li>
+      <li>Terminals tightened to the maker's setting: loose terminals start fires, and overtightened ones crush the conductor.</li>
+    </ul>
+  </section>
+  <!-- Photo to add: a socket termination close-up, and a switch box with the connector -->
+
+  <section class="prose">
+    <h2>Testing the board</h2>
+    <p>Test it as if it were a new installation you were about to certify. The order and methods are in <a href="../testing/inspection-and-certification.html">Inspection and certification</a>, <a href="../testing/dead-tests.html">Dead tests</a> and <a href="../testing/live-tests.html">Live tests</a>. Here's what's different about a small board fed from a plug.</p>
+    <h3>Instruments</h3>
+    <p>A two-pole voltage indicator and proving unit cover safe isolation. Continuity needs a low-resistance ohmmeter, and a multimeter will do while you're starting out. Insulation resistance, loop impedance, fault current and <abbr title="residual current device">RCD</abbr> tests need a multifunction tester: borrow or hire one, or save those tests until your course gives you access to one.</p>
+    <h3>Inspection first</h3>
+    <p>Before any test, inspect: correct cable sizes and devices, terminations tight with no copper showing, <abbr title="circuit protective conductor">CPCs</abbr> sleeved, line conductors identified, cables secured, covers and blanks fitted, and circuits labelled.</p>
+    <h3>Dead tests</h3>
+    <ul>
+      <li><strong>Continuity of protective conductors.</strong> Use Method 1 on the lighting: link line to <abbr title="circuit protective conductor">CPC</abbr> at the board and measure R<sub>1</sub> + R<sub>2</sub> at each lamp and switch. Check the 16 mm² earthing conductors end to end too.</li>
+      <li><strong>Ring final continuity.</strong> The three steps work exactly as on a full-size ring, but the numbers are tiny. With about 5 m of 2.5 mm² twin and earth, the end-to-end readings are r<sub>1</sub> ≈ r<sub>n</sub> ≈ 0.04 Ω and r<sub>2</sub> ≈ 0.06 Ω (7.41 and 12.10 mΩ/m from Table B1), so step 3 should read about <span class="frac"><span>0.04 + 0.06</span><span>4</span></span> ≈ 0.03 Ω at each socket. That's close to what a meter can resolve, so null your leads carefully. That's a lesson in itself.</li>
+      <li><strong>Insulation resistance.</strong> Take the lamps out and disconnect the <abbr title="surge protective device">SPD</abbr> first: it would otherwise give a false low reading or be damaged by 500 V. Put the two-way switches in one position, test, then change them and test again, so every strapper is included. Expect readings far above 1 MΩ, usually at the top of the meter's range.</li>
+      <li><strong>Polarity.</strong> Every switch in the line conductor, every socket's line conductor on its L terminal, and the <abbr title="residual current breaker with overcurrent protection">RCBOs</abbr> feeding the correct circuits.</li>
+    </ul>
+    <h3>First time live</h3>
+    <ul>
+      <li><strong>Supply polarity</strong> at the isolator and consumer unit, before anything else is switched on.</li>
+      <li><strong>Z<sub>e</sub> isn't really Z<sub>e</sub>.</strong> The board's "origin" is a socket on a house circuit, so what you measure there is that socket's Z<sub>s</sub> plus the flex. Expect it to be higher than a real Z<sub>e</sub>. Measure Z<sub>s</sub> at the far end of each circuit, check it against R<sub>1</sub> + R<sub>2</sub> plus the board's origin reading, and compare it with 80% of the maximum for the device (1.37 Ω for a B32 and 7.28 Ω for a B6, from Table 41.3).</li>
+      <li><strong>Prospective fault current.</strong> Measure it at the board. It'll be low, well within the <abbr title="residual current breaker with overcurrent protection">RCBOs</abbr>' 6 kA rating.</li>
+      <li><strong><abbr title="residual current device">RCD</abbr> tests.</strong> Test each <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> at 30 mA. If the house circuit also has a 30 mA <abbr title="residual current device">RCD</abbr>, it may trip as well, or instead: two 30 mA devices in series don't discriminate. That's normal, and it's a good illustration of why time-delayed (S-type) devices are used upstream.</li>
+      <li><strong>Functional tests.</strong> The <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> test buttons, the isolator and main switch, and every switch combination: each of the three switches must change the lamps from any position.</li>
+    </ul>
+    <p>Write the results on a blank schedule of test results, as you would for an <abbr title="Electrical Installation Certificate">EIC</abbr>. Filling one in from your own readings is good practice for the inspection and testing exams.</p>
+  </section>
+  <!-- Photo to add: the board under test, instrument connected at a socket -->
+
+  <section class="prose">
+    <h2>Fault-finding practice</h2>
+    <p>Once the board passes, get someone to put a fault in while you're out of the room, with the board unplugged. Then find it with your instruments, without looking for it first. This is how the AM2 fault-finding section works.</p>
+  </section>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fault to put in</th><th>The test that finds it</th></tr></thead>
+      <tbody>
+        <tr><td>One leg of the ring disconnected at a socket (a broken ring)</td><td>Ring continuity step 1: one end-to-end reading open circuit</td></tr>
+        <tr><td>Ring cross-connected at a socket (an interconnection)</td><td>Ring continuity steps 2 and 3: readings rise and fall instead of staying level</td></tr>
+        <tr><td><abbr title="circuit protective conductor">CPC</abbr> left off at a lampholder or socket</td><td>Continuity of protective conductors at that point</td></tr>
+        <tr><td>Line and neutral swapped at a socket</td><td>Polarity; on the ring, step 3 also reads open circuit at that socket</td></tr>
+        <tr><td>Switch drop wired in the neutral</td><td>Polarity: the lamp still switches, but the lampholder stays live</td></tr>
+        <tr><td>Strappers crossed at one switch</td><td>Functional test: some switch combinations don't work</td></tr>
+        <tr><td>Neutral touching earth in a box (use a short link to simulate it)</td><td>Insulation resistance, neutral to earth; live, the <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> trips once a load is switched on</td></tr>
+        <tr><td>A loose terminal</td><td>Higher than expected continuity reading, or a reading that changes as you move the cable</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="prose">
+    <h2>Taking it further</h2>
+    <p>Strip and rewire the board in other ways: loop-in at all three lamps with each on its own switch (a two-way switch works as a one-way if you leave L2 empty), two-way switching only, or junction boxes instead of loop-in. Add a fused connection unit as a spur from the ring, or a radial on its own <abbr title="residual current breaker with overcurrent protection">RCBO</abbr>. Each rewire is more terminations, and a new set of tests to fill in.</p>
+  </section>
+
+  <section aria-labelledby="qz">
+    <h2 id="qz" style="margin-bottom: 14px">Check yourself</h2>
+    <div id="quiz"></div>
+  </section>
+</main>
+<nav class="pager" id="pager"></nav>
+<script src="../assets/course.js"></script>
+<script>
+(function () {
+  "use strict";
+  Course.quiz("#quiz", [
+    { q: "Why should a practice board never be fed through a socket mounted on it?",
+      options: ["The feed lead would need a plug on each end, and the free plug's pins would be live", "A socket can't carry the current the consumer unit needs", "The board's RCBOs would see the socket as an earth fault", "A socket can't be locked off for safe isolation"], answer: 0,
+      why: "Feeding a socket needs a lead with two plugs, and whichever end isn't plugged in has live pins. Wire a flex in permanently and put the plug on the other end." },
+    { q: "Before an insulation resistance test on the board, what do you do with the SPD?",
+      options: ["Disconnect it", "Leave it in, and test at 1000 V", "Switch it to its test position", "Bridge it with a link"], answer: 0,
+      why: "An SPD would give a false low reading and may be damaged by the test voltage, so disconnect it (and take out the lamps)." },
+    { q: "The board is fed from a house socket. What does a \"Z<sub>e</sub>\" reading at the board really measure?",
+      options: ["The Z<sub>s</sub> of the house socket circuit, plus the flex", "The true Z<sub>e</sub> of the house supply", "Only the resistance of the flex", "The board's R<sub>1</sub> + R<sub>2</sub>"], answer: 0,
+      why: "The board's origin is a socket on a final circuit, so the reading includes that circuit's own line and CPC as well as the external loop." },
+    { q: "You test a board RCBO at 30 mA and the house RCD trips too. Why?",
+      options: ["Two 30 mA RCDs in series don't discriminate", "The board RCBO is faulty", "The test current was set too high", "The board's CPC isn't connected"], answer: 0,
+      why: "Both devices see the same residual current and both are rated to trip at it, so either or both may operate. Upstream devices are time-delayed (S-type) where discrimination matters." },
+    { q: "A small ring reads r<sub>1</sub> = 0.04 Ω, r<sub>n</sub> = 0.04 Ω and r<sub>2</sub> = 0.06 Ω. About what should step 3 read at each socket?",
+      options: ["0.03 Ω", "0.02 Ω", "0.10 Ω", "0.14 Ω"], answer: 0,
+      why: "Step 3 is (r<sub>1</sub> + r<sub>2</sub>) ÷ 4 = 0.10 ÷ 4 ≈ 0.03 Ω. 0.02 Ω is step 2, (r<sub>1</sub> + r<sub>n</sub>) ÷ 4." },
+    { q: "Why should the line and neutral tails go through the same entry into a steel isolator?",
+      options: ["Through separate holes, eddy currents can heat the steel between them", "It keeps the tails' polarity easy to check", "Glands are only made for pairs of tails", "The earth terminal needs the other entry"], answer: 0,
+      why: "Each conductor on its own sets up an alternating magnetic field in the steel around it. Together, the fields cancel." },
+    { q: "In the three-core and earth between two-way switches, why are the black and grey cores sleeved brown?",
+      options: ["They're strappers, which are line conductors", "Black and grey aren't allowed in lighting circuits", "To show the cable is three-core", "So they can't be confused with the CPC"], answer: 0,
+      why: "All the strappers can be live, so they're identified as line conductors." }
+  ]);
+})();
+</script>
+</body>
+</html>
