@@ -6,9 +6,10 @@ Interactive revision notes and flashcards for UK electrical theory, written whil
 
 ## What's here
 
-- `revision/`: the revision course, grouped by topic (electrical principles, cables, supply and distribution)
-- `revision/review/`: typed-answer flashcards with spaced repetition. Progress is saved in your own browser only.
-- `earth-fault-loop.html`: an interactive earth fault loop explorer
+- The revision course, grouped by topic in folders such as `principles/`, `cables/`, `supply/`, `earthing/`, `regulations/` and `testing/`
+- `review/`: typed-answer flashcards with spaced repetition. Progress is saved in your own browser only.
+- `exams/`: exam guides and timed mock exams
+- `earthing/earth-fault-loop.html`: an interactive earth fault loop explorer
 
 Plain HTML, CSS and JavaScript: no build step and no dependencies beyond Google Fonts. Open `index.html` through any web server to run it locally.
 

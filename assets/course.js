@@ -569,7 +569,7 @@
   // Every lesson's key takeaways box folds too, starting folded: it's most useful on a second read.
   function folds() {
     document.querySelectorAll("aside.callout.takeaway:not([data-fold])").forEach(function (box) {
-      box.setAttribute("data-fold", "takeaway:" + (document.body.getAttribute("data-lesson") || location.pathname.replace(/^.*?\/revision\//, "")));
+      box.setAttribute("data-fold", "takeaway:" + (document.body.getAttribute("data-lesson") || location.pathname.split("/").slice(-2).join("/")));
       box.setAttribute("data-fold-default", "folded");
       box.setAttribute("data-fold-hint", "best after a first read");
     });
