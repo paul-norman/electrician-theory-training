@@ -19,7 +19,10 @@
   .board .flex { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: round; }
   .board text { text-anchor: middle; }
   /* The two tool tables line up, one under the other */
-  table.toolt th:first-child { width: 36%; }
+  table.toolt th:first-child { width: 30%; }
+  table.toolt th:nth-child(2) { width: 1%; white-space: nowrap; }
+  td.req { font-weight: 600; color: var(--ok); }
+  td.req.no { font-weight: 400; color: var(--muted); }
   /* Drawn at 520 units wide: never draw it larger than 1:1, so the text matches the other diagrams on wide screens */
   .stage svg.board { max-width: 520px; margin: 0 auto; }
   .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
@@ -154,35 +157,35 @@
 
   <section class="prose" id="tools">
     <h2>Tools</h2>
-    <p>The board needs the same hand tools as a domestic job, plus the test instruments. Each tool links to its entry in the <a href="../advice/tools.html">tool kit</a>, with what to look for and an industry favourite and cheaper alternative for each.</p>
+    <p>The board needs the same hand tools as a domestic job, plus the test instruments, but you can build it with far fewer. The Required column shows the minimum. Each tool links to its entry in the <a href="../advice/tools.html">tool kit</a>, with what to look for and an industry favourite and cheaper alternative for each.</p>
   </section>
   <div class="table-wrap">
     <table class="toolt">
-      <thead><tr><th>For building</th><th>On this board</th></tr></thead>
+      <thead><tr><th>For building</th><th>Required</th><th>On this board</th></tr></thead>
       <tbody>
-        <tr><td><a href="../advice/tools.html#tool-short-tape-measure">Tape measure</a></td><td>Marking out the layout and measuring cable runs.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-torpedo-level">Torpedo level</a></td><td>Keeping the consumer unit, boxes and cable runs level.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-cordless-combi-drill">Cordless combi drill</a> and <a href="../advice/tools.html#tool-drill-bit-set">drill bits</a></td><td>Pilot holes for the screws, and holes through the board for cables entering through the back of the lampholders.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-vde-screwdriver-set">VDE screwdriver set</a></td><td>Every terminal and fixing.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-torque-screwdriver">Torque screwdriver</a></td><td>Consumer unit, isolator and Henley block terminals, to the maker's settings. You can manage without one at first, but it's a good habit to start with.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-cable-sheath-stripper">Cable sheath stripper</a> or <a href="../advice/tools.html#tool-utility-knife">utility knife</a></td><td>Taking the sheath off twin and earth and three-core without nicking the cores, and the outer insulation off the tails.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-wire-strippers">Wire strippers</a></td><td>Stripping each core to the length its terminal needs.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-side-cutters">Side cutters</a></td><td>Cutting twin and earth, three-core and flex.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-cable-cutters-large-cables">Cable cutters (large cables)</a></td><td>Cutting the 25 mm² tails and 16 mm² earth cleanly. Side cutters crush a cable that size.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-combination-pliers">Combination pliers</a></td><td>Forming the tails and earth into neat bends.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-hammer">Hammer</a></td><td>The cable clip nails. A light one, so you don't crack the clips.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-label-printer">Label printer</a></td><td>Labelling the circuits in the consumer unit. Neat handwriting is fine on a practice board.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-short-tape-measure">Tape measure</a></td><td class="req no">No</td><td>Marking out the layout and measuring cable runs. A ruler will do.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-torpedo-level">Torpedo level</a></td><td class="req no">No</td><td>Keeping the consumer unit, boxes and cable runs level. You can measure up from the board's edge instead.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-cordless-combi-drill">Cordless combi drill</a> and <a href="../advice/tools.html#tool-drill-bit-set">drill bits</a></td><td class="req no">No</td><td>Pilot holes for the screws, and holes through the board for cables entering through the back of the lampholders. In plywood, a bradawl and a screwdriver will do, and the lampholders can take their cables from the side.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-vde-screwdriver-set">VDE screwdriver set</a></td><td class="req">Yes</td><td>Every terminal and fixing.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-torque-screwdriver">Torque screwdriver</a></td><td class="req no">No</td><td>Consumer unit, isolator and Henley block terminals, to the maker's settings. A good habit to start with, but you can tighten them by hand.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-cable-sheath-stripper">Cable sheath stripper</a> or <a href="../advice/tools.html#tool-utility-knife">utility knife</a></td><td class="req">Yes</td><td>Taking the sheath off twin and earth and three-core without nicking the cores, and the outer insulation off the tails. One or the other.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-wire-strippers">Wire strippers</a></td><td class="req">Yes</td><td>Stripping each core to the length its terminal needs.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-side-cutters">Side cutters</a></td><td class="req">Yes</td><td>Cutting twin and earth, three-core and flex.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-cable-cutters-large-cables">Cable cutters (large cables)</a></td><td class="req no">No</td><td>Cutting the 25 mm² tails and 16 mm² earth cleanly. Side cutters crush a cable that size, but a <a href="../advice/tools.html#tool-junior-hacksaw">junior hacksaw</a> will do for a few cuts.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-combination-pliers">Combination pliers</a></td><td class="req no">No</td><td>Forming the tails and earth into neat bends. Your hands will do.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-hammer">Hammer</a></td><td class="req">Yes</td><td>The cable clip nails. A light one, so you don't crack the clips.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-label-printer">Label printer</a></td><td class="req no">No</td><td>Labelling the circuits in the consumer unit. Neat handwriting is fine on a practice board.</td></tr>
       </tbody>
     </table>
   </div>
   <div class="table-wrap">
     <table class="toolt">
-      <thead><tr><th>For testing</th><th>On this board</th></tr></thead>
+      <thead><tr><th>For testing</th><th>Required</th><th>On this board</th></tr></thead>
       <tbody>
-        <tr><td><a href="../advice/tools.html#tool-voltage-indicator-two-pole-tester">Voltage indicator (two-pole tester)</a> and <a href="../advice/tools.html#tool-proving-unit">proving unit</a></td><td>Safe isolation: prove, test, prove.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-lock-off-kit">Lock-off kit</a></td><td>Locking off an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> or the isolator while you practise safe isolation.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-multifunction-tester">Multifunction tester</a></td><td>The dead and live tests. Borrow or hire one if you don't have one yet.</td></tr>
-        <tr><td><a href="../advice/tools.html#tool-socket-tester">Socket tester</a></td><td>A quick check at each socket once it's live. It doesn't replace the polarity test.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-voltage-indicator-two-pole-tester">Voltage indicator (two-pole tester)</a> and <a href="../advice/tools.html#tool-proving-unit">proving unit</a></td><td class="req">Yes</td><td>Safe isolation: prove, test, prove.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-lock-off-kit">Lock-off kit</a></td><td class="req no">No</td><td>Locking off an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> or the isolator while you practise safe isolation. Unplugging the board isolates it.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-multifunction-tester">Multifunction tester</a></td><td class="req">Yes</td><td>The dead and live tests, including insulation resistance before the board is first plugged in. Borrow or hire one if you don't have one yet.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-socket-tester">Socket tester</a></td><td class="req no">No</td><td>A quick check at each socket once it's live. It doesn't replace the polarity test.</td></tr>
       </tbody>
     </table>
   </div>
