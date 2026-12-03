@@ -18,6 +18,8 @@
   .board .cab3 { stroke-dasharray: 4 3; stroke-linecap: butt; }
   .board .flex { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: round; }
   .board text { text-anchor: middle; }
+  /* The two tool tables line up, one under the other */
+  table.toolt th:first-child { width: 36%; }
   /* Drawn at 520 units wide: never draw it larger than 1:1, so the text matches the other diagrams on wide screens */
   .stage svg.board { max-width: 520px; margin: 0 auto; }
   .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
@@ -146,6 +148,41 @@
         <tr><td><strong>Power lead</strong>: 13 A plug and 1.5 mm² three-core flex</td><td class="mono">1 + 2 m</td><td>A rubber plug survives being dropped. Keep spare 13 A fuses.</td><td class="ex"><a href="https://www.electrical4less.co.uk/product/13a-heavy-duty-rubber-plug/" target="_blank" rel="noopener nofollow">£1.50</a> plug<br><a href="https://www.electrical4less.co.uk/product/3-core-1-5mm-round-flexible-pvc-cable-3183y-1m/" target="_blank" rel="noopener nofollow">£1.13</a> per m, flex</td></tr>
         <tr><td><strong>Cable clips</strong></td><td class="mono">packs</td><td>Flat clips sized for 1.5 mm² and 2.5 mm² twin and earth and for 1.5 mm² three-core and earth; round clips about 7–10 mm for the 16 mm² earth and 8–12 mm for the tails.</td><td class="ex"><a href="https://www.electrical4less.co.uk/product/unicrimp-qfc4-flat-1-1-5mm-te-cable-clips-grey-pk100/" target="_blank" rel="noopener nofollow">£1.45</a> 1.5 mm² T&amp;E<br><a href="https://www.electrical4less.co.uk/product/unicrimp-qfc5-flat-2-5mm-te-cable-clips-grey-pk100/" target="_blank" rel="noopener nofollow">£1.51</a> 2.5 mm² T&amp;E<br><a href="https://www.wickes.co.uk/Deta-Grey-3-Core+Earth-Cable-Clips---1-5mm---Pack-of-50/p/156359" target="_blank" rel="noopener nofollow">£0.90</a> three-core<br><a href="https://www.electrical4less.co.uk/product/unicrimp-qrc7-7-10mm-round-cable-clips-black/" target="_blank" rel="noopener nofollow">£2.18</a> 7–10 mm round<br><a href="https://www.electrical4less.co.uk/product/unicrimp-qrc8-12b-8-12mm-black-round-cable-clips/" target="_blank" rel="noopener nofollow">£2.06</a> 8–12 mm round</td></tr>
         <tr><td><strong>Wood screws</strong>, 4.0 mm, mixed lengths</td><td class="mono">1 pack</td><td>Short enough not to come out of the back of the board: 16–20 mm for most parts, longer for the Henley blocks. Pan heads won't crack plastic boxes.</td><td class="ex"><a href="https://www.wickes.co.uk/Wickes-Single-Thread-Gold-Zinc+Yellow-Screw---Pack-of-340/p/345790" target="_blank" rel="noopener nofollow">£10.00</a> 340 pack</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="prose" id="tools">
+    <h2>Tools</h2>
+    <p>The board needs the same hand tools as a domestic job, plus the test instruments. Each tool links to its entry in the <a href="../advice/tools.html">tool kit</a>, with what to look for and an industry favourite and cheaper alternative for each.</p>
+  </section>
+  <div class="table-wrap">
+    <table class="toolt">
+      <thead><tr><th>For building</th><th>On this board</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../advice/tools.html#tool-short-tape-measure">Tape measure</a></td><td>Marking out the layout and measuring cable runs.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-torpedo-level">Torpedo level</a></td><td>Keeping the consumer unit, boxes and cable runs level.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-cordless-combi-drill">Cordless combi drill</a> and <a href="../advice/tools.html#tool-drill-bit-set">drill bits</a></td><td>Pilot holes for the screws, and holes through the board for cables entering through the back of the lampholders.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-vde-screwdriver-set">VDE screwdriver set</a></td><td>Every terminal and fixing.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-torque-screwdriver">Torque screwdriver</a></td><td>Consumer unit, isolator and Henley block terminals, to the maker's settings. You can manage without one at first, but it's a good habit to start with.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-cable-sheath-stripper">Cable sheath stripper</a> or <a href="../advice/tools.html#tool-utility-knife">utility knife</a></td><td>Taking the sheath off twin and earth and three-core without nicking the cores, and the outer insulation off the tails.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-wire-strippers">Wire strippers</a></td><td>Stripping each core to the length its terminal needs.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-side-cutters">Side cutters</a></td><td>Cutting twin and earth, three-core and flex.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-cable-cutters-large-cables">Cable cutters (large cables)</a></td><td>Cutting the 25 mm² tails and 16 mm² earth cleanly. Side cutters crush a cable that size.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-combination-pliers">Combination pliers</a></td><td>Forming the tails and earth into neat bends.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-hammer">Hammer</a></td><td>The cable clip nails. A light one, so you don't crack the clips.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-label-printer">Label printer</a></td><td>Labelling the circuits in the consumer unit. Neat handwriting is fine on a practice board.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table class="toolt">
+      <thead><tr><th>For testing</th><th>On this board</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../advice/tools.html#tool-voltage-indicator-two-pole-tester">Voltage indicator (two-pole tester)</a> and <a href="../advice/tools.html#tool-proving-unit">proving unit</a></td><td>Safe isolation: prove, test, prove.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-lock-off-kit">Lock-off kit</a></td><td>Locking off an <abbr title="residual current breaker with overcurrent protection">RCBO</abbr> or the isolator while you practise safe isolation.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-multifunction-tester">Multifunction tester</a></td><td>The dead and live tests. Borrow or hire one if you don't have one yet.</td></tr>
+        <tr><td><a href="../advice/tools.html#tool-socket-tester">Socket tester</a></td><td>A quick check at each socket once it's live. It doesn't replace the polarity test.</td></tr>
       </tbody>
     </table>
   </div>
