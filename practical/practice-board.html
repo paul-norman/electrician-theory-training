@@ -18,6 +18,8 @@
   .board .cab3 { stroke-dasharray: 4 3; stroke-linecap: butt; }
   .board .flex { fill: none; stroke: var(--fg); stroke-width: 6; stroke-linecap: round; }
   .board text { text-anchor: middle; }
+  /* Drawn at 520 units wide: never draw it larger than 1:1, so the text matches the other diagrams on wide screens */
+  .stage svg.board { max-width: 520px; margin: 0 auto; }
   .key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
   .key span::before { content: ""; display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--sw, var(--muted)); vertical-align: middle; margin-right: 6px; }
   .key .k3::before { border-top-style: dashed; }
